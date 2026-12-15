@@ -91,7 +91,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,nav a:focus-visibl
 .leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
 .ev{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
 .ev header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ev header b{flex:1;font-size:16px}
+.ev header b{flex:1;font-size:16px;min-width:auto}.ev .mv{display:flex;gap:8px;margin-left:auto}
 .ev .tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--bsoft);color:var(--blue)}
 .ev .tag.s{background:var(--asoft);color:var(--amber)}
 .ev .x{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
@@ -165,7 +165,31 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 .prods small{color:var(--mut);font-size:14px}
 .contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .contact a{text-decoration:none}
-@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.flash{animation:fl .5s ease}@keyframes fl{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
+/* ---- Guía ---- */
+.guia{max-width:860px;margin:0 auto}
+.guia .toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.guia .toc a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--blue);background:var(--soft)}
+.gch{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--bg)}
+.gch>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;font-family:Spectral,Georgia,serif;font-size:21px;font-weight:600}
+.gch>summary::-webkit-details-marker{display:none}
+.gch>summary::after{content:"+";margin-left:auto;font:600 22px Inter,sans-serif;color:var(--blue)}
+.gch[open]>summary::after{content:"–"}
+.gch>summary .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--blueink);display:grid;place-items:center;font:600 16px Inter,sans-serif}
+.gch .gb{padding:0 16px 16px;border-top:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 12px 40px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--bsoft);color:var(--blue);font-weight:700;display:grid;place-items:center;font-size:14px}
+.guia figure{margin:12px 0 16px;text-align:center}
+.guia figure img{max-width:min(100%,400px);height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px rgba(20,17,15,.10)}
+.guia figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.tip,.ojo,.ej{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.tip{background:var(--bsoft)}.ojo{background:var(--asoft);color:var(--ink)}.ej{background:var(--soft);border-left:4px solid var(--blue)}
+.tip b:first-child,.ojo b:first-child,.ej b:first-child{display:block;margin-bottom:2px}
+.gt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.gt th,.gt td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.gt th{background:var(--soft);color:var(--ink)}
+.help{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--blue);color:var(--blue);background:none;font:700 13px Inter,sans-serif;cursor:pointer;vertical-align:1px;margin-left:6px;padding:0}
+@media print{.top,nav,.dock,footer,#gate,dialog,main>section:not(#v-guia),.noprint{display:none!important}main{padding:0}.gch{break-inside:auto;border:0}.gch>summary::after{content:""}.guia figure{break-inside:avoid}}@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.flash{animation:fl .5s ease}@keyframes fl{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -213,6 +237,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
     <a href="#supervision">Supervisión</a>
     <a href="#entre">Días entre fechas</a>
     <a href="#calendario">Calendario</a>
+    <a href="#guia">Guía</a>
     <a href="#info">Información</a>
   </nav>
 </header>
@@ -232,7 +257,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 <section id="v-plazo">
   <div class="grid">
     <div class="panel">
-      <h2>Datos del plazo</h2>
+      <h2>Datos del plazo <button class="help" type="button" data-guia="g-plazo" aria-label="Ayuda para calcular un plazo">?</button></h2>
       <label for="c-ini">Fecha de inicio (o de referencia) <button class="hoy" data-hoy="c-ini" type="button">Hoy</button></label>
       <input type="date" id="c-ini">
       <label>Contar</label>
@@ -288,7 +313,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
         <label class="chk"><input type="checkbox" id="k-r"><span>Restar un día<small>Desmarcado (regla general, C. Co. art. 829): el plazo corre desde el día siguiente al acta. Márquelo si el contrato dice que el día del acta cuenta como día 1.</small></span></label>
       </div>
       <div class="panel" style="margin-top:16px">
-        <h2>Modificaciones</h2>
+        <h2>Modificaciones <button class="help" type="button" data-guia="g-hitos" aria-label="Ayuda sobre prórrogas y suspensiones">?</button></h2>
         <p class="note" style="margin-top:0">Se aplican en el orden de la lista. La prórroga corre desde el día siguiente a la terminación vigente. La suspensión y su ampliación corren la terminación tantos días como dure la pausa; puede indicarlas por duración o por fecha de reinicio.</p>
         <div id="k-evs"></div>
         <div class="btns"><button class="btn" type="button" id="k-addp">+ Prórroga</button><button class="btn" type="button" id="k-adds">+ Suspensión</button><button class="btn" type="button" id="k-adda">+ Ampliación de suspensión</button><button class="btn ghost" type="button" id="k-clear">Limpiar</button></div>
@@ -310,7 +335,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
   <div class="grid">
     <div>
       <div class="panel">
-        <h2>Supervisión</h2>
+        <h2>Supervisión <button class="help" type="button" data-guia="g-sup" aria-label="Ayuda sobre supervisión">?</button></h2>
         <p class="note" style="margin-top:0">Sus contratos guardados, la vigencia de las pólizas y lo que vence pronto. Todo queda guardado en este dispositivo y funciona sin internet.</p>
         <div id="s-lock"></div>
         <h3>Alertas</h3>
@@ -382,6 +407,132 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
   </div>
 </section>
 
+<!-- ============ GUÍA ============ -->
+<section id="v-guia" hidden>
+ <div class="guia">
+  <h2 style="font-size:32px">Guía paso a paso</h2>
+  <p class="note" style="margin-top:4px">Cada capítulo explica para qué sirve la pantalla, cómo llenarla y cómo leer el resultado, con un ejemplo real. Toque un capítulo para abrirlo.</p>
+  <nav class="toc noprint" aria-label="Capítulos de la guía">
+   <a href="#guia" data-guia="g-inicio">1. Empezar</a><a href="#guia" data-guia="g-plazo">2. Calcular plazo</a><a href="#guia" data-guia="g-hitos">3. Hitos del contrato</a><a href="#guia" data-guia="g-sup">4. Supervisión</a><a href="#guia" data-guia="g-polizas">5. Pólizas</a><a href="#guia" data-guia="g-otros">6. Fechas y calendario</a><a href="#guia" data-guia="g-resp">7. Respaldo</a><a href="#guia" data-guia="g-faq">8. Preguntas</a>
+  </nav>
+  <div class="btns noprint" style="margin-top:0"><button class="btn ghost sm" type="button" id="g-print">Imprimir o guardar la guía en PDF</button></div>
+
+  <details class="gch" id="g-inicio"><summary><span class="n">1</span>Empezar: instalar y activar</summary><div class="gb">
+   <ol class="steps">
+    <li><b>Instale la app.</b> En Android abra la dirección en Chrome y toque “Instalar app” arriba (o el menú ⋮ › “Instalar aplicación”). En iPhone, en Safari: Compartir › “Agregar a pantalla de inicio”. Aparece el ícono del escudo con el búho.</li>
+    <li><b>Prueba gratuita.</b> Durante 7 días puede usar todo. Arriba, junto al nombre, la etiqueta dice “PRUEBA · N días”.</li>
+    <li><b>Active su licencia.</b> Después de comprar recibirá un mensaje con un enlace y un código. Toque el enlace desde el equipo donde usa la app y la licencia se activa sola. Si no, vaya a <b>Información › Activar o comprar Pro</b>, pegue el código completo (empieza por <code>SPS1-</code>) y pulse <b>Activar</b>.</li>
+    <li>La etiqueta cambia a <b>“LICENCIA ✓”</b>. Desde ese momento no necesita internet para usarla.</li>
+   </ol>
+   <figure><img src="guia/g01-licencia.jpg" alt="Información › Su licencia: estado de la prueba o de la licencia." loading="lazy"><figcaption>Información › Su licencia: estado de la prueba o de la licencia.</figcaption></figure>
+   <figure><img src="guia/g02-dialogo.jpg" alt="Ventana para pegar el código de activación." loading="lazy"><figcaption>Ventana para pegar el código de activación.</figcaption></figure>
+   <div class="tip"><b>Sin internet</b>Todo funciona sin conexión. Solo necesita internet para instalarla la primera vez y para recibir actualizaciones, que llegan solas.</div>
+  </div></details>
+
+  <details class="gch" id="g-plazo"><summary><span class="n">2</span>Calcular un plazo</summary><div class="gb">
+   <p>Sirve para saber cuándo vence un plazo suelto: un término para responder, un plazo de entrega, un traslado, etc.</p>
+   <ol class="steps">
+    <li><b>Fecha de inicio:</b> el día desde el que corre el plazo (por ejemplo, la fecha en que se notificó). “Hoy” la llena con la fecha actual.</li>
+    <li><b>Contar:</b> “Hacia adelante” para saber cuándo vence; “Hacia atrás” para saber hasta cuándo hay que actuar antes de una fecha.</li>
+    <li><b>Tipo de días:</b> “Calendario” cuenta todos los días; “Hábiles” se salta sábados, domingos y festivos de Colombia.</li>
+    <li><b>Años, meses y días:</b> escriba el plazo. Puede combinar (por ejemplo, 1 mes y 15 días).</li>
+    <li><b>Restar un día:</b> déjelo <u>desmarcado</u> en la regla general (el plazo empieza a contar al día siguiente). Márquelo solo si el día de inicio cuenta como día 1.</li>
+    <li><b>Correr al siguiente hábil:</b> márquelo si el plazo vence en festivo o fin de semana y la norma permite pasarlo al siguiente día hábil.</li>
+   </ol>
+   <figure><img src="guia/g03-plazo-datos.jpg" alt="Datos del plazo." loading="lazy"><figcaption>Datos del plazo.</figcaption></figure>
+   <figure><img src="guia/g04-plazo-resultado.jpg" alt="Resultado: fecha de vencimiento y calendario con los días contados." loading="lazy"><figcaption>Resultado: fecha de vencimiento y calendario con los días contados.</figcaption></figure>
+   <div class="ej"><b>Ejemplo</b>Inicio 15/10/2026, 15 días calendario. Sin restar un día vence el <b>30/10/2026</b>; restando un día (el 15 cuenta como día 1) vence el <b>29/10/2026</b>.</div>
+   <p><b>Cómo leer el calendario:</b> azul fuerte = inicio y vencimiento; azul claro = días del plazo; rojo = día no hábil; fondo rosado = festivo.</p>
+  </div></details>
+
+  <details class="gch" id="g-hitos"><summary><span class="n">3</span>Hitos del contrato: prórrogas y suspensiones</summary><div class="gb">
+   <p>Calcula la <b>terminación vigente</b> de un contrato después de todas sus modificaciones, en el orden en que ocurrieron.</p>
+   <ol class="steps">
+    <li><b>Contrato No. / objeto:</b> por ejemplo “Contrato de obra 045 de 2026”. Sale en los informes.</li>
+    <li><b>Fecha de inicio:</b> la del acta de inicio.</li>
+    <li><b>Plazo inicial:</b> el que dice el contrato (años, meses o días). Marque “Restar un día” solo si el contrato dice que el día del acta cuenta como día 1.</li>
+    <li><b>Agregue las modificaciones en orden</b> con los botones:
+     <ul>
+      <li><b>+ Prórroga:</b> escriba cuánto se prorrogó. Corre desde el día siguiente a la terminación vigente.</li>
+      <li><b>+ Suspensión:</b> escriba la fecha del acta de suspensión y la duración (o la fecha de reinicio). La app calcula el reinicio y corre la terminación los mismos días.</li>
+      <li><b>+ Ampliación de suspensión:</b> si la suspensión se amplió, escriba cuánto. Prolonga la última suspensión desde su reinicio.</li>
+     </ul></li>
+    <li>Con ↑ y ↓ cambia el orden; con ✕ borra una modificación.</li>
+   </ol>
+   <figure><img src="guia/g05-hitos-contrato.jpg" alt="Datos del contrato y plazo inicial." loading="lazy"><figcaption>Datos del contrato y plazo inicial.</figcaption></figure>
+   <figure><img src="guia/g06-hitos-modif.jpg" alt="Modificaciones: cada tarjeta muestra el cálculo de ese hito." loading="lazy"><figcaption>Modificaciones: cada tarjeta muestra el cálculo de ese hito.</figcaption></figure>
+   <figure><img src="guia/g07-hitos-resultado.jpg" alt="Resultado: terminación vigente y línea de tiempo." loading="lazy"><figcaption>Resultado: terminación vigente y línea de tiempo.</figcaption></figure>
+   <div class="ej"><b>Ejemplo</b>Acta de inicio 01/10/2026, plazo 3 meses → termina el 01/01/2027. Prórroga de 1 mes → 01/02/2027. Suspensión desde el 15/11/2026 por 10 días → reinicia el 25/11/2026 y la terminación se corre 10 días: <b>11/02/2027</b>.</div>
+   <p><b>Cómo leer la línea de tiempo:</b> azul = plazo inicial; azul medio = prórrogas; rayas naranjas = suspensión; azul claro = días que se corrió la terminación por la suspensión; línea roja = hoy.</p>
+   <div class="tip"><b>Guardar el contrato</b>Pulse <b>Guardar en Mis contratos</b> para llevarlo a Supervisión. Desde ahí, cada cambio en los hitos se guarda solo.</div>
+  </div></details>
+
+  <details class="gch" id="g-sup"><summary><span class="n">4</span>Supervisión: Mis contratos y alertas</summary><div class="gb">
+   <ol class="steps">
+    <li><b>Agregue contratos</b> con “Guardar en Mis contratos” (desde Hitos) o con <b>+ Nuevo contrato</b>.</li>
+    <li>En cada tarjeta, abra <b>Datos del contrato y pólizas</b> y escriba contratista, supervisor y aseguradora.</li>
+    <li><b>Abrir en Hitos</b> lleva el contrato a la pestaña de hitos para registrar o corregir prórrogas y suspensiones.</li>
+    <li>El panel <b>Alertas</b> muestra lo que vence en los próximos 45 días (o venció en los últimos 30) y las pólizas que hay que pedir ampliar.</li>
+    <li><b>Enviar vencimientos al calendario</b> descarga un archivo; ábralo y su calendario (Google, Samsung, Outlook o iPhone) agrega las fechas con avisos 7 días y 1 día antes.</li>
+    <li><b>Informe PDF</b> genera el informe de supervisión con hitos, línea de tiempo y pólizas.</li>
+   </ol>
+   <figure><img src="guia/g08-sup-alertas.jpg" alt="Alertas: vencimientos próximos y acciones pendientes." loading="lazy"><figcaption>Alertas: vencimientos próximos y acciones pendientes.</figcaption></figure>
+   <figure><img src="guia/g10-sup-tarjeta.jpg" alt="Tarjeta del contrato con su semáforo." loading="lazy"><figcaption>Tarjeta del contrato con su semáforo.</figcaption></figure>
+   <table class="gt"><tr><th>Color</th><th>Significa</th></tr><tr><td><span class="sem v">Vigente</span></td><td>Faltan más de 30 días.</td></tr><tr><td><span class="sem a">Vence pronto</span></td><td>Vence en 30 días o menos.</td></tr><tr><td><span class="sem r">Vencido / Acción</span></td><td>Ya venció, o hay que pedir la ampliación de una póliza.</td></tr></table>
+  </div></details>
+
+  <details class="gch" id="g-polizas"><summary><span class="n">5</span>Pólizas: qué es “Debe cubrir”</summary><div class="gb">
+   <p>Las garantías del contrato deben estar vigentes durante el plazo del contrato <b>y un tiempo adicional</b> que fija el contrato o el pliego. Ese tiempo adicional es lo que se escribe en <b>“Debe cubrir + años”</b> y <b>“+ meses”</b>.</p>
+   <ol class="steps">
+    <li>Pulse <b>+ Amparo</b> y elija el amparo (cumplimiento, salarios, calidad, etc.).</li>
+    <li>Escriba el <b>número de la póliza</b> y la fecha <b>Vigente hasta</b> que aparece en la póliza o en su último anexo.</li>
+    <li>Busque en el contrato la cláusula de garantías. Si dice, por ejemplo, <i>“con vigencia igual al plazo del contrato y cuatro (4) meses más”</i>, escriba <b>Años: 0</b> y <b>Meses: 4</b>.</li>
+    <li>La app suma ese tiempo a la <b>terminación vigente</b> y lo compara con la fecha de la póliza:
+     <ul><li><span style="color:#15803d">✓ Cubre lo exigido</span>: la póliza alcanza.</li><li><b style="color:var(--red)">⚠ Debe ampliarse hasta …</b>: hay que pedir al contratista el anexo de modificación de la póliza.</li></ul></li>
+    <li>Cuando reciba el anexo, cambie la fecha <b>Vigente hasta</b>. La alerta desaparece.</li>
+   </ol>
+   <figure><img src="guia/g09-sup-poliza.jpg" alt="Un amparo: vigencia de la póliza, cobertura exigida y resultado." loading="lazy"><figcaption>Un amparo: vigencia de la póliza, cobertura exigida y resultado.</figcaption></figure>
+   <div class="ej"><b>Ejemplo completo</b>El contrato termina el 01/01/2027, pero por la prórroga y la suspensión ahora termina el <b>11/02/2027</b>. La cláusula exige “plazo y 4 meses más”. La póliza de cumplimiento está vigente hasta el 01/03/2027.<br>Exigido: 11/02/2027 + 4 meses = <b>11/06/2027</b>. Como 01/03/2027 es anterior, la app avisa: <b>“Debe ampliarse hasta el 11/06/2027 (faltan 102 días de cobertura)”</b>.</div>
+   <table class="gt">
+    <tr><th>Si la cláusula dice…</th><th>Años</th><th>Meses</th></tr>
+    <tr><td>“plazo del contrato y cuatro (4) meses más”</td><td>0</td><td>4</td></tr>
+    <tr><td>“plazo del contrato y seis (6) meses más”</td><td>0</td><td>6</td></tr>
+    <tr><td>“plazo del contrato y tres (3) años más” (salarios y prestaciones)</td><td>3</td><td>0</td></tr>
+    <tr><td>“igual al plazo del contrato”</td><td>0</td><td>0</td></tr>
+    <tr><td>No quiere que la app calcule la cobertura</td><td colspan="2">Deje ambos en blanco: solo controla la fecha de la póliza.</td></tr>
+   </table>
+   <div class="ojo"><b>Ojo</b>Al elegir “Pago de salarios, prestaciones sociales e indemnizaciones” la app pone 3 años automáticamente (plazo y tres años más). El amparo de <b>estabilidad de la obra</b> se cuenta desde el recibo a satisfacción, no desde la terminación: para ese amparo controle solo la fecha de vigencia o ajuste los años. Revise siempre lo que diga su contrato.</div>
+   <div class="tip"><b>¿Por qué cambia sola la fecha exigida?</b>Porque se calcula con la terminación <i>vigente</i>. Si registra una nueva prórroga o suspensión en Hitos, la app recalcula y le avisa qué pólizas quedaron cortas.</div>
+  </div></details>
+
+  <details class="gch" id="g-otros"><summary><span class="n">6</span>Días entre fechas y calendario</summary><div class="gb">
+   <p><b>Días entre fechas</b> cuenta los días calendario y hábiles entre dos fechas y lista los festivos que hay en medio. “Contar ambos extremos” incluye el primer y el último día.</p>
+   <figure><img src="guia/g11-entre.jpg" alt="Diciembre de 2026: 31 días calendario y 21 hábiles." loading="lazy"><figcaption>Diciembre de 2026: 31 días calendario y 21 hábiles.</figcaption></figure>
+   <p><b>Calendario</b> muestra los festivos de Colombia de cualquier año. Si la entidad declara un día no hábil (día cívico, cierre del despacho), agréguelo en <b>Días no hábiles adicionales</b>: todos los cálculos de días hábiles lo tendrán en cuenta.</p>
+   <figure><img src="guia/g12-calendario.jpg" alt="Festivos del año y días no hábiles propios." loading="lazy"><figcaption>Festivos del año y días no hábiles propios.</figcaption></figure>
+  </div></details>
+
+  <details class="gch" id="g-resp"><summary><span class="n">7</span>Copia de respaldo y cambio de celular</summary><div class="gb">
+   <p>Sus datos se guardan <b>solo en este equipo</b>. Si borra los datos del navegador, cambia o pierde el celular, se pierden. Haga una copia con frecuencia.</p>
+   <ol class="steps">
+    <li>Vaya a <b>Supervisión › Copia de respaldo › Descargar copia</b>. Se descarga un archivo <code>SISPSEC_respaldo_fecha.json</code>.</li>
+    <li>Guárdelo en Google Drive, OneDrive o envíelo a su correo.</li>
+    <li>En el equipo nuevo instale la app, vaya a <b>Restaurar copia</b> y elija ese archivo. Vuelven sus contratos, pólizas y licencia.</li>
+   </ol>
+   <figure><img src="guia/g13-respaldo.jpg" alt="Copia de respaldo: descargar y restaurar." loading="lazy"><figcaption>Copia de respaldo: descargar y restaurar.</figcaption></figure>
+  </div></details>
+
+  <details class="gch" id="g-faq"><summary><span class="n">8</span>Preguntas frecuentes</summary><div class="gb">
+   <p><b>¿Por qué “restar un día” viene desmarcado?</b> Porque la regla general (C. Co. art. 829) es que el plazo de días no cuenta el día inicial. Márquelo solo si el contrato o la norma dicen que ese día cuenta.</p>
+   <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
+   <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
+   <p><b>¿Necesito internet?</b> No, salvo para instalarla y recibir actualizaciones.</p>
+   <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no los envía a ningún servidor.</p>
+   <p><b>¿Puedo usarla en el celular y en el computador?</b> Sí: active su código en cada equipo. Los datos de cada equipo son independientes; para pasarlos use la copia de respaldo.</p>
+   <p><b>¿Tiene otra duda?</b> Con gusto le atendemos: WhatsApp 311 593 4074 · consultoresyproyectosintegral@gmail.com.</p>
+  </div></details>
+ </div>
+</section>
 <!-- ============ INFORMACIÓN ============ -->
 <section id="v-info" hidden>
   <div class="who">
@@ -628,7 +779,7 @@ if(!K||typeof K!=='object'||!Array.isArray(K.ev)||K.sample)K=JSON.parse(JSON.str
 const kCopy=k=>{const o=JSON.parse(JSON.stringify(k));delete o.id;delete o.sample;return o};
 const kSave=()=>{try{localStorage.setItem(KEY+'-k3',JSON.stringify(K))}catch(e){}
   if(K.id&&PRO){const c=DB.list.find(c=>c.id===K.id);if(c){c.k=kCopy(K);if(K.ref)c.ref=K.ref;dbSave()}}};
-const evHTML=(e,i)=>{const n=K.ev.length,mv='<button class="x" type="button" data-mv="-1" data-i="'+i+'" aria-label="Subir"'+(i?'':' disabled')+'>↑</button><button class="x" type="button" data-mv="1" data-i="'+i+'" aria-label="Bajar"'+(i<n-1?'':' disabled')+'>↓</button><button class="x" type="button" data-del="'+i+'" aria-label="Eliminar">✕</button>';
+const evHTML=(e,i)=>{const n=K.ev.length,mv='<span class="mv"><button class="x" type="button" data-mv="-1" data-i="'+i+'" aria-label="Subir"'+(i?'':' disabled')+'>↑</button><button class="x" type="button" data-mv="1" data-i="'+i+'" aria-label="Bajar"'+(i<n-1?'':' disabled')+'>↓</button><button class="x" type="button" data-del="'+i+'" aria-label="Eliminar">✕</button></span>';
   if(e.k==='p'){const h=e.t==='h';return'<div class="ev"><header><span class="tag">Prórroga</span><b>Modificación '+(i+1)+'</b>'+mv+'</header>'+
     '<div class="seg" style="margin-top:10px" data-seg="'+i+'"><button type="button" data-v="c" aria-pressed="'+!h+'">Calendario</button><button type="button" data-v="h" aria-pressed="'+h+'">Hábiles</button></div>'+
     '<div class="row" style="margin-top:4px">'+(h?'':'<div><label for="e'+i+'a">Años</label><input type="number" min="0" inputmode="numeric" id="e'+i+'a" data-i="'+i+'" data-f="a" value="'+esc(e.a||'')+'"></div><div><label for="e'+i+'m">Meses</label><input type="number" min="0" inputmode="numeric" id="e'+i+'m" data-i="'+i+'" data-f="m" value="'+esc(e.m||'')+'"></div>')+
@@ -809,9 +960,9 @@ const AMP=['Cumplimiento','Buen manejo y correcta inversión del anticipo','Pago
 const semC=n=>{const d=n-today();return d<0?['r','Vencido hace '+pl(-d,'día','días')]:d<=30?['a',d===0?'Vence hoy':'Vence en '+pl(d,'día','días')]:['v','Vigente · '+pl(d,'día','días')]};
 const semH=n=>{const s=semC(n);return'<span class="sem '+s[0]+'">'+s[1]+'</span>'};
 const cEnd=c=>{const C=kCalc(c.k||{});return C.end!==undefined?C:null};
-const polReq=(p,C)=>{if(!C)return null;const a=num(p.ea||''),m=num(p.em||'');if(isNaN(a)||isNaN(m)||(!a&&!m))return null;return addM(C.end,a*12+m)};
+const polReq=(p,C)=>{if(!C)return null;if(!String(p.ea||'').trim()&&!String(p.em||'').trim())return null;const a=num(p.ea||''),m=num(p.em||'');if(isNaN(a)||isNaN(m))return null;return addM(C.end,a*12+m)};
 const polOut=(p,C)=>{const h=fromISO(p.hasta);let x=h===null?'<span class="sem g">Sin fecha de vigencia</span>':semH(h);const r=polReq(p,C);
-  if(r!==null)x+=h!==null&&h>=r?' <span style="color:#15803d">✓ Cubre lo exigido (hasta el '+fmt(r)+')</span>':' <b style="color:var(--red)">⚠ Debe ampliarse hasta el '+fmt(r)+'</b>'+(h!==null?' (faltan '+pl(r-h,'día','días')+' de cobertura)':'');
+  if(r!==null)x+=h!==null&&h>=r?' <span style="color:#15803d">✓ Cubre lo exigido (hasta el '+fmt(r)+')</span>':' <b style="color:var(--red)">⚠ Debe ampliarse hasta el '+fmt(r)+'</b>'+(h!==null?' ('+(r-h===1?'falta ':'faltan ')+pl(r-h,'día','días')+' de cobertura)':'');
   else if(!C&&(p.ea||p.em))x+=' Complete los hitos del contrato para calcular la cobertura exigida.';
   return x};
 const OPEN=new Set();
@@ -820,14 +971,14 @@ const pinp=(ci,pj,f,l,v,type)=>'<div><label for="p'+f+ci+'_'+pj+'">'+l+'</label>
 const stTxt=(c,C)=>[c.ctr?'Contratista: '+esc(c.ctr):'',c.sup?'Supervisor: '+esc(c.sup):'',C?'Terminación vigente: <b>'+fmt(C.end)+'</b>':'Abra el contrato en Hitos para registrar inicio, plazo y modificaciones.'].filter(Boolean).join(' · ');
 const polHTML=(ci,pj,p,C)=>'<div class="pol"><div class="row"><div><label for="pam'+ci+'_'+pj+'">Amparo</label><select id="pam'+ci+'_'+pj+'" data-c="'+ci+'" data-p="'+pj+'" data-f="am">'+AMP.map(a=>'<option'+(a===p.am?' selected':'')+'>'+a+'</option>').join('')+'</select></div>'+
   pinp(ci,pj,'no','Póliza No.',p.no,'text')+pinp(ci,pj,'hasta','Vigente hasta',p.hasta,'date')+'</div>'+
-  '<div class="row">'+pinp(ci,pj,'ea','Debe cubrir: años después de la terminación',p.ea,'number')+pinp(ci,pj,'em','Y meses',p.em,'number')+'</div>'+
+  '<div class="row">'+pinp(ci,pj,'ea','Debe cubrir + años',p.ea,'number')+pinp(ci,pj,'em','+ meses',p.em,'number')+'</div><p class="note" style="margin-top:4px">Tiempo que la póliza debe seguir vigente después de la terminación del contrato. <a href="#guia" data-guia="g-polizas">¿Qué escribo en &ldquo;Debe cubrir&rdquo;?</a></p>'+
   '<p class="note" id="po'+ci+'_'+pj+'">'+polOut(p,C)+'</p><button class="x2" type="button" data-pdel="'+ci+'_'+pj+'">Quitar amparo</button></div>';
 const card=(c,ci)=>{const C=cEnd(c);
   return'<div class="card"><header><b id="sn'+ci+'">'+esc(c.ref||'Contrato sin nombre')+'</b><span id="ss'+ci+'">'+(C?semH(C.end):'<span class="sem g">Sin hitos</span>')+'</span></header>'+
   '<p class="note" id="st'+ci+'">'+stTxt(c,C)+'</p>'+
   '<details class="norma" data-open="'+esc(c.id)+'"'+(OPEN.has(c.id)?' open':'')+'><summary>Datos del contrato y pólizas ('+c.pol.length+')</summary>'+
   '<div class="row">'+cinp(ci,'ref','Contrato No. / objeto',c.ref)+cinp(ci,'ctr','Contratista',c.ctr)+'</div><div class="row">'+cinp(ci,'sup','Supervisor',c.sup)+cinp(ci,'aseg','Aseguradora',c.aseg)+'</div>'+
-  '<h3>Pólizas y amparos</h3>'+(c.pol.length?c.pol.map((p,pj)=>polHTML(ci,pj,p,C)).join(''):'<p class="note">Sin amparos registrados.</p>')+
+  '<h3>Pólizas y amparos <button class="help" type="button" data-guia="g-polizas" aria-label="Ayuda sobre pólizas">?</button></h3>'+(c.pol.length?c.pol.map((p,pj)=>polHTML(ci,pj,p,C)).join(''):'<p class="note">Sin amparos registrados.</p>')+
   '<div class="btns" style="margin-bottom:14px"><button class="btn sm" type="button" data-padd="'+ci+'">+ Amparo</button></div></details>'+
   '<div class="btns"><button class="btn sm" type="button" data-openk="'+ci+'">Abrir en Hitos</button><button class="btn ghost sm" type="button" data-pdf="'+ci+'" data-pro>Informe PDF</button><button class="x2" type="button" data-del="'+ci+'">Eliminar</button></div></div>'};
 const alertsRun=()=>{const T=today(),L=[];
@@ -885,9 +1036,13 @@ $('s-res').addEventListener('change',async e=>{const f=e.target.files&&e.target.
   if(!confirm('Restaurar la copia del '+(o.fecha||'')+' reemplaza los datos actuales de este equipo. ¿Continuar?'))return;
   Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(KEY)&&typeof v==='string')try{localStorage.setItem(k,v)}catch(err){}});location.reload()});
 let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(drawTL,150)});
+/* ================= GUÍA ================= */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-guia]');if(!a)return;e.preventDefault();const d=$(a.dataset.guia);if(!d)return;
+  if(location.hash!=='#guia')location.hash='#guia';d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)});
+$('g-print').addEventListener('click',()=>{document.querySelectorAll('#v-guia details').forEach(d=>d.open=true);document.querySelectorAll('#v-guia img').forEach(i=>i.loading='eager');setTimeout(()=>window.print(),400)});
 /* ================= NAVEGACIÓN ================= */
 document.querySelectorAll('[data-hoy]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.hoy);i.value=toISO(today());i.dispatchEvent(new Event('input'))}));
-const V=['plazo','contrato','supervision','entre','calendario','info'];
+const V=['plazo','contrato','supervision','entre','calendario','guia','info'];
 const route=()=>{const h=location.hash.slice(1);if(h.startsWith('lic=')){const code=decodeURIComponent(h.slice(4));history.replaceState(null,'','#info');licSet(code).then(r=>{proAsk('');$('pro-msg').innerHTML=LMSG[r]});return route()}
   const v=V.includes(h)?h:'plazo';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
