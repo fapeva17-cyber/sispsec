@@ -132,6 +132,15 @@ body:not(.pro) [data-pro]::after{content:" 🔒"}
 foot,footer{display:block;text-align:center;font-size:13px;color:var(--mut);padding:18px 16px 110px;border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
 /* ---- SIS*P*SEC: Pro, supervisión, línea de tiempo ---- */
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.plan.top{border:2px solid var(--blue);background:var(--bsoft)}
+.plan>b{color:var(--ink)!important;font-size:16px}.plan.top>b{color:var(--blue)!important}
+.plan .pr{font-size:22px;font-weight:700;color:var(--ink)}.plan small{color:var(--mut);font-size:12.5px;margin-bottom:8px}.plan .btn{margin-top:auto;justify-content:center;text-decoration:none!important}
+#pro-dlg .contact .btn{text-decoration:none!important}
+.renew{max-width:980px;margin:12px auto 0;padding:10px 14px;border-radius:12px;background:var(--asoft);color:var(--amber);font-size:14.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.renew .btn{margin-left:auto}
+@media(max-width:700px){.renew{margin:10px 12px 0}}
 .tm{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:.02em}
 .pill{display:inline-block;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:#f2a516;color:#14110f;vertical-align:middle}
 .pill.on{background:#16a34a;color:#fff}
@@ -264,12 +273,13 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
   </nav>
 </header>
 
+<div class="renew" id="renew" hidden></div>
 <div id="gate" hidden>
   <div class="seal" style="max-width:440px;background:var(--bg)">
     <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
     <h2 class="tm">SIS*P*SEC</h2>
-    <p style="margin:6px 0 0">Su prueba gratuita terminó. Para seguir usando la aplicación, active su licencia.</p>
-    <div class="btns"><button class="btn" type="button" id="gate-act">Activar mi código</button></div>
+    <p style="margin:6px 0 0" id="gate-t">Su prueba gratuita terminó. Para seguir usando la aplicación, active su licencia.</p>
+    <div class="btns"><button class="btn" type="button" id="gate-act">Ver planes o activar mi código</button></div>
     <p class="note">¿Aún no la tiene? Con gusto le atendemos:</p>
     <div class="contact"><a class="btn ghost" href="https://wa.me/573115934074?text=Hola%2C%20quiero%20comprar%20SIS*P*SEC">WhatsApp 311 593 4074</a><a class="btn ghost" href="mailto:consultoresyproyectosintegral@gmail.com?subject=Compra%20SIS*P*SEC">Correo</a></div>
     <p class="note">Sus datos siguen guardados en este equipo.</p>
@@ -579,7 +589,7 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
    <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
    <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
    <p><b>¿Se guarda automáticamente?</b> En Supervisión, no: los cambios de un contrato se guardan al pulsar <b>Guardar cambios</b>. Las calculadoras (Calcular plazo, Hitos, Días entre fechas) sí recuerdan solas lo último que escribió.</p>
-   <p><b>¿Cuánto cuesta?</b> La licencia Pro cuesta $120.000 por año, impuestos incluidos, para una persona en su celular y su computador. Antes puede probar todo gratis durante 7 días. Para entidades o grupos de supervisores hay cotización especial.</p>
+   <p><b>¿Cuánto cuesta?</b> La licencia Pro cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> (ahorra 4 meses), impuestos incluidos, para una persona en su celular y su computador. Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
    <p><b>¿La app envía el correo por mí?</b> No: abre su propio programa de correo con el mensaje listo; usted lo revisa, adjunta el PDF si quiere y lo envía.</p>
    <p><b>¿Necesito internet?</b> No, salvo para instalarla y recibir actualizaciones.</p>
    <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no los envía a ningún servidor.</p>
@@ -665,10 +675,13 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
       <li>Bitácora y requerimientos con plantillas: carta en PDF, correo listo y control del plazo de respuesta.</li>
       <li>Vencimientos al calendario del celular con avisos.</li>
     </ul>
-    <p style="margin:0 0 4px;font-size:20px"><b>$120.000</b> por año <small style="color:var(--mut);font-size:13px;white-space:nowrap">· impuestos incluidos</small></p>
-    <p class="note" style="margin-top:0">Licencia para una persona, en su celular y su computador. Escríbanos y le enviamos su código de activación. <b>Entidades y grupos de supervisores:</b> solicite cotización.</p>
+    <div class="planes">
+      <div class="plan"><b>Mensual</b><span class="pr">$15.000</span><small>al mes</small><a class="btn ghost sm" data-pay="m" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
+      <div class="plan top"><b>Anual</b><span class="pr">$120.000</span><small>al año · ahorra 4 meses</small><a class="btn sm" data-pay="a" href="#" target="_blank" rel="noopener">Pagar anual</a></div>
+    </div>
+    <p class="note" style="margin-top:8px">Precios con impuestos incluidos. Licencia para una persona, en su celular y su computador. Pague con tarjeta, PSE o Nequi y envíenos el comprobante: le enviamos su código de activación. <b>Entidades y grupos de supervisores:</b> solicite cotización.</p>
     <div class="contact">
-      <a class="btn" href="https://wa.me/573115934074?text=Hola%2C%20quiero%20comprar%20SIS*P*SEC%20Pro">Comprar por WhatsApp</a>
+      <a class="btn" href="https://wa.me/573115934074?text=Hola%2C%20ya%20pagu%C3%A9%20SIS*P*SEC%20Pro%20(plan%20mensual%20%2F%20anual).%20Adjunto%20el%20comprobante.%20Mi%20nombre%20es%3A%20" target="_blank" rel="noopener">Ya pagué: enviar comprobante</a>
       <a class="btn ghost" href="mailto:consultoresyproyectosintegral@gmail.com?subject=Compra%20SIS*P*SEC%20Pro">Por correo</a>
       <a class="btn ghost" href="https://wa.me/573115934074?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20SIS*P*SEC%20para%20mi%20entidad">Cotización para entidades</a>
     </div>
@@ -985,6 +998,12 @@ $('x-list').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if
 /* ================= LICENCIA ================= */
 /* MODO 'pago': toda la app requiere licencia tras PRUEBA días. MODO 'freemium': lo básico gratis y lo marcado 🔒 requiere licencia. */
 const MODO='pago',PRUEBA=7;
+/* ENLACES DE PAGO: pegue aquí los enlaces de Wompi o Mercado Pago. Mientras estén vacíos, los botones abren WhatsApp. */
+const PAGO={m:'',a:''},AVISO=5;
+const WA='https://wa.me/573115934074?text=';
+document.querySelectorAll('[data-pay]').forEach(a=>{const k=a.dataset.pay,n=k==='m'?'mensual':'anual';
+  if(/^https:\/\//.test(PAGO[k]))a.href=PAGO[k];else{a.href=WA+encodeURIComponent('Hola, quiero comprar SIS*P*SEC Pro, plan '+n+'.');a.textContent='Comprar '+n}});
+let LEXP=null;
 const PUB={kty:'EC',crv:'P-256',x:'75yisAbBI6xrNwvqc8At3TJhhhaXIX7D_sRKripijWY',y:'0R1CoWgkDbReTo91v9gaWLWon3ju_8KLAbVlZlVNyNY',ext:true};
 let PRO=false,LIC=null;
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
@@ -996,12 +1015,17 @@ const trialLeft=()=>{let t0=null;try{t0=fromISO(localStorage.getItem(KEY+'-t0')|
 const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl>0);document.body.classList.toggle('pro',PRO);
   const pill=$('pro-pill');pill.textContent=LIC?'LICENCIA ✓':pago?(tl>0?'PRUEBA · '+pl(tl,'día','días'):'SIN LICENCIA'):'GRATIS';pill.classList.toggle('on',!!LIC);
   $('gate').hidden=!(pago&&!PRO);
-  const x=LIC&&fromISO(LIC.x||'');
-  $('lic-st').innerHTML=LIC?'Licencia activa a nombre de <b>'+esc(LIC.n||'')+'</b>'+(x?', vigente hasta el '+fmt(x)+'.':', sin vencimiento.'):pago?(tl>0?'Está usando la prueba gratuita: '+(tl===1?'le queda 1 día':'le quedan '+tl+' días')+'. Compre su licencia para seguir usando SIS*P*SEC.':'La prueba gratuita terminó. Active su licencia para seguir usando SIS*P*SEC.'):'Versión gratuita. Las funciones marcadas con 🔒 requieren licencia Pro.';
+  const x=LIC&&fromISO(LIC.x||''),xe=LEXP&&fromISO(LEXP.x||'');
+  $('gate-t').textContent=xe?'Su licencia venció el '+fmt(xe)+'. Renuévela para seguir usando la aplicación; sus datos siguen guardados.':'Su prueba gratuita terminó. Para seguir usando la aplicación, active su licencia.';
+  const rn=$('renew'),fl=x?x-today():null;let rt='';
+  if(LIC&&fl!==null&&fl<=AVISO)rt='Su licencia vence el <b>'+fmt(x)+'</b> ('+(fl===0?'hoy':'faltan '+pl(fl,'día','días'))+'). Renuévela para no interrumpir su trabajo.';
+  else if(!LIC&&pago&&tl>0&&tl<=2)rt='Su prueba gratuita termina en <b>'+pl(tl,'día','días')+'</b>. Elija su plan para seguir usando SIS*P*SEC.';
+  rn.innerHTML=rt?'<span>⏰ '+rt+'</span><button class="btn sm" type="button" data-buy>'+(LIC?'Renovar':'Ver planes')+'</button>':'';rn.hidden=!rt;
+  $('lic-st').innerHTML=xe&&!LIC?'Su licencia venció el '+fmt(xe)+'. Renuévela con un código nuevo.':LIC?'Licencia activa a nombre de <b>'+esc(LIC.n||'')+'</b>'+(x?', vigente hasta el '+fmt(x)+'.':', sin vencimiento.'):pago?(tl>0?'Está usando la prueba gratuita: '+(tl===1?'le queda 1 día':'le quedan '+tl+' días')+'. Compre su licencia para seguir usando SIS*P*SEC.':'La prueba gratuita terminó. Active su licencia para seguir usando SIS*P*SEC.'):'Versión gratuita. Las funciones marcadas con 🔒 requieren licencia Pro.';
   $('lic-off').hidden=!LIC;
   try{kRun()}catch(e){}try{sRun()}catch(e){}};
-const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';LIC=r.p;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();return'ok'};
-const LMSG={ok:'<div class="warn" style="background:#dcfce7;color:#15803d">Licencia activada ✓ Gracias por su compra.</div>',bad:'<div class="err">El código no es válido. Cópielo completo, tal como se lo enviamos.</div>',exp:'<div class="err">Este código ya venció. Escríbanos para renovarlo.</div>'};
+const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';LIC=r.p;LEXP=null;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();return'ok'};
+const LMSG={ok:'<div class="warn" style="background:#dcfce7;color:#15803d">Licencia activada ✓ Gracias por su compra.</div>',bad:'<div class="err">El código no es válido. Cópielo completo, tal como se lo enviamos.</div>',exp:'<div class="err">Este código ya venció. Elija un plan arriba para renovarlo.</div>'};
 const dlg=$('pro-dlg');
 const proAsk=msg=>{$('pro-what').textContent=msg||'';$('pro-msg').innerHTML='';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 $('pro-close').addEventListener('click',()=>dlg.close());
@@ -1273,7 +1297,7 @@ const route=()=>{const h=location.hash.slice(1);if(h.startsWith('lic=')){const c
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL()};
 window.addEventListener('hashchange',route);
 applyLic();kForm();allRun();route();
-(async()=>{let c=null;try{c=localStorage.getItem(KEY+'-lic')}catch(e){}if(c){const r=await licCheck(c);if(r&&!r.exp)LIC=r.p}applyLic()})();
+(async()=>{let c=null;try{c=localStorage.getItem(KEY+'-lic')}catch(e){}if(c){const r=await licCheck(c);if(r&&!r.exp)LIC=r.p;else if(r&&r.exp)LEXP=r.p}applyLic()})();
 
 /* ================= APP INSTALABLE ================= */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
