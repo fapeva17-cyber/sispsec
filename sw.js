@@ -1,9 +1,9 @@
 /* SIS*P*SEC — funcionamiento sin internet.
    Al publicar una versión nueva, cambie VERSION para que los equipos la descarguen. */
-const VERSION = 'sps-1.0.1';
+const VERSION = 'sps-1.0.2';
 const APP = ['./', './index.html', './manifest.webmanifest', './lib/jspdf.umd.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
-  './guia/g01-licencia.jpg', './guia/g02-dialogo.jpg', './guia/g03-plazo-datos.jpg', './guia/g04-plazo-resultado.jpg', './guia/g05-hitos-contrato.jpg', './guia/g06-hitos-modif.jpg', './guia/g07-hitos-resultado.jpg', './guia/g08-sup-alertas.jpg', './guia/g09-sup-poliza.jpg', './guia/g10-sup-tarjeta.jpg', './guia/g11-entre.jpg', './guia/g12-calendario.jpg', './guia/g13-respaldo.jpg'];
+  './guia/g01-licencia.jpg', './guia/g02-dialogo.jpg', './guia/g03-plazo-datos.jpg', './guia/g04-plazo-resultado.jpg', './guia/g05-hitos-contrato.jpg', './guia/g06-hitos-modif.jpg', './guia/g07-hitos-resultado.jpg', './guia/g08-sup-alertas.jpg', './guia/g09-sup-poliza.jpg', './guia/g10-sup-lista.jpg', './guia/g11-entre.jpg', './guia/g12-calendario.jpg', './guia/g13-respaldo.jpg', './guia/g14-sup-ficha.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(APP)).then(() => self.skipWaiting()));

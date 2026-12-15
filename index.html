@@ -23,7 +23,7 @@
    COLOUR blanco, tinta casi negra, ultramar #1d2bd8 dominante, rojo sello #c2261d para no hábiles
    TYPE Spectral (títulos, fecha resultado) + Inter (todo lo demás)
    LAYOUT laptop: datos a la izquierda, resultado y calendario a la derecha; teléfono: datos, resultado, barra fija abajo */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mut:light-dark(#5b5a66,#a3a2b4);--line:light-dark(#dcdce3,#2a2b3d);--soft:light-dark(#f3f4fb,#161828);--blue:light-dark(#1d2bd8,#8f9bff);--blueink:light-dark(#ffffff,#0d0e18);--bsoft:light-dark(#e3e6ff,#232857);--red:light-dark(#c2261d,#ff8a80);--rsoft:light-dark(#fde8e6,#3a1b1d);--amber:light-dark(#8a5a00,#f2c46d);--asoft:light-dark(#fff3d6,#33280f)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mut:light-dark(#5b5a66,#a3a2b4);--line:light-dark(#dcdce3,#2a2b3d);--soft:light-dark(#f3f4fb,#161828);--blue:light-dark(#1d2bd8,#8f9bff);--blueink:light-dark(#ffffff,#0d0e18);--bsoft:light-dark(#e3e6ff,#232857);--red:light-dark(#c2261d,#ff8a80);--rsoft:light-dark(#fde8e6,#3a1b1d);--amber:light-dark(#8a5a00,#f2c46d);--asoft:light-dark(#fff3d6,#33280f)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -165,6 +165,25 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 .prods small{color:var(--mut);font-size:14px}
 .contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .contact a{text-decoration:none}
+/* ---- Supervisión: lista, ficha y edición ---- */
+#s-home,#s-fic{max-width:980px;margin:0 auto}
+.k-edt{display:none}body.ked .k-edt{display:inline}body.ked .k-calc{display:none!important}
+.ctab,.mini,.kv{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th,.ctab td,.mini th,.mini td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctab th,.mini th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.ctab{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ctab tbody tr{cursor:pointer}.ctab tbody tr:hover,.ctab tbody tr:focus-visible{background:var(--bsoft);outline:none}
+.ctab td b{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ctab small,.mini small{display:block;color:var(--mut);font-size:12px;font-weight:400;margin-top:2px}
+.ctab .n,.mini .n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctab .sem,.mini .sem{font-size:12px;padding:2px 8px}
+.kv tr{border-bottom:1px solid var(--line)}
+.kv th{width:40%;text-align:left;font-weight:500;color:var(--mut);padding:7px 10px 7px 0;vertical-align:top;font-size:13px;border:0}
+.kv td{padding:7px 0;border:0}
+.ftit{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.ftit h2{margin:0;font-size:24px}
+.fic .panel h3:first-of-type{margin-top:14px}
+.edbar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.ctab,.mini{font-size:13px}.ctab th,.ctab td,.mini th,.mini td{padding:7px 4px}.mini th,.ctab th{font-size:11px}}
 /* ---- Guía ---- */
 .guia{max-width:860px;margin:0 auto}
 .guia .toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
@@ -292,12 +311,14 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 <section id="v-contrato" hidden>
   <div class="grid">
     <div>
+      <div id="k-ed">
       <div class="panel">
-        <h2>Contrato</h2>
+        <h2><span class="k-calc">Contrato</span><span class="k-edt">Plazo y modificaciones</span></h2>
+        <p class="note k-calc" style="margin-top:0">Calculadora libre: sirve para cualquier contrato y no cambia los contratos que tiene en Supervisión.</p>
         <p class="note" style="margin-top:0" id="k-sample">Datos de ejemplo: cámbielos por los de su contrato o pulse Limpiar.</p>
-        <div class="btns" style="margin-top:0"><button class="btn sm" type="button" id="k-save" data-pro>Guardar en Mis contratos</button><span class="note" id="k-saved" style="margin:0;align-self:center"></span></div>
-        <label for="k-ref">Contrato No. / objeto (opcional, sale en el informe)</label>
-        <input type="text" id="k-ref" maxlength="160" placeholder="Ej.: Contrato 045 de 2026 - Obra vía urbana">
+        <div class="btns k-calc" style="margin-top:0"><button class="btn sm" type="button" id="k-save" data-pro>Guardar en Mis contratos</button><span class="note" id="k-saved" style="margin:0;align-self:center"></span></div>
+        <div class="k-calc"><label for="k-ref">Contrato No. / objeto (opcional, sale en el informe)</label>
+        <input type="text" id="k-ref" maxlength="160" placeholder="Ej.: Contrato 045 de 2026 - Obra vía urbana"></div>
         <label for="k-ini">Fecha de inicio (acta de inicio) <button class="hoy" data-hoy="k-ini" type="button">Hoy</button></label>
         <input type="date" id="k-ini">
         <label>Plazo inicial · tipo de días</label>
@@ -316,7 +337,8 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
         <h2>Modificaciones <button class="help" type="button" data-guia="g-hitos" aria-label="Ayuda sobre prórrogas y suspensiones">?</button></h2>
         <p class="note" style="margin-top:0">Se aplican en el orden de la lista. La prórroga corre desde el día siguiente a la terminación vigente. La suspensión y su ampliación corren la terminación tantos días como dure la pausa; puede indicarlas por duración o por fecha de reinicio.</p>
         <div id="k-evs"></div>
-        <div class="btns"><button class="btn" type="button" id="k-addp">+ Prórroga</button><button class="btn" type="button" id="k-adds">+ Suspensión</button><button class="btn" type="button" id="k-adda">+ Ampliación de suspensión</button><button class="btn ghost" type="button" id="k-clear">Limpiar</button></div>
+        <div class="btns"><button class="btn" type="button" id="k-addp">+ Prórroga</button><button class="btn" type="button" id="k-adds">+ Suspensión</button><button class="btn" type="button" id="k-adda">+ Ampliación de suspensión</button><button class="btn ghost k-calc" type="button" id="k-clear">Limpiar</button></div>
+      </div>
       </div>
       <div class="fine">
         <p><b>Cómo se calculan los hitos.</b> <b>Plazo inicial:</b> con “restar un día”, el día del acta de inicio cuenta como día 1. <b>Prórroga:</b> corre desde el día siguiente a la terminación vigente. <b>Suspensión:</b> desde la fecha de suspensión el contrato ya no se ejecuta; los días por ejecutar van de ese día a la terminación vigente y se cumplen a partir del reinicio. <b>Ampliación de suspensión:</b> prolonga la última suspensión desde su fecha de reinicio y suma esos días a la terminación. Una suspensión no puede empezar después de la terminación vigente.</p>
@@ -332,8 +354,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 
 <!-- ============ SUPERVISIÓN ============ -->
 <section id="v-supervision" hidden>
-  <div class="grid">
-    <div>
+  <div id="s-home">
       <div class="panel">
         <h2>Supervisión <button class="help" type="button" data-guia="g-sup" aria-label="Ayuda sobre supervisión">?</button></h2>
         <p class="note" style="margin-top:0">Sus contratos guardados, la vigencia de las pólizas y lo que vence pronto. Todo queda guardado en este dispositivo y funciona sin internet.</p>
@@ -343,7 +364,9 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
         <div class="btns"><button class="btn" type="button" id="s-new" data-pro>+ Nuevo contrato</button><button class="btn ghost" type="button" id="s-ics" data-pro>Enviar vencimientos al calendario</button></div>
         <p class="note" id="s-icsmsg"></p>
       </div>
-      <div class="panel" style="margin-top:16px">
+      <h2 style="font-size:28px;margin-top:24px">Mis contratos</h2>
+      <div id="s-list"></div>
+      <div class="panel" style="margin-top:24px">
         <h2>Copia de respaldo</h2>
         <p class="note" style="margin-top:0">Si pierde o cambia el celular, sus datos se pierden. Descargue la copia y guárdela en Drive o en su correo; con ella los recupera.</p>
         <div class="btns"><button class="btn" type="button" id="s-bak">Descargar copia</button><label class="btn ghost" for="s-res" style="display:inline-flex;align-items:center;margin:0">Restaurar copia</label><input type="file" id="s-res" accept=".json,application/json" hidden></div>
@@ -353,12 +376,8 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
         <p><b>Pólizas.</b> Para cada amparo escriba la fecha hasta la que está vigente y, si quiere, cuánto tiempo debe cubrir después de la terminación del contrato (lo fija el contrato o el pliego). La app calcula la fecha exigida con la terminación vigente, incluidas prórrogas y suspensiones, y avisa si hay que pedir la ampliación. Pago de salarios y prestaciones: plazo del contrato y tres años más. Estabilidad de la obra: se cuenta desde el recibo a satisfacción. Régimen de garantías: Decreto 1082 de 2015.</p>
         <p><b>Calendario.</b> El archivo de vencimientos se abre con la app de calendario del celular (Google Calendar, Samsung, Outlook o iPhone) y deja avisos 7 días y 1 día antes, aunque SIS*P*SEC esté cerrada.</p>
       </div>
-    </div>
-    <div>
-      <h2 style="font-size:28px">Mis contratos</h2>
-      <div id="s-list"></div>
-    </div>
   </div>
+  <div id="s-fic" class="fic" hidden></div>
 </section>
 
 <!-- ============ DÍAS ENTRE FECHAS ============ -->
@@ -419,9 +438,10 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 
   <details class="gch" id="g-inicio"><summary><span class="n">1</span>Empezar: instalar y activar</summary><div class="gb">
    <ol class="steps">
-    <li><b>Instale la app.</b> En Android abra la dirección en Chrome y toque “Instalar app” arriba (o el menú ⋮ › “Instalar aplicación”). En iPhone, en Safari: Compartir › “Agregar a pantalla de inicio”. Aparece el ícono del escudo con el búho.</li>
+    <li><b>Instale la app.</b> En Android abra la dirección en Chrome y toque “Instalar app” arriba (o el menú ⋮ › “Instalar aplicación”). En iPhone abra la dirección en <b>Safari</b>, toque Compartir (el cuadro con la flecha) › “Agregar a pantalla de inicio” › Agregar. Aparece el ícono del escudo con el búho.</li>
     <li><b>Prueba gratuita.</b> Durante 7 días puede usar todo. Arriba, junto al nombre, la etiqueta dice “PRUEBA · N días”.</li>
     <li><b>Active su licencia.</b> Después de comprar recibirá un mensaje con un enlace y un código. Toque el enlace desde el equipo donde usa la app y la licencia se activa sola. Si no, vaya a <b>Información › Activar o comprar Pro</b>, pegue el código completo (empieza por <code>SPS1-</code>) y pulse <b>Activar</b>.</li>
+    <li><b>En iPhone</b>, la app instalada guarda sus datos aparte de Safari. Active la licencia <b>dentro de la app instalada</b>: ábrala desde el ícono, vaya a Información › Activar y pegue el código. Si toca el enlace, se abre en Safari y la licencia queda solo allí.</li>
     <li>La etiqueta cambia a <b>“LICENCIA ✓”</b>. Desde ese momento no necesita internet para usarla.</li>
    </ol>
    <figure><img src="guia/g01-licencia.jpg" alt="Información › Su licencia: estado de la prueba o de la licencia." loading="lazy"><figcaption>Información › Su licencia: estado de la prueba o de la licencia.</figcaption></figure>
@@ -464,32 +484,34 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
    <figure><img src="guia/g07-hitos-resultado.jpg" alt="Resultado: terminación vigente y línea de tiempo." loading="lazy"><figcaption>Resultado: terminación vigente y línea de tiempo.</figcaption></figure>
    <div class="ej"><b>Ejemplo</b>Acta de inicio 01/10/2026, plazo 3 meses → termina el 01/01/2027. Prórroga de 1 mes → 01/02/2027. Suspensión desde el 15/11/2026 por 10 días → reinicia el 25/11/2026 y la terminación se corre 10 días: <b>11/02/2027</b>.</div>
    <p><b>Cómo leer la línea de tiempo:</b> azul = plazo inicial; azul medio = prórrogas; rayas naranjas = suspensión; azul claro = días que se corrió la terminación por la suspensión; línea roja = hoy.</p>
-   <div class="tip"><b>Guardar el contrato</b>Pulse <b>Guardar en Mis contratos</b> para llevarlo a Supervisión. Desde ahí, cada cambio en los hitos se guarda solo.</div>
+   <div class="tip"><b>Calculadora libre o contrato supervisado</b>La pestaña Hitos es una calculadora: sirve para cualquier contrato y no cambia los que tiene en Supervisión. Si quiere hacerle seguimiento, pulse <b>Guardar en Mis contratos</b>: se crea una copia en Supervisión. Las prórrogas y suspensiones posteriores de ese contrato se registran en su ficha, con <b>Editar</b>.</div>
   </div></details>
 
   <details class="gch" id="g-sup"><summary><span class="n">4</span>Supervisión: Mis contratos y alertas</summary><div class="gb">
    <ol class="steps">
-    <li><b>Agregue contratos</b> con “Guardar en Mis contratos” (desde Hitos) o con <b>+ Nuevo contrato</b>.</li>
-    <li>En cada tarjeta, abra <b>Datos del contrato y pólizas</b> y escriba contratista, supervisor y aseguradora.</li>
-    <li><b>Abrir en Hitos</b> lleva el contrato a la pestaña de hitos para registrar o corregir prórrogas y suspensiones.</li>
+    <li><b>Agregue un contrato</b> con <b>+ Nuevo contrato</b>. Se abre el formulario: escriba los datos, el acta de inicio, el plazo, las modificaciones y las pólizas, y pulse <b>Guardar cambios</b>. También puede calcularlo primero en Hitos y pulsar “Guardar en Mis contratos”.</li>
+    <li><b>Mis contratos</b> es una tabla corta: contrato, contratista, terminación vigente y estado. Toque el nombre del contrato para abrir su <b>ficha</b>.</li>
+    <li>La <b>ficha</b> muestra todo en tablas pequeñas, solo para leer: datos, línea de tiempo, hitos y pólizas. Con <b>← Mis contratos</b> vuelve a la lista.</li>
+    <li>Para corregir algo, o registrar una prórroga, una suspensión o el anexo de una póliza, pulse <b>Editar</b>. <b>Nada se guarda hasta que pulse Guardar cambios</b>; con <b>Cancelar</b> deja el contrato como estaba. Si sale sin guardar, la app le pregunta antes de descartar.</li>
     <li>El panel <b>Alertas</b> muestra lo que vence en los próximos 45 días (o venció en los últimos 30) y las pólizas que hay que pedir ampliar.</li>
     <li><b>Enviar vencimientos al calendario</b> descarga un archivo; ábralo y su calendario (Google, Samsung, Outlook o iPhone) agrega las fechas con avisos 7 días y 1 día antes.</li>
     <li><b>Informe PDF</b> genera el informe de supervisión con hitos, línea de tiempo y pólizas.</li>
    </ol>
    <figure><img src="guia/g08-sup-alertas.jpg" alt="Alertas: vencimientos próximos y acciones pendientes." loading="lazy"><figcaption>Alertas: vencimientos próximos y acciones pendientes.</figcaption></figure>
-   <figure><img src="guia/g10-sup-tarjeta.jpg" alt="Tarjeta del contrato con su semáforo." loading="lazy"><figcaption>Tarjeta del contrato con su semáforo.</figcaption></figure>
-   <table class="gt"><tr><th>Color</th><th>Significa</th></tr><tr><td><span class="sem v">Vigente</span></td><td>Faltan más de 30 días.</td></tr><tr><td><span class="sem a">Vence pronto</span></td><td>Vence en 30 días o menos.</td></tr><tr><td><span class="sem r">Vencido / Acción</span></td><td>Ya venció, o hay que pedir la ampliación de una póliza.</td></tr></table>
+   <figure><img src="guia/g10-sup-lista.jpg" alt="Mis contratos: un renglón por contrato con su estado." loading="lazy"><figcaption>Mis contratos: un renglón por contrato con su estado.</figcaption></figure>
+   <figure><img src="guia/g14-sup-ficha.jpg" alt="Ficha del contrato: datos y pólizas en tablas, con el botón Editar." loading="lazy"><figcaption>Ficha del contrato: datos y pólizas en tablas, con el botón Editar.</figcaption></figure>
+   <table class="gt"><tr><th>Estado</th><th>Significa</th></tr><tr><td><span class="sem v">Al día</span></td><td>El contrato y sus pólizas no requieren acción en los próximos 30 días.</td></tr><tr><td><span class="sem a">Termina en N días</span> <span class="sem a">Póliza vence pronto</span></td><td>El contrato termina o una póliza vence en 30 días o menos.</td></tr><tr><td><span class="sem r">Ampliar póliza</span></td><td>Una póliza no cubre lo exigido o venció con el contrato en ejecución: pida el anexo.</td></tr><tr><td><span class="sem g">Terminado</span> <span class="sem g">Sin hitos</span></td><td>El plazo ya terminó, o faltan la fecha de inicio y el plazo.</td></tr></table>
   </div></details>
 
   <details class="gch" id="g-polizas"><summary><span class="n">5</span>Pólizas: qué es “Debe cubrir”</summary><div class="gb">
    <p>Las garantías del contrato deben estar vigentes durante el plazo del contrato <b>y un tiempo adicional</b> que fija el contrato o el pliego. Ese tiempo adicional es lo que se escribe en <b>“Debe cubrir + años”</b> y <b>“+ meses”</b>.</p>
    <ol class="steps">
-    <li>Pulse <b>+ Amparo</b> y elija el amparo (cumplimiento, salarios, calidad, etc.).</li>
+    <li>En la ficha del contrato pulse <b>Editar</b>, luego <b>+ Amparo</b>, y elija el amparo (cumplimiento, salarios, calidad, etc.).</li>
     <li>Escriba el <b>número de la póliza</b> y la fecha <b>Vigente hasta</b> que aparece en la póliza o en su último anexo.</li>
     <li>Busque en el contrato la cláusula de garantías. Si dice, por ejemplo, <i>“con vigencia igual al plazo del contrato y cuatro (4) meses más”</i>, escriba <b>Años: 0</b> y <b>Meses: 4</b>.</li>
     <li>La app suma ese tiempo a la <b>terminación vigente</b> y lo compara con la fecha de la póliza:
      <ul><li><span style="color:#15803d">✓ Cubre lo exigido</span>: la póliza alcanza.</li><li><b style="color:var(--red)">⚠ Debe ampliarse hasta …</b>: hay que pedir al contratista el anexo de modificación de la póliza.</li></ul></li>
-    <li>Cuando reciba el anexo, cambie la fecha <b>Vigente hasta</b>. La alerta desaparece.</li>
+    <li>Pulse <b>Guardar cambios</b>. Cuando reciba el anexo de la póliza, pulse <b>Editar</b>, cambie la fecha <b>Vigente hasta</b> y guarde: la alerta desaparece.</li>
    </ol>
    <figure><img src="guia/g09-sup-poliza.jpg" alt="Un amparo: vigencia de la póliza, cobertura exigida y resultado." loading="lazy"><figcaption>Un amparo: vigencia de la póliza, cobertura exigida y resultado.</figcaption></figure>
    <div class="ej"><b>Ejemplo completo</b>El contrato termina el 01/01/2027, pero por la prórroga y la suspensión ahora termina el <b>11/02/2027</b>. La cláusula exige “plazo y 4 meses más”. La póliza de cumplimiento está vigente hasta el 01/03/2027.<br>Exigido: 11/02/2027 + 4 meses = <b>11/06/2027</b>. Como 01/03/2027 es anterior, la app avisa: <b>“Debe ampliarse hasta el 11/06/2027 (faltan 102 días de cobertura)”</b>.</div>
@@ -526,6 +548,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
    <p><b>¿Por qué “restar un día” viene desmarcado?</b> Porque la regla general (C. Co. art. 829) es que el plazo de días no cuenta el día inicial. Márquelo solo si el contrato o la norma dicen que ese día cuenta.</p>
    <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
    <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
+   <p><b>¿Se guarda automáticamente?</b> En Supervisión, no: los cambios de un contrato se guardan al pulsar <b>Guardar cambios</b>. Las calculadoras (Calcular plazo, Hitos, Días entre fechas) sí recuerdan solas lo último que escribió.</p>
    <p><b>¿Necesito internet?</b> No, salvo para instalarla y recibir actualizaciones.</p>
    <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no los envía a ningún servidor.</p>
    <p><b>¿Puedo usarla en el celular y en el computador?</b> Sí: active su código en cada equipo. Los datos de cada equipo son independientes; para pasarlos use la copia de respaldo.</p>
@@ -697,7 +720,7 @@ const copy=(txt,btn)=>{const done=()=>{const o=btn.textContent;btn.textContent='
 const fallback=(txt,done)=>{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()};
 const flash=el=>{el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
 let dockTxt={};
-const dock=v=>{const d=dockTxt[v];$('dock').hidden=!d;if(d){$('dock-l').textContent=d[0];$('dock-v').textContent=d[1]}};
+const dock=v=>{const vis=V.find(n=>!$('v-'+n).hidden);if(vis)v=vis;const d=dockTxt[v];$('dock').hidden=!d;if(d){$('dock-l').textContent=d[0];$('dock-v').textContent=d[1]}};
 
 /* ================= INFORME PDF ================= */
 let DL=null,cRep=null,kRep=null;
@@ -777,8 +800,9 @@ const SAMPLE={ini:'',ref:'',a:'',m:'',d:'',t:'c',r:false,sample:false,ev:[]};
 let K=null;try{K=JSON.parse(localStorage.getItem(KEY+'-k3')||'null')}catch(e){}
 if(!K||typeof K!=='object'||!Array.isArray(K.ev)||K.sample)K=JSON.parse(JSON.stringify(SAMPLE));
 const kCopy=k=>{const o=JSON.parse(JSON.stringify(k));delete o.id;delete o.sample;return o};
-const kSave=()=>{try{localStorage.setItem(KEY+'-k3',JSON.stringify(K))}catch(e){}
-  if(K.id&&PRO){const c=DB.list.find(c=>c.id===K.id);if(c){c.k=kCopy(K);if(K.ref)c.ref=K.ref;dbSave()}}};
+delete K.id;
+let ED=null,CALC=null,SEL=null;
+const kSave=()=>{if(ED)return;try{localStorage.setItem(KEY+'-k3',JSON.stringify(K))}catch(e){}};
 const evHTML=(e,i)=>{const n=K.ev.length,mv='<span class="mv"><button class="x" type="button" data-mv="-1" data-i="'+i+'" aria-label="Subir"'+(i?'':' disabled')+'>↑</button><button class="x" type="button" data-mv="1" data-i="'+i+'" aria-label="Bajar"'+(i<n-1?'':' disabled')+'>↓</button><button class="x" type="button" data-del="'+i+'" aria-label="Eliminar">✕</button></span>';
   if(e.k==='p'){const h=e.t==='h';return'<div class="ev"><header><span class="tag">Prórroga</span><b>Modificación '+(i+1)+'</b>'+mv+'</header>'+
     '<div class="seg" style="margin-top:10px" data-seg="'+i+'"><button type="button" data-v="c" aria-pressed="'+!h+'">Calendario</button><button type="button" data-v="h" aria-pressed="'+h+'">Hábiles</button></div>'+
@@ -846,9 +870,9 @@ const drawTL=()=>{const el=$('k-tl');if(el&&kTL&&el.clientWidth)el.innerHTML=tlS
 const lockHTML=(t,d)=>'<div class="lock"><b>🔒 '+t+' · función Pro</b><p>'+d+'</p><div class="btns" style="margin-top:10px"><button class="btn sm" type="button" data-buy>Conocer SIS*P*SEC Pro</button></div></div>';
 
 let kTxt='';
-const kRun=()=>{const out=$('k-out'),h=K.t==='h';
+const kRun=()=>{if(!ED)$('k-saved').innerHTML='';kRunX();if(ED){edRefresh();dock('supervision')}};
+const kRunX=()=>{const out=$('k-out'),h=K.t==='h';
   document.querySelectorAll('.km').forEach(e=>e.hidden=h);kSave();
-  $('k-saved').textContent=PRO&&K.id?'✓ Guardado en Mis contratos; los cambios se guardan solos.':'';
   const C=kCalc(K);(C.msgs||[]).forEach((m,i)=>{const o=$('eo'+i);if(o)o.innerHTML=m});
   const stop=html=>{out.innerHTML='<p class="lbl">Terminación vigente</p>'+html;dockTxt.contrato=null;dock('contrato');kTxt='';kRep=null;kTL=null};
   if(C.blank)return stop('<p class="long" style="color:var(--mut)">'+C.blank+'</p>');
@@ -965,52 +989,104 @@ const polOut=(p,C)=>{const h=fromISO(p.hasta);let x=h===null?'<span class="sem g
   if(r!==null)x+=h!==null&&h>=r?' <span style="color:#15803d">✓ Cubre lo exigido (hasta el '+fmt(r)+')</span>':' <b style="color:var(--red)">⚠ Debe ampliarse hasta el '+fmt(r)+'</b>'+(h!==null?' ('+(r-h===1?'falta ':'faltan ')+pl(r-h,'día','días')+' de cobertura)':'');
   else if(!C&&(p.ea||p.em))x+=' Complete los hitos del contrato para calcular la cobertura exigida.';
   return x};
-const OPEN=new Set();
-const cinp=(ci,f,l,v)=>'<div><label for="sc'+ci+f+'">'+l+'</label><input type="text" maxlength="160" id="sc'+ci+f+'" data-c="'+ci+'" data-f="'+f+'" value="'+esc(v||'')+'"></div>';
-const pinp=(ci,pj,f,l,v,type)=>'<div><label for="p'+f+ci+'_'+pj+'">'+l+'</label><input type="'+type+'" id="p'+f+ci+'_'+pj+'" data-c="'+ci+'" data-p="'+pj+'" data-f="'+f+'" value="'+esc(v||'')+'"'+(type==='number'?' min="0" step="1" inputmode="numeric"':' maxlength="60"')+'></div>';
-const stTxt=(c,C)=>[c.ctr?'Contratista: '+esc(c.ctr):'',c.sup?'Supervisor: '+esc(c.sup):'',C?'Terminación vigente: <b>'+fmt(C.end)+'</b>':'Abra el contrato en Hitos para registrar inicio, plazo y modificaciones.'].filter(Boolean).join(' · ');
-const polHTML=(ci,pj,p,C)=>'<div class="pol"><div class="row"><div><label for="pam'+ci+'_'+pj+'">Amparo</label><select id="pam'+ci+'_'+pj+'" data-c="'+ci+'" data-p="'+pj+'" data-f="am">'+AMP.map(a=>'<option'+(a===p.am?' selected':'')+'>'+a+'</option>').join('')+'</select></div>'+
-  pinp(ci,pj,'no','Póliza No.',p.no,'text')+pinp(ci,pj,'hasta','Vigente hasta',p.hasta,'date')+'</div>'+
-  '<div class="row">'+pinp(ci,pj,'ea','Debe cubrir + años',p.ea,'number')+pinp(ci,pj,'em','+ meses',p.em,'number')+'</div><p class="note" style="margin-top:4px">Tiempo que la póliza debe seguir vigente después de la terminación del contrato. <a href="#guia" data-guia="g-polizas">¿Qué escribo en &ldquo;Debe cubrir&rdquo;?</a></p>'+
-  '<p class="note" id="po'+ci+'_'+pj+'">'+polOut(p,C)+'</p><button class="x2" type="button" data-pdel="'+ci+'_'+pj+'">Quitar amparo</button></div>';
-const card=(c,ci)=>{const C=cEnd(c);
-  return'<div class="card"><header><b id="sn'+ci+'">'+esc(c.ref||'Contrato sin nombre')+'</b><span id="ss'+ci+'">'+(C?semH(C.end):'<span class="sem g">Sin hitos</span>')+'</span></header>'+
-  '<p class="note" id="st'+ci+'">'+stTxt(c,C)+'</p>'+
-  '<details class="norma" data-open="'+esc(c.id)+'"'+(OPEN.has(c.id)?' open':'')+'><summary>Datos del contrato y pólizas ('+c.pol.length+')</summary>'+
-  '<div class="row">'+cinp(ci,'ref','Contrato No. / objeto',c.ref)+cinp(ci,'ctr','Contratista',c.ctr)+'</div><div class="row">'+cinp(ci,'sup','Supervisor',c.sup)+cinp(ci,'aseg','Aseguradora',c.aseg)+'</div>'+
-  '<h3>Pólizas y amparos <button class="help" type="button" data-guia="g-polizas" aria-label="Ayuda sobre pólizas">?</button></h3>'+(c.pol.length?c.pol.map((p,pj)=>polHTML(ci,pj,p,C)).join(''):'<p class="note">Sin amparos registrados.</p>')+
-  '<div class="btns" style="margin-bottom:14px"><button class="btn sm" type="button" data-padd="'+ci+'">+ Amparo</button></div></details>'+
-  '<div class="btns"><button class="btn sm" type="button" data-openk="'+ci+'">Abrir en Hitos</button><button class="btn ghost sm" type="button" data-pdf="'+ci+'" data-pro>Informe PDF</button><button class="x2" type="button" data-del="'+ci+'">Eliminar</button></div></div>'};
 const alertsRun=()=>{const T=today(),L=[];
   DB.list.forEach(c=>{const C=cEnd(c),nm=c.ref||'Contrato sin nombre';if(C)L.push([C.end,'Terminación · '+nm]);
     c.pol.forEach(p=>{const h=fromISO(p.hasta),r=polReq(p,C);if(h!==null)L.push([h,'Póliza de '+p.am.toLowerCase()+' · '+nm]);if(r!==null&&(h===null||h<r))L.push([T,'Pedir ampliación de la póliza de '+p.am.toLowerCase()+' hasta el '+fmt(r)+' · '+nm,1])})});
   const S=L.filter(a=>a[2]||(a[0]-T<=45&&a[0]-T>=-30)).sort((a,b)=>(b[2]||0)-(a[2]||0)||a[0]-b[0]);
   $('s-alerts').innerHTML=S.length?S.map(a=>'<li>'+(a[2]?'<span class="sem r">Acción</span>':semH(a[0]))+'<span>'+esc(a[1])+'</span><span>'+(a[2]?'':fmt(a[0]))+'</span></li>').join('')
     :'<li><span class="note" style="margin:0">'+(DB.list.length?'Nada vence en los próximos 45 días.':'Aún no hay contratos guardados.')+'</span></li>'};
-const sRun=()=>{$('s-lock').innerHTML=PRO?'':lockHTML('Supervisión de contratos','Guarde varios contratos, controle las pólizas con semáforo, calcule hasta cuándo deben ampliarse y envíe los vencimientos al calendario del celular.');
-  alertsRun();$('s-list').innerHTML=DB.list.length?DB.list.map(card).join(''):'<p class="note">Aún no hay contratos. En <a href="#contrato">Hitos del contrato</a> pulse “Guardar en Mis contratos”, o use “+ Nuevo contrato”.</p>'};
-const sRefresh=ci=>{const c=DB.list[ci],C=cEnd(c);$('sn'+ci).textContent=c.ref||'Contrato sin nombre';$('ss'+ci).innerHTML=C?semH(C.end):'<span class="sem g">Sin hitos</span>';$('st'+ci).innerHTML=stTxt(c,C);
-  c.pol.forEach((p,pj)=>{const o=$('po'+ci+'_'+pj);if(o)o.innerHTML=polOut(p,C)});alertsRun()};
+const stH=s=>'<span class="sem '+s[0]+'">'+s[1]+'</span>';
+/* estado de una póliza y del contrato (para la tabla y la ficha) */
+const polSt=(p,C)=>{const h=fromISO(p.hasta),r=polReq(p,C),T=today();if(h===null)return['g','Sin fecha'];if(r!==null&&h<r)return['r','Ampliar'];if(h<T)return['r','Vencida'];if(h-T<=30)return['a','Vence pronto'];return['v',r!==null?'Cubre':'Vigente']};
+const cStat=c=>{const C=cEnd(c),T=today();if(!C)return['g','Sin hitos'];let act=0,soon=0;
+  c.pol.forEach(p=>{const s=polSt(p,C);if(s[0]==='r'&&(s[1]==='Ampliar'||C.end>=T))act++;else if(s[0]==='a')soon++});
+  if(act)return['r',act===1?'Ampliar póliza':'Ampliar '+act+' pólizas'];const d=C.end-T;
+  if(d<0)return['g','Terminado'];if(d<=30)return['a',d===0?'Termina hoy':'Termina en '+pl(d,'día','días')];if(soon)return['a','Póliza vence pronto'];return['v','Al día']};
+/* lista */
+const sList=()=>DB.list.length?'<div class="scroll"><table class="ctab"><thead><tr><th>Contrato</th><th>Terminación</th><th>Estado</th></tr></thead><tbody>'+
+  DB.list.map(c=>{const C=cEnd(c);return'<tr data-sel="'+esc(c.id)+'" tabindex="0" role="link" aria-label="Ver ficha de '+esc(c.ref||'Contrato sin nombre')+'"><td><b>'+esc(c.ref||'Contrato sin nombre')+'</b>'+(c.ctr?'<small>'+esc(c.ctr)+'</small>':'')+'</td><td class="n">'+(C?fmt(C.end):'—')+'</td><td>'+stH(cStat(c))+'</td></tr>'}).join('')+
+  '</tbody></table></div><p class="note">Toque un contrato para ver su ficha completa.</p>'
+  :'<p class="note">Aún no hay contratos. Use “+ Nuevo contrato”, o calcule uno en <a href="#contrato">Hitos del contrato</a> y pulse “Guardar en Mis contratos”.</p>';
+/* ficha (solo lectura) */
+const kv=rows=>'<table class="kv"><tbody>'+rows.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>';
+let FC=null;
+const drawF=()=>{const el=$('f-tl');if(el&&FC&&el.clientWidth)el.innerHTML=tlSVG(FC,el.clientWidth-18).svg};
+const fichaHTML=c=>{const C=cEnd(c),T=today();
+  let x='<div class="btns" style="margin:0 0 12px"><button class="btn ghost sm" type="button" data-back>← Mis contratos</button></div><div class="panel"><div class="ftit"><h2>'+esc(c.ref||'Contrato sin nombre')+'</h2>'+stH(cStat(c))+'</div>';
+  x+='<h3>Datos del contrato</h3>'+kv([['Contratista',esc(c.ctr)||'—'],['Supervisor',esc(c.sup)||'—'],['Aseguradora',esc(c.aseg)||'—'],['Fecha de inicio',C?fmt(C.ini):'—'],
+    ['Plazo inicial',C?esc(qtxt(C.q0))+' (terminaba el '+fmt(C.R0.end)+')':'—'],['Terminación vigente',C?'<b>'+fmt(C.end)+'</b>':'—'],
+    ['Tiempo',C?(T<C.ini?'Inicia en '+pl(C.ini-T,'día','días'):T>C.end?'Terminó hace '+pl(T-C.end,'día','días'):'Faltan '+pl(C.end-T,'día','días')):'—']]);
+  if(C){x+=(PRO?'<h3>Línea de tiempo</h3><div class="tl" id="f-tl"></div>':'')+
+    '<h3>Hitos</h3><div class="scroll"><table class="mini"><thead><tr><th>Hito</th><th>Detalle</th><th>Fecha</th></tr></thead><tbody>'+C.rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="n">'+fmt(r[2])+'</td></tr>').join('')+'</tbody></table></div>'}
+  else x+='<p class="note">Sin hitos. Pulse <b>Editar</b> y escriba la fecha de inicio y el plazo.</p>';
+  x+='<h3>Pólizas y amparos <button class="help" type="button" data-guia="g-polizas" aria-label="Ayuda sobre pólizas">?</button></h3>';
+  if(c.pol.length){x+='<div class="scroll"><table class="mini"><thead><tr><th>Amparo y estado</th><th>Vigente hasta</th><th>Exigida hasta</th></tr></thead><tbody>'+
+    c.pol.map(p=>{const h=fromISO(p.hasta),r=polReq(p,C);return'<tr><td><b>'+esc(p.am)+'</b>'+(p.no?'<small>No. '+esc(p.no)+'</small>':'')+'<div style="margin-top:4px">'+stH(polSt(p,C))+'</div></td><td class="n">'+(h!==null?fmt(h):'—')+'</td><td class="n">'+(r!==null?fmt(r):'—')+'</td></tr>'}).join('')+'</tbody></table></div>';
+    c.pol.forEach(p=>{const h=fromISO(p.hasta),r=polReq(p,C);if(r!==null&&(h===null||h<r))x+='<div class="warn">Pedir ampliación de la póliza de '+esc(p.am.toLowerCase())+' hasta el <b>'+fmt(r)+'</b>'+(h!==null?' (faltan '+pl(r-h,'día','días')+' de cobertura)':'')+'.</div>'})}
+  else x+='<p class="note">Sin amparos registrados.</p>';
+  return x+'<div class="btns"><button class="btn" type="button" data-edit>Editar</button><button class="btn ghost" type="button" data-pdf data-pro>Informe PDF</button><button class="x2" type="button" data-del>Eliminar</button></div></div>'};
+/* edición con Guardar cambios / Cancelar */
+const KED_P=$('k-ed').parentNode,KED_N=$('k-ed').nextSibling;
+const kedHome=()=>{const k=$('k-ed');if(k.parentNode!==KED_P)KED_P.insertBefore(k,KED_N)};
+const cinp=(f,l,v,ph)=>'<div><label for="f-'+f+'">'+l+'</label><input type="text" maxlength="160" id="f-'+f+'" data-cf="'+f+'" value="'+esc(v||'')+'"'+(ph?' placeholder="'+ph+'"':'')+'></div>';
+const pinp=(pj,f,l,v,type)=>'<div><label for="p'+f+pj+'">'+l+'</label><input type="'+type+'" id="p'+f+pj+'" data-p="'+pj+'" data-f="'+f+'" value="'+esc(v||'')+'"'+(type==='number'?' min="0" step="1" inputmode="numeric"':' maxlength="60"')+'></div>';
+const polHTML=(p,pj)=>'<div class="pol"><div class="row"><div><label for="pam'+pj+'">Amparo</label><select id="pam'+pj+'" data-p="'+pj+'" data-f="am">'+AMP.map(a=>'<option'+(a===p.am?' selected':'')+'>'+a+'</option>').join('')+'</select></div>'+
+  pinp(pj,'no','Póliza No.',p.no,'text')+pinp(pj,'hasta','Vigente hasta',p.hasta,'date')+'</div>'+
+  '<div class="row">'+pinp(pj,'ea','Debe cubrir + años',p.ea,'number')+pinp(pj,'em','+ meses',p.em,'number')+'</div><p class="note" style="margin-top:4px">Tiempo que la póliza debe seguir vigente después de la terminación del contrato. <a href="#guia" data-guia="g-polizas">¿Qué escribo en &ldquo;Debe cubrir&rdquo;?</a></p>'+
+  '<p class="note" id="po'+pj+'"></p><button class="x2" type="button" data-pdel="'+pj+'">Quitar amparo</button></div>';
+const edHTML=()=>{const c=ED.c;return'<h2 style="font-size:28px;margin:0">'+(ED.isNew?'Nuevo contrato':'Editar contrato')+'</h2><p class="note" style="margin:4px 0 12px">Nada se guarda hasta que pulse <b>Guardar cambios</b>.</p>'+
+  '<div class="panel"><h2>Datos del contrato</h2>'+cinp('ref','Contrato No. / objeto',c.ref,'Ej.: Contrato 045 de 2026 - Obra vía urbana')+'<div class="row">'+cinp('ctr','Contratista',c.ctr)+cinp('sup','Supervisor',c.sup)+'</div>'+cinp('aseg','Aseguradora',c.aseg)+'</div>'+
+  '<div id="f-kslot" style="margin-top:16px"></div><div class="panel" style="margin-top:16px"><p class="lbl" style="margin:0">Terminación vigente</p><p class="long" id="f-kend" style="margin:4px 0 0"></p></div>'+
+  '<div class="panel" style="margin-top:16px"><h2>Pólizas y amparos <button class="help" type="button" data-guia="g-polizas" aria-label="Ayuda sobre pólizas">?</button></h2><div id="f-pols"></div><div class="btns"><button class="btn sm" type="button" data-padd>+ Amparo</button></div></div>'+
+  '<div class="edbar"><button class="btn" type="button" data-save>Guardar cambios</button><button class="btn ghost" type="button" data-cancel>Cancelar</button></div>'};
+const polEd=()=>{$('f-pols').innerHTML=ED.c.pol.length?ED.c.pol.map(polHTML).join(''):'<p class="note">Sin amparos. Pulse “+ Amparo” para registrar cada amparo de la garantía.</p>';edRefresh()};
+const edRefresh=()=>{if(!ED)return;const C=cEnd({k:K}),e=$('f-kend');if(!e)return;
+  e.innerHTML=C?'<b>'+fmt(C.end)+'</b> · '+lng(C.end):'Escriba la fecha de inicio y el plazo inicial para calcularla.';
+  ED.c.pol.forEach((p,pj)=>{const o=$('po'+pj);if(o)o.innerHTML=polOut(p,C)})};
+const edStart=(c,isNew)=>{if(!PRO)return proAsk('La supervisión de contratos es una función Pro.');
+  CALC=K;ED={c:JSON.parse(JSON.stringify(c)),isNew,d:false,h:location.hash||'#supervision'};
+  K=Object.assign(blankK(),JSON.parse(JSON.stringify(c.k||{})));K.ref=c.ref||'';document.body.classList.add('ked');sRun();scrollTo(0,0)};
+const edEnd=(save,nav)=>{if(!ED)return;const c=ED.c;
+  if(save){c.k=kCopy(K);c.k.ref=c.ref||'';if(ED.isNew)DB.list.unshift(c);else{const i=DB.list.findIndex(x=>x.id===c.id);if(i>=0)DB.list[i]=c;else DB.list.unshift(c)}dbSave();SEL=c.id}
+  else if(ED.isNew)SEL=null;
+  kedHome();K=CALC;CALC=null;ED=null;document.body.classList.remove('ked');kForm();kRun();
+  if(nav!==false){const h=SEL?'#supervision/'+encodeURIComponent(SEL):'#supervision';if(location.hash!==h)location.hash=h;else sRun();scrollTo(0,0)}};
+window.addEventListener('beforeunload',e=>{if(ED&&ED.d){e.preventDefault();e.returnValue=''}});
+/* pantalla de Supervisión según el estado: edición, ficha o lista */
+const sRun=()=>{const home=$('s-home'),fic=$('s-fic');kedHome();
+  if(ED){home.hidden=true;fic.hidden=false;fic.innerHTML=edHTML();$('f-kslot').appendChild($('k-ed'));kForm();kRun();polEd();return}
+  const c=SEL&&DB.list.find(x=>x.id===SEL);
+  if(c){home.hidden=true;fic.hidden=false;fic.innerHTML=fichaHTML(c);FC=cEnd(c);drawF();return}
+  SEL=null;FC=null;home.hidden=false;fic.hidden=true;fic.innerHTML='';
+  $('s-lock').innerHTML=PRO?'':lockHTML('Supervisión de contratos','Guarde varios contratos, controle las pólizas con semáforo, calcule hasta cuándo deben ampliarse y envíe los vencimientos al calendario del celular.');
+  alertsRun();$('s-list').innerHTML=sList()};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const blankK=()=>({ini:'',ref:'',a:'',m:'',d:'',t:'c',r:false,ev:[]});
-$('s-list').addEventListener('input',e=>{const t=e.target,ci=t.dataset.c;if(ci===undefined)return;const c=DB.list[+ci];if(!c)return;
-  if(t.dataset.p!==undefined){const p=c.pol[+t.dataset.p];p[t.dataset.f]=t.value;
-    if(t.dataset.f==='am'&&/salarios/i.test(t.value)&&!p.ea&&!p.em){p.ea='3';const i=$('pea'+ci+'_'+t.dataset.p);if(i)i.value='3'}}
-  else{c[t.dataset.f]=t.value;if(t.dataset.f==='ref'){c.k.ref=t.value;if(K.id===c.id){K.ref=t.value;$('k-ref').value=t.value}}}
-  dbSave();sRefresh(+ci)});
-$('s-list').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.open!==undefined){if(d.open)OPEN.add(d.dataset.open);else OPEN.delete(d.dataset.open)}},true);
-$('s-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D_=b.dataset;
-  if(!PRO&&(D_.padd||D_.openk||D_.pdf))return proAsk('La supervisión de contratos es una función Pro.');
-  if(D_.padd!==undefined){const c=DB.list[+D_.padd];c.pol.push({am:'Cumplimiento',no:'',hasta:'',ea:'',em:''});OPEN.add(c.id);dbSave();sRun()}
-  else if(D_.pdel!==undefined){const [ci,pj]=D_.pdel.split('_').map(Number);DB.list[ci].pol.splice(pj,1);dbSave();sRun()}
-  else if(D_.openk!==undefined){const c=DB.list[+D_.openk];K=Object.assign(blankK(),JSON.parse(JSON.stringify(c.k||{})),{id:c.id});if(!K.ref)K.ref=c.ref||'';kForm();kRun();location.hash='#contrato'}
-  else if(D_.pdf!==undefined)pdfSave(supRep(DB.list[+D_.pdf]),b);
-  else if(D_.del!==undefined){const ci=+D_.del,c=DB.list[ci];if(!confirm('¿Eliminar “'+(c.ref||'Contrato sin nombre')+'” de Mis contratos? Se borran sus hitos y pólizas de este equipo y no se puede deshacer.'))return;
-    DB.list.splice(ci,1);if(K.id===c.id){K.id=null;kRun()}dbSave();sRun()}});
-$('s-new').addEventListener('click',()=>{if(!PRO)return proAsk('La supervisión de contratos es una función Pro.');const id=newId();DB.list.unshift({id,ref:'',ctr:'',sup:'',aseg:'',k:blankK(),pol:[]});OPEN.add(id);dbSave();sRun();const i=$('sc0ref');if(i)i.focus()});
+const goSel=id=>{location.hash='#supervision/'+encodeURIComponent(id)};
+$('s-list').addEventListener('click',e=>{const r=e.target.closest('tr[data-sel]');if(r)goSel(r.dataset.sel)});
+$('s-list').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-sel]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goSel(r.dataset.sel)}});
+$('s-fic').addEventListener('input',e=>{if(!ED)return;const t=e.target;ED.d=true;
+  if(t.dataset.cf){ED.c[t.dataset.cf]=t.value;return}
+  if(t.dataset.p!==undefined&&t.dataset.f){const pj=t.dataset.p,p=ED.c.pol[+pj];if(!p)return;p[t.dataset.f]=t.value;
+    if(t.dataset.f==='am'&&/salarios/i.test(t.value)&&!p.ea&&!p.em){p.ea='3';const i=$('pea'+pj);if(i)i.value='3'}edRefresh()}});
+$('s-fic').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D_=b.dataset;
+  if(ED&&b.closest('#k-ed')){ED.d=true;return}
+  const c=SEL&&DB.list.find(x=>x.id===SEL);
+  if(D_.back!==undefined)location.hash='#supervision';
+  else if(D_.edit!==undefined&&c)edStart(c,false);
+  else if(D_.pdf!==undefined&&c){if(!PRO)return proAsk('El informe PDF es una función Pro.');pdfSave(supRep(c),b)}
+  else if(D_.del!==undefined&&c){if(!confirm('¿Eliminar “'+(c.ref||'Contrato sin nombre')+'” de Mis contratos? Se borran sus hitos y pólizas de este equipo y no se puede deshacer.'))return;
+    DB.list.splice(DB.list.indexOf(c),1);dbSave();SEL=null;location.hash='#supervision'}
+  else if(!ED)return;
+  else if(D_.padd!==undefined){ED.d=true;ED.c.pol.push({am:'Cumplimiento',no:'',hasta:'',ea:'',em:''});polEd();const s=$('pam'+(ED.c.pol.length-1));if(s)s.focus()}
+  else if(D_.pdel!==undefined){ED.d=true;ED.c.pol.splice(+D_.pdel,1);polEd()}
+  else if(D_.save!==undefined)edEnd(true);
+  else if(D_.cancel!==undefined){if(ED.d&&!confirm('¿Descartar los cambios sin guardar?'))return;edEnd(false)}});
+$('s-new').addEventListener('click',()=>{if(location.hash!=='#supervision')history.replaceState(null,'','#supervision');SEL=null;edStart({id:newId(),ref:'',ctr:'',sup:'',aseg:'',k:blankK(),pol:[]},true)});
 $('k-save').addEventListener('click',()=>{if(!PRO)return proAsk('Guardar varios contratos es una función Pro.');
-  if(K.id&&DB.list.some(c=>c.id===K.id)){$('k-saved').textContent='✓ Ya está en Mis contratos; los cambios se guardan solos.';return}
-  const id=newId();DB.list.unshift({id,ref:K.ref||'',ctr:'',sup:'',aseg:'',k:kCopy(K),pol:[]});K.id=id;dbSave();kRun()});
+  const id=newId();DB.list.unshift({id,ref:K.ref||'',ctr:'',sup:'',aseg:'',k:kCopy(K),pol:[]});dbSave();
+  $('k-saved').innerHTML='✓ Guardado como contrato nuevo. <a href="#supervision/'+id+'">Ver su ficha</a>'});
+
 const supRep=c=>{const C=cEnd(c),tables=[],notes=[];
   if(C)tables.push({t:'Hitos del contrato',h:['Hito','Detalle','Fecha'],rows:C.rows.map(r=>[r[0],r[1],fmt(r[2])])});
   if(c.pol.length)tables.push({t:'Pólizas y amparos',h:['Amparo','Póliza y cobertura exigida','Vigente hasta'],rows:c.pol.map(p=>{const h=fromISO(p.hasta),r=polReq(p,C);if(r!==null&&(h===null||h<r))notes.push('La póliza de '+p.am.toLowerCase()+' debe ampliarse hasta el '+fmt(r)+'.');
@@ -1035,7 +1111,7 @@ $('s-res').addEventListener('change',async e=>{const f=e.target.files&&e.target.
   if(!o||o.app!=='SIS*P*SEC'||!o.data||typeof o.data!=='object'){m.innerHTML='<div class="err">Ese archivo no es una copia de respaldo de SIS*P*SEC.</div>';return}
   if(!confirm('Restaurar la copia del '+(o.fecha||'')+' reemplaza los datos actuales de este equipo. ¿Continuar?'))return;
   Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(KEY)&&typeof v==='string')try{localStorage.setItem(k,v)}catch(err){}});location.reload()});
-let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(drawTL,150)});
+let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{drawTL();drawF()},150)});
 /* ================= GUÍA ================= */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-guia]');if(!a)return;e.preventDefault();const d=$(a.dataset.guia);if(!d)return;
   if(location.hash!=='#guia')location.hash='#guia';d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)});
@@ -1044,7 +1120,9 @@ $('g-print').addEventListener('click',()=>{document.querySelectorAll('#v-guia de
 document.querySelectorAll('[data-hoy]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.hoy);i.value=toISO(today());i.dispatchEvent(new Event('input'))}));
 const V=['plazo','contrato','supervision','entre','calendario','guia','info'];
 const route=()=>{const h=location.hash.slice(1);if(h.startsWith('lic=')){const code=decodeURIComponent(h.slice(4));history.replaceState(null,'','#info');licSet(code).then(r=>{proAsk('');$('pro-msg').innerHTML=LMSG[r]});return route()}
-  const v=V.includes(h)?h:'plazo';V.forEach(n=>$('v-'+n).hidden=n!==v);
+  if(ED&&location.hash!==ED.h){if(ED.d&&!confirm('Tiene cambios sin guardar en este contrato. ¿Descartarlos?')){history.replaceState(null,'',ED.h);return}edEnd(false,false)}
+  let hv=h;if(h.startsWith('supervision/')){SEL=decodeURIComponent(h.slice(12));hv='supervision'}else if(h==='supervision')SEL=null;
+  const v=V.includes(hv)?hv:'plazo';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL()};
 window.addEventListener('hashchange',route);
