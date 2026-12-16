@@ -28,28 +28,67 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:Spectral,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-.top{background:var(--blue);color:var(--blueink);padding:22px max(4vw,16px) 0}
-.top h1{font-size:clamp(28px,5vw,44px);font-weight:600;text-wrap:balance}
-.top p{margin:6px 0 0;opacity:.9;font-size:14px}
-.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.inst{margin-left:auto;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:#fff;color:#1d2bd8;font-weight:600;cursor:pointer}
+/* diseño limpio: fondo gris claro, tarjetas blancas con sombra suave; menú lateral en computador, barra inferior en celular */
+:root{--page:light-dark(#f1f3f8,#0b0c14);--bg:light-dark(#ffffff,#14162a);--soft:light-dark(#f5f7fc,#1a1c30);--line:light-dark(#e2e5ee,#2a2b3d);--sh:0 1px 2px rgba(16,24,64,.05),0 8px 24px rgba(16,24,64,.07);--gold:#d9a92e;--sideW:268px;--tabH:68px}
+body{margin:0;background:var(--page);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,.big,.tm{font-family:Spectral,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);color:var(--ink);padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top,0px));box-shadow:0 1px 0 var(--line);display:flex;align-items:center;gap:10px}
+.top h1{font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top p{margin:2px 0 0;color:var(--mut);font-size:12.5px;line-height:1.3}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:1}
+.top .owl{width:42px}
+.inst{min-height:40px;padding:6px 14px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;font-size:14px}
 .inst[hidden]{display:none}
-.top{padding-top:max(22px,env(safe-area-inset-top,0px))}
 .owl{flex:none;width:clamp(64px,10vw,92px);height:auto;aspect-ratio:100/112;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 .seal .owl{width:84px;float:right;margin:0 0 8px 12px}
-nav{display:flex;gap:4px;overflow-x:auto;margin-top:16px;scrollbar-width:none}
-nav a{flex:none;color:inherit;text-decoration:none;padding:12px 14px;font-weight:500;font-size:15px;border-radius:10px 10px 0 0;opacity:.85}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
-main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 96px}
+nav.side{display:none}
+nav a{text-decoration:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(16,24,64,.06);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border:0;background:none;color:var(--mut);font:500 12px/1.2 Inter,system-ui,sans-serif;border-radius:12px;cursor:pointer;min-height:54px;justify-content:center}
+.tabs .pi{display:grid;place-items:center;width:54px;height:30px;border-radius:999px;transition:background .15s}
+.tabs [aria-current=page]{color:var(--blue);font-weight:600}.tabs [aria-current=page] .pi{background:var(--bsoft)}
+main{max-width:1240px;margin:0 auto;padding:20px 16px calc(var(--tabH) + 64px)}
 section[hidden]{display:none}
-.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.stick{position:sticky;top:16px;align-self:start}}
-.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
-.panel h2{font-size:24px;margin-bottom:12px}
-h3{font-size:19px;margin:18px 0 8px}
-label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.stick{position:sticky;top:84px;align-self:start}}
+.panel{background:var(--bg);border:0;border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.panel h2{font-size:21px;margin-bottom:14px}
+h3{font-size:17px;margin:20px 0 8px}
+.stick>.res{background:var(--bg);border-radius:20px;padding:22px;box-shadow:var(--sh);border-top:0}
+.stick>.cals,.stick>.leg{background:var(--bg);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.stick>.leg{padding:12px 18px;margin-top:12px}
+.fine{background:var(--bg);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
+/* Inicio */
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#1d2bd8,#1b3263);color:#fff;border-radius:24px;padding:24px;box-shadow:var(--sh)}
+.hero .hi{margin:0;font-size:15px;opacity:.85}.hero h2{font-size:clamp(24px,4vw,32px);margin:2px 0 6px;color:#fff}.hero p{margin:0;opacity:.9;font-size:15px}.hero .owl{width:84px;margin-left:auto}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{display:block;background:var(--bg);border-radius:18px;padding:16px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.kpi b{display:block;font:600 30px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em}.kpi span{font-size:14px;color:var(--mut)}
+.kpi b.dt{font-size:clamp(19px,5.6vw,26px);padding:4px 0 3px}.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amber)}.kpi.v b{color:#15803d}.kpi.bl b{color:var(--blue)}.kpi small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.igrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.igrid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.quick{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick a{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:var(--soft);text-decoration:none;color:var(--ink);min-height:96px}
+.quick a:hover{background:var(--bsoft)}.quick .ico{color:var(--blue);width:26px;height:26px;margin-bottom:4px}.quick b{font-size:15px}.quick small{font-size:13px;color:var(--mut)}
+.mas{list-style:none;margin:8px 0 0;padding:0}.mas a{display:flex;align-items:center;gap:14px;padding:14px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}.mas .ico{color:var(--blue)}
+@media(min-width:1024px){
+  .top{position:fixed;left:0;top:0;bottom:0;width:var(--sideW);flex-direction:column;align-items:stretch;padding:22px 14px;box-shadow:1px 0 0 var(--line);overflow:auto}
+  .brand{flex:none;padding:0 6px}.top .owl{width:52px}
+  nav.side{display:flex;flex-direction:column;gap:2px;margin-top:24px}
+  nav.side a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--ink);font-size:15px;font-weight:500}
+  nav.side a:hover{background:var(--soft)}nav.side a[aria-current=page]{background:var(--bsoft);color:var(--blue);font-weight:600}
+  .inst{margin-top:auto}
+  .tabs{display:none}
+  main{margin-left:var(--sideW);max-width:none;padding:32px clamp(24px,3.5vw,56px) 48px}
+  main>section{max-width:1180px;margin:0 auto}
+  footer{margin-left:var(--sideW)}
+  .renew{margin-left:calc(var(--sideW) + 24px)!important}
+}
+@media(max-width:420px){.top p{display:none}.hero{padding:20px}.hero .owl{width:64px}}
+label{display:block;font-size:14.5px;font-weight:500;margin:12px 0 4px}
 input,select,button{font:inherit;font-size:16px}
 input[type=date],input[type=number],input[type=text],select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 input:focus-visible,select:focus-visible,button:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -139,7 +178,7 @@ foot,footer{display:block;text-align:center;font-size:13px;color:var(--mut);padd
 .plan .pr{font-size:22px;font-weight:700;color:var(--ink)}.plan small{color:var(--mut);font-size:12.5px;margin-bottom:8px}.plan .btn{margin-top:auto;justify-content:center;text-decoration:none!important}
 #pro-dlg .contact .btn{text-decoration:none!important}
 .renew{max-width:980px;margin:12px auto 0;padding:10px 14px;border-radius:12px;background:var(--asoft);color:var(--amber);font-size:14.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.renew .btn{margin-left:auto}
+.renew .btn{margin-left:auto}.renew[hidden]{display:none}
 @media(max-width:700px){.renew{margin:10px 12px 0}}
 .tm{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:.02em}
 .pill{display:inline-block;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:#f2a516;color:#14110f;vertical-align:middle}
@@ -220,7 +259,26 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
 .gt th,.gt td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 .gt th{background:var(--soft);color:var(--ink)}
 .help{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--blue);color:var(--blue);background:none;font:700 13px Inter,sans-serif;cursor:pointer;vertical-align:1px;margin-left:6px;padding:0}
-@media print{.top,nav,.dock,footer,#gate,dialog,main>section:not(#v-guia),.noprint{display:none!important}main{padding:0}.gch{break-inside:auto;border:0}.gch>summary::after{content:""}.guia figure{break-inside:avoid}}@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.flash{animation:fl .5s ease}@keyframes fl{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
+/* ajustes del diseño limpio */
+input[type=email],input[type=url]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=date],input[type=number],input[type=text],input[type=email],input[type=url],select,textarea{border-radius:12px;min-height:48px;padding:10px 12px;border-color:light-dark(#d5d9e4,#34364c)}
+textarea{min-height:84px}
+.btn{border-radius:12px;min-height:46px;padding:9px 16px}.btn.sm{min-height:38px;padding:5px 12px;border-radius:10px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.seg{border-radius:12px;background:var(--soft);border:0;padding:3px;gap:3px}.seg button{border-radius:10px}
+.ev,.card{background:var(--soft);border:0;border-radius:16px}
+.ctab{border:0;box-shadow:var(--sh);border-radius:18px;background:var(--bg)}
+.gch{border:0;box-shadow:var(--sh);border-radius:18px}
+.seal{background:var(--bg);box-shadow:var(--sh);border-width:0;border-radius:20px}
+.norma{background:var(--bg)}
+.secop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:10px 12px;margin:12px 0 0;font-size:14px}.secop .btn{margin-left:auto}
+.fin{margin-top:8px}.fin div{border-left-color:var(--gold)}.fin b{font-family:Inter,system-ui,sans-serif;font-size:19px;font-weight:600}
+.prog{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin:12px 0 4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#2f7fd8);border-radius:999px}
+footer{border-top:0;padding:18px 16px calc(var(--tabH) + 40px)}
+@media(max-width:1023px){.edbar{bottom:calc(var(--tabH) + env(safe-area-inset-bottom,0px))}}
+@media(max-width:899px){.dock{bottom:calc(var(--tabH) + env(safe-area-inset-bottom,0px));padding-bottom:10px;left:8px;right:8px;border-radius:16px;box-shadow:var(--sh)}}
+@media(min-width:1024px){footer{padding-bottom:24px}}
+@media print{.tabs,.top,nav,.dock,footer,#gate,dialog,main>section:not(#v-guia),.noprint{display:none!important}main{padding:0}.gch{break-inside:auto;border:0}.gch>summary::after{content:""}.guia figure{break-inside:avoid}}@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.flash{animation:fl .5s ease}@keyframes fl{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -253,25 +311,54 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
     <path d="M18 92Q50 84 86 86" fill="none" stroke="#6b4220" stroke-width="4" stroke-linecap="round"/>
     <path d="M24 90q-6-6-12-3 6 5 12 3ZM80 86q5-7 11-5-5 6-11 5ZM70 87q4 6 9 7-2-6-9-7Z" fill="#7fb043" stroke="#3f6b1f" stroke-width=".6"/>
     <g fill="#f6a33a" stroke="#0e1c3d" stroke-width=".8"><path d="M41 86l2 5 2-5 2 5 2-5ZM51 86l2 5 2-5 2 5 2-5Z"/></g>
-  </symbol></defs></svg>
-  <div class="brand">
-    <svg class="owl" viewBox="0 0 100 112" role="img" aria-label="SIS*P*SEC: búho en escudo"><use href="#owl"/></svg>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11.5l-2.2 4 2.2 4H5.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M8 13.5h8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15l-3.5-3.5M20 15.5H5l3.5 3.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5a2 2 0 0 1 2-2h12V18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1.5h12"/><path d="M9 8h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs></svg>
+  <a class="brand" href="#inicio" aria-label="SIS*P*SEC, ir al inicio">
+    <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
     <div>
       <h1><span class="tm">SIS*P*SEC</span> <span class="pill" id="pro-pill">GRATIS</span></h1>
-      <p>Plazos y supervisión de contratos · Colombia · Versión 1.0</p>
+      <p>Plazos y supervisión de contratos</p>
     </div>
-    <button class="inst" type="button" id="inst" hidden>Instalar app</button>
-  </div>
-  <nav aria-label="Secciones">
-    <a href="#plazo">Calcular plazo</a>
-    <a href="#contrato">Hitos del contrato</a>
-    <a href="#supervision">Supervisión</a>
-    <a href="#entre">Días entre fechas</a>
-    <a href="#calendario">Calendario</a>
-    <a href="#guia">Guía</a>
-    <a href="#info">Información</a>
+  </a>
+  <nav class="side" aria-label="Secciones">
+    <a href="#inicio"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a>
+    <a href="#plazo"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Calcular plazo</a>
+    <a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a>
+    <a href="#supervision"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>Supervisión</a>
+    <a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>Días entre fechas</a>
+    <a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a>
+    <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía</a>
+    <a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información</a>
   </nav>
+  <button class="inst" type="button" id="inst" hidden>Instalar app</button>
 </header>
+<nav class="tabs" aria-label="Menú principal">
+  <a href="#inicio"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a>
+  <a href="#plazo"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>Plazos</a>
+  <a href="#supervision"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>Contratos</a>
+  <a href="#guia"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>Guía</a>
+  <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></span>Más</button>
+</nav>
+<dialog id="mas-dlg" aria-label="Más secciones"><div class="in">
+  <h2>Más herramientas</h2>
+  <ul class="mas">
+    <li><a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a></li>
+    <li><a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>Días entre fechas</a></li>
+    <li><a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a></li>
+    <li><a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información, planes y licencia</a></li>
+  </ul>
+  <div class="btns"><button class="btn ghost" type="button" id="mas-close">Cerrar</button></div>
+</div></dialog>
 
 <div class="renew" id="renew" hidden></div>
 <div id="gate" hidden>
@@ -285,8 +372,29 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
     <p class="note">Sus datos siguen guardados en este equipo.</p>
   </div>
 </div>
-<main><!-- ============ CALCULAR PLAZO ============ -->
-<section id="v-plazo">
+<main><!-- ============ INICIO ============ -->
+<section id="v-inicio">
+  <div class="hero">
+    <div><p class="hi" id="i-hi">Hola</p><h2 id="i-t">Así van sus contratos</h2><p id="i-sub"></p></div>
+    <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
+  </div>
+  <div class="kpis" id="i-kpi"></div>
+  <div class="igrid">
+    <div class="panel"><h2>Atención ahora</h2><ul class="alerts" id="i-alerts"></ul><div class="btns"><a class="btn ghost sm" href="#supervision">Ver mis contratos</a></div></div>
+    <div class="panel"><h2>Accesos rápidos</h2>
+      <div class="quick">
+        <a href="#plazo"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
+        <a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
+        <a href="#supervision" id="i-new"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
+        <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><b>Guía de uso</b><small>Paso a paso con imágenes</small></a>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h2>Su plan</h2><p style="margin:0" id="i-lic"></p><div class="btns"><button class="btn sm" type="button" data-buy id="i-buy">Ver planes</button><a class="btn ghost sm" href="#info">Información</a></div></div>
+</section>
+
+<!-- ============ CALCULAR PLAZO ============ -->
+<section id="v-plazo" hidden>
   <div class="grid">
     <div class="panel">
       <h2>Datos del plazo <button class="help" type="button" data-guia="g-plazo" aria-label="Ayuda para calcular un plazo">?</button></h2>
@@ -445,7 +553,7 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
   <h2 style="font-size:32px">Guía paso a paso</h2>
   <p class="note" style="margin-top:4px">Cada capítulo explica para qué sirve la pantalla, cómo llenarla y cómo leer el resultado, con un ejemplo real. Toque un capítulo para abrirlo.</p>
   <nav class="toc noprint" aria-label="Capítulos de la guía">
-   <a href="#guia" data-guia="g-inicio">1. Empezar</a><a href="#guia" data-guia="g-plazo">2. Calcular plazo</a><a href="#guia" data-guia="g-hitos">3. Hitos del contrato</a><a href="#guia" data-guia="g-sup">4. Supervisión</a><a href="#guia" data-guia="g-polizas">5. Pólizas</a><a href="#guia" data-guia="g-bit">6. Bit&aacute;cora y requerimientos</a><a href="#guia" data-guia="g-otros">7. Fechas y calendario</a><a href="#guia" data-guia="g-resp">8. Respaldo</a><a href="#guia" data-guia="g-faq">9. Preguntas</a>
+   <a href="#guia" data-guia="g-inicio">1. Empezar</a><a href="#guia" data-guia="g-plazo">2. Calcular plazo</a><a href="#guia" data-guia="g-hitos">3. Hitos del contrato</a><a href="#guia" data-guia="g-sup">4. Supervisión</a><a href="#guia" data-guia="g-polizas">5. Pólizas</a><a href="#guia" data-guia="g-bit">6. Bit&aacute;cora y requerimientos</a><a href="#guia" data-guia="g-fin">7. Valor, pagos y liquidación</a><a href="#guia" data-guia="g-otros">8. Fechas y calendario</a><a href="#guia" data-guia="g-resp">9. Respaldo</a><a href="#guia" data-guia="g-faq">10. Preguntas</a>
   </nav>
   <div class="btns noprint" style="margin-top:0"><button class="btn ghost sm" type="button" id="g-print">Imprimir o guardar la guía en PDF</button></div>
 
@@ -455,11 +563,14 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
     <li><b>Prueba gratuita.</b> Durante 7 días puede usar todo. Arriba, junto al nombre, la etiqueta dice “PRUEBA · N días”.</li>
     <li><b>Active su licencia.</b> Después de comprar recibirá un mensaje con un enlace y un código. Toque el enlace desde el equipo donde usa la app y la licencia se activa sola. Si no, vaya a <b>Información › Activar o comprar Pro</b>, pegue el código completo (empieza por <code>SPS1-</code>) y pulse <b>Activar</b>.</li>
     <li><b>En iPhone</b>, la app instalada guarda sus datos aparte de Safari. Active la licencia <b>dentro de la app instalada</b>: ábrala desde el ícono, vaya a Información › Activar y pegue el código. Si toca el enlace, se abre en Safari y la licencia queda solo allí.</li>
-    <li>La etiqueta cambia a <b>“LICENCIA ✓”</b>. Desde ese momento no necesita internet para usarla.</li>
+    <li>La etiqueta cambia a <b>“LICENCIA ✓”</b>. Desde ese momento no necesita internet para usarla. Cada código sirve en <b>2 equipos</b>.</li>
+    <li><b>Muévase por la app</b>: en el celular use la barra de abajo (<b>Inicio, Plazos, Contratos, Guía</b> y <b>Más</b>, donde están Hitos, Días entre fechas, Calendario e Información). En el computador el menú está a la izquierda.</li>
+    <li><b>Inicio</b> le muestra el saludo y el resumen del día: contratos en ejecución, asuntos que requieren acción, requerimientos sin respuesta y el próximo vencimiento.</li>
    </ol>
+   <figure><img src="guia/g17-inicio.jpg" alt="Inicio: resumen del día y accesos rápidos." loading="lazy"><figcaption>Inicio: resumen del día y accesos rápidos.</figcaption></figure>
    <figure><img src="guia/g01-licencia.jpg" alt="Información › Su licencia: estado de la prueba o de la licencia." loading="lazy"><figcaption>Información › Su licencia: estado de la prueba o de la licencia.</figcaption></figure>
    <figure><img src="guia/g02-dialogo.jpg" alt="Ventana para pegar el código de activación." loading="lazy"><figcaption>Ventana para pegar el código de activación.</figcaption></figure>
-   <div class="tip"><b>Sin internet</b>Todo funciona sin conexión. Solo necesita internet para instalarla la primera vez y para recibir actualizaciones, que llegan solas.</div>
+   <div class="tip"><b>Sin internet</b>Todo funciona sin conexión. Solo necesita internet para instalarla, para activar el código la primera vez y para recibir actualizaciones, que llegan solas.</div>
   </div></details>
 
   <details class="gch" id="g-plazo"><summary><span class="n">2</span>Calcular un plazo</summary><div class="gb">
@@ -508,12 +619,12 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
     <li>Para corregir algo, o registrar una prórroga, una suspensión o el anexo de una póliza, pulse <b>Editar</b>. <b>Nada se guarda hasta que pulse Guardar cambios</b>; con <b>Cancelar</b> deja el contrato como estaba. Si sale sin guardar, la app le pregunta antes de descartar.</li>
     <li>El panel <b>Alertas</b> muestra lo que vence en los próximos 45 días (o venció en los últimos 30) y las pólizas que hay que pedir ampliar.</li>
     <li><b>Enviar vencimientos al calendario</b> descarga un archivo; ábralo y su calendario (Google, Samsung, Outlook o iPhone) agrega las fechas con avisos 7 días y 1 día antes.</li>
-    <li><b>Informe PDF</b> genera el informe de supervisión con hitos, línea de tiempo, pólizas y bitácora.</li><li>Al final de la ficha está la <b>Bitácora</b>, para anotaciones y requerimientos (capítulo 6).</li>
+    <li><b>Informe PDF</b> genera el informe de supervisión con hitos, línea de tiempo, pólizas y bitácora.</li><li>En la ficha también están <b>Valor y pagos</b>, <b>Liquidación</b> y el botón <b>Abrir en SECOP</b> (capítulo 7).</li><li>Al final de la ficha está la <b>Bitácora</b>, para anotaciones y requerimientos (capítulo 6).</li>
    </ol>
    <figure><img src="guia/g08-sup-alertas.jpg" alt="Alertas: vencimientos próximos y acciones pendientes." loading="lazy"><figcaption>Alertas: vencimientos próximos y acciones pendientes.</figcaption></figure>
    <figure><img src="guia/g10-sup-lista.jpg" alt="Mis contratos: un renglón por contrato con su estado." loading="lazy"><figcaption>Mis contratos: un renglón por contrato con su estado.</figcaption></figure>
    <figure><img src="guia/g14-sup-ficha.jpg" alt="Ficha del contrato: datos y pólizas en tablas, con el botón Editar." loading="lazy"><figcaption>Ficha del contrato: datos y pólizas en tablas, con el botón Editar.</figcaption></figure>
-   <table class="gt"><tr><th>Estado</th><th>Significa</th></tr><tr><td><span class="sem v">Al día</span></td><td>El contrato y sus pólizas no requieren acción en los próximos 30 días.</td></tr><tr><td><span class="sem a">Termina en N días</span> <span class="sem a">Póliza vence pronto</span></td><td>El contrato termina o una póliza vence en 30 días o menos.</td></tr><tr><td><span class="sem r">Ampliar póliza</span></td><td>Una póliza no cubre lo exigido o venció con el contrato en ejecución: pida el anexo.</td></tr><tr><td><span class="sem r">Requerimiento vencido</span></td><td>Envió un requerimiento y su plazo de respuesta venció sin que registrara la respuesta.</td></tr><tr><td><span class="sem g">Terminado</span> <span class="sem g">Sin hitos</span></td><td>El plazo ya terminó, o faltan la fecha de inicio y el plazo.</td></tr></table>
+   <table class="gt"><tr><th>Estado</th><th>Significa</th></tr><tr><td><span class="sem v">Al día</span></td><td>El contrato y sus pólizas no requieren acción en los próximos 30 días.</td></tr><tr><td><span class="sem a">Termina en N días</span> <span class="sem a">Póliza vence pronto</span></td><td>El contrato termina o una póliza vence en 30 días o menos.</td></tr><tr><td><span class="sem r">Ampliar póliza</span></td><td>Una póliza no cubre lo exigido o venció con el contrato en ejecución: pida el anexo.</td></tr><tr><td><span class="sem r">Requerimiento vencido</span></td><td>Envió un requerimiento y su plazo de respuesta venció sin que registrara la respuesta.</td></tr><tr><td><span class="sem r">Adiciones superan el 50 %</span></td><td>Las adiciones registradas pasan el 50 % del valor inicial (capítulo 7).</td></tr><tr><td><span class="sem a">Por liquidar</span> <span class="sem r">Liquidación unilateral</span> <span class="sem r">Liquidar ya</span></td><td>El contrato terminó y no tiene acta de liquidación: está en el plazo de mutuo acuerdo, en el unilateral o en los 2 años siguientes (capítulo 7).</td></tr><tr><td><span class="sem g">Terminado</span> <span class="sem g">Liquidado</span> <span class="sem g">Sin hitos</span></td><td>El plazo ya terminó, o faltan la fecha de inicio y el plazo.</td></tr></table>
   </div></details>
 
   <details class="gch" id="g-polizas"><summary><span class="n">5</span>Pólizas: qué es “Debe cubrir”</summary><div class="gb">
@@ -567,14 +678,47 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
    <div class="tip"><b>Las plantillas son un punto de partida</b>Citan las normas usuales (Ley 1474 de 2011, arts. 83, 84 y 86; Decreto 1082 de 2015; Ley 789 de 2002, art. 50; Ley 1150 de 2007, art. 23). Ajústelas a su contrato, al manual de supervisión de su entidad y a su formato oficial.</div>
   </div></details>
 
-  <details class="gch" id="g-otros"><summary><span class="n">7</span>Días entre fechas y calendario</summary><div class="gb">
+  <details class="gch" id="g-fin"><summary><span class="n">7</span>Valor, pagos, liquidación y SECOP</summary><div class="gb">
+   <p>En la ficha de cada contrato puede llevar el <b>control financiero</b>, los <b>plazos para liquidar</b> y el <b>enlace al proceso en el SECOP</b>. Todo se llena con <b>Editar</b> y se guarda con <b>Guardar cambios</b>.</p>
+   <h3>Enlace al SECOP</h3>
+   <ol class="steps">
+    <li>Abra el proceso en el SECOP I o II y copie la dirección de la página (la barra de arriba del navegador).</li>
+    <li>En <b>Editar › Datos del contrato</b> péguela en <b>Enlace del proceso en SECOP I o II</b> y escriba el <b>Número del proceso</b>.</li>
+    <li>En la ficha aparece el botón <b>Abrir en SECOP ↗</b>, que lleva directo al expediente.</li>
+   </ol>
+   <h3>Valor y pagos</h3>
+   <ol class="steps">
+    <li>Escriba el <b>valor inicial</b> del contrato. Puede escribirlo con o sin puntos: la app lo deja como $250.000.000.</li>
+    <li>Con <b>+ Adición</b> registre cada adición en valor: fecha, valor y documento (otrosí, acta).</li>
+    <li>Con <b>+ Pago</b> registre cada pago: fecha, valor y concepto (pago No., factura).</li>
+    <li>La ficha muestra el <b>valor total</b>, lo <b>pagado</b>, el <b>saldo por pagar</b> y la barra de <b>ejecución financiera</b>. Todo sale también en el Informe PDF.</li>
+   </ol>
+   <figure><img src="guia/g18-valor.jpg" alt="Valor y pagos: valor total, pagado, saldo y alerta de adiciones." loading="lazy"><figcaption>Valor y pagos: valor total, pagado, saldo y alerta de adiciones.</figcaption></figure>
+   <div class="ojo"><b>Límite de adiciones</b>Los contratos estatales no pueden adicionarse en más del 50 % de su valor inicial (Ley 80 de 1993, art. 40, parágrafo), expresado en salarios mínimos. La app avisa en amarillo desde el 40 % y en rojo si se supera el 50 %. Como compara pesos y no salarios mínimos, tómelo como alerta y verifique el cálculo en SMMLV.</div>
+   <h3 id="g-liq">Liquidación</h3>
+   <p>Con la terminación vigente, la app calcula los plazos para liquidar (Ley 80 de 1993, art. 60, y Ley 1150 de 2007, art. 11):</p>
+   <table class="gt">
+    <tr><th>Etapa</th><th>Plazo</th></tr>
+    <tr><td>De mutuo acuerdo</td><td>El que diga el contrato o el pliego; si no dice nada, <b>4 meses</b> desde la terminación.</td></tr>
+    <tr><td>Unilateral</td><td>Los <b>2 meses</b> siguientes, si el contratista no se presenta o no hay acuerdo.</td></tr>
+    <tr><td>Término máximo</td><td>Aún puede liquidarse, de mutuo acuerdo o unilateralmente, dentro de los <b>2 años</b> siguientes.</td></tr>
+   </table>
+   <ol class="steps">
+    <li>Si el contrato da otro plazo para liquidar, escríbalo en <b>Meses para liquidar de mutuo acuerdo</b>.</li>
+    <li>Cuando firme el acta, escriba la <b>Fecha del acta de liquidación</b>: la alerta desaparece.</li>
+    <li>Si el contrato no requiere liquidación (por ejemplo, prestación de servicios profesionales y de apoyo a la gestión, Decreto 019 de 2012, art. 217), marque <b>Este contrato no requiere liquidación</b>.</li>
+   </ol>
+   <div class="tip"><b>Alertas y calendario</b>Cuando el contrato termina sin liquidar, el plazo pendiente sale como acción en <b>Inicio</b> y en <b>Alertas</b>, y las fechas de liquidación se agregan al archivo de calendario.</div>
+  </div></details>
+
+  <details class="gch" id="g-otros"><summary><span class="n">8</span>Días entre fechas y calendario</summary><div class="gb">
    <p><b>Días entre fechas</b> cuenta los días calendario y hábiles entre dos fechas y lista los festivos que hay en medio. “Contar ambos extremos” incluye el primer y el último día.</p>
    <figure><img src="guia/g11-entre.jpg" alt="Diciembre de 2026: 31 días calendario y 21 hábiles." loading="lazy"><figcaption>Diciembre de 2026: 31 días calendario y 21 hábiles.</figcaption></figure>
    <p><b>Calendario</b> muestra los festivos de Colombia de cualquier año. Si la entidad declara un día no hábil (día cívico, cierre del despacho), agréguelo en <b>Días no hábiles adicionales</b>: todos los cálculos de días hábiles lo tendrán en cuenta.</p>
    <figure><img src="guia/g12-calendario.jpg" alt="Festivos del año y días no hábiles propios." loading="lazy"><figcaption>Festivos del año y días no hábiles propios.</figcaption></figure>
   </div></details>
 
-  <details class="gch" id="g-resp"><summary><span class="n">8</span>Copia de respaldo y cambio de celular</summary><div class="gb">
+  <details class="gch" id="g-resp"><summary><span class="n">9</span>Copia de respaldo y cambio de celular</summary><div class="gb">
    <p>Sus datos se guardan <b>solo en este equipo</b>. Si borra los datos del navegador, cambia o pierde el celular, se pierden. Haga una copia con frecuencia.</p>
    <ol class="steps">
     <li>Vaya a <b>Supervisión › Copia de respaldo › Descargar copia</b>. Se descarga un archivo <code>SISPSEC_respaldo_fecha.json</code>.</li>
@@ -584,16 +728,16 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
    <figure><img src="guia/g13-respaldo.jpg" alt="Copia de respaldo: descargar y restaurar." loading="lazy"><figcaption>Copia de respaldo: descargar y restaurar.</figcaption></figure>
   </div></details>
 
-  <details class="gch" id="g-faq"><summary><span class="n">9</span>Preguntas frecuentes</summary><div class="gb">
+  <details class="gch" id="g-faq"><summary><span class="n">10</span>Preguntas frecuentes</summary><div class="gb">
    <p><b>¿Por qué “restar un día” viene desmarcado?</b> Porque la regla general (C. Co. art. 829) es que el plazo de días no cuenta el día inicial. Márquelo solo si el contrato o la norma dicen que ese día cuenta.</p>
    <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
    <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
    <p><b>¿Se guarda automáticamente?</b> En Supervisión, no: los cambios de un contrato se guardan al pulsar <b>Guardar cambios</b>. Las calculadoras (Calcular plazo, Hitos, Días entre fechas) sí recuerdan solas lo último que escribió.</p>
-   <p><b>¿Cuánto cuesta?</b> La licencia Pro cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> (ahorra 4 meses), impuestos incluidos, para una persona en su celular y su computador. Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
+   <p><b>¿Cuánto cuesta?</b> La licencia Pro cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> (ahorra 4 meses), impuestos incluidos, para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
    <p><b>¿La app envía el correo por mí?</b> No: abre su propio programa de correo con el mensaje listo; usted lo revisa, adjunta el PDF si quiere y lo envía.</p>
-   <p><b>¿Necesito internet?</b> No, salvo para instalarla y recibir actualizaciones.</p>
-   <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no los envía a ningún servidor.</p>
-   <p><b>¿Puedo usarla en el celular y en el computador?</b> Sí: active su código en cada equipo. Los datos de cada equipo son independientes; para pasarlos use la copia de respaldo.</p>
+   <p><b>¿Necesito internet?</b> No, salvo para instalarla, activar el código la primera vez y recibir actualizaciones.</p>
+   <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no envía sus contratos a ningún servidor; al activar el código solo se registra un número aleatorio del equipo para contar los 2 equipos permitidos.</p>
+   <p><b>¿En cuántos equipos puedo usar mi código?</b> En <b>2 equipos</b>, por ejemplo su celular y su computador: active el código en cada uno. Si cambia de equipo, en el viejo vaya a <b>Información › Quitar licencia de este equipo</b> para liberar el cupo; si ya no lo tiene, escríbanos por WhatsApp. Los datos de cada equipo son independientes; para pasarlos use la copia de respaldo.</p>
    <p><b>¿Tiene otra duda?</b> Con gusto le atendemos: WhatsApp 311 593 4074 · consultoresyproyectosintegral@gmail.com.</p>
   </div></details>
  </div>
@@ -608,8 +752,8 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
         <p style="margin:6px 0 0;font-weight:600">Sistema Integral de Seguimiento y Apoyo a la Gestión Jurídica Contractual</p>
         <p class="note" style="margin-top:4px">Soluciones digitales para la contratación pública en Colombia.</p>
         <div class="figs">
-          <div><b>1.0</b><span>Versión</span></div>
-          <div><b>2026</b><span>Año</span></div>
+          <div><b>2026</b><span>Colombia</span></div>
+          <div><b>Pro</b><span>Plan mensual o anual</span></div>
         </div>
       </div>
       <div class="panel" style="margin-top:16px">
@@ -658,6 +802,7 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
+      <p class="note" style="font-size:12px">Versión 1.1 · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -672,6 +817,7 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
       <li>Línea de tiempo gráfica del contrato, descargable como imagen.</li>
       <li>Mis contratos: varios contratos guardados.</li>
       <li>Pólizas con semáforo y cálculo de la ampliación exigida.</li>
+      <li>Valor, adiciones y pagos con alerta del 50 %; plazos de liquidación y enlace al SECOP.</li>
       <li>Bitácora y requerimientos con plantillas: carta en PDF, correo listo y control del plazo de respuesta.</li>
       <li>Vencimientos al calendario del celular con avisos.</li>
     </ul>
@@ -679,7 +825,7 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
       <div class="plan"><b>Mensual</b><span class="pr">$15.000</span><small>al mes</small><a class="btn ghost sm" data-pay="m" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
       <div class="plan top"><b>Anual</b><span class="pr">$120.000</span><small>al año · ahorra 4 meses</small><a class="btn sm" data-pay="a" href="#" target="_blank" rel="noopener">Pagar anual</a></div>
     </div>
-    <p class="note" style="margin-top:8px">Precios con impuestos incluidos. Licencia para una persona, en su celular y su computador. Pague con tarjeta, PSE o Nequi y envíenos el comprobante: le enviamos su código de activación. <b>Entidades y grupos de supervisores:</b> solicite cotización.</p>
+    <p class="note" style="margin-top:8px">Precios con impuestos incluidos. Licencia para una persona, en hasta 2 equipos (por ejemplo, su celular y su computador). Pague con tarjeta, PSE o Nequi y envíenos el comprobante: le enviamos su código de activación. <b>Entidades y grupos de supervisores:</b> solicite cotización.</p>
     <div class="contact">
       <a class="btn" href="https://wa.me/573115934074?text=Hola%2C%20ya%20pagu%C3%A9%20SIS*P*SEC%20Pro%20(plan%20mensual%20%2F%20anual).%20Adjunto%20el%20comprobante.%20Mi%20nombre%20es%3A%20" target="_blank" rel="noopener">Ya pagué: enviar comprobante</a>
       <a class="btn ghost" href="mailto:consultoresyproyectosintegral@gmail.com?subject=Compra%20SIS*P*SEC%20Pro">Por correo</a>
@@ -692,14 +838,14 @@ textarea.txt{font:15px/1.5 Inter,system-ui,sans-serif;min-height:140px}
   </div>
 </dialog>
 
-<footer>SIS*P*SEC · Plazos y supervisión de contratos · Colombia · Versión 1.0 · © 2026</footer><script src="lib/jspdf.umd.min.js"></script>
+<footer>SIS*P*SEC · Plazos y supervisión de contratos · Colombia · © 2026</footer><script src="lib/jspdf.umd.min.js"></script>
 <div class="dock" id="dock" hidden><span id="dock-l"></span><b id="dock-v"></b></div>
 
 <script>
 {
 const DAY=864e5,$=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/DAY);
 const P=n=>{const t=new Date(n*DAY);return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),w:t.getUTCDay()}};
 const fromISO=s=>{const r=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!r)return null;const y=+r[1];if(y<1900||y>2200)return null;const n=D(y,+r[2],+r[3]);const p=P(n);return p.m===+r[2]?n:null};
@@ -784,7 +930,7 @@ const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   const brk=h=>{if(y+h>256){doc.addPage();y=20}};
   doc.setFillColor(29,43,216);doc.rect(0,0,W,30,'F');
   if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(cl(rep.t),M,15);
-  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia · Versión 1.0'),M,23);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
   y=42;doc.setTextColor(20,17,15);
   if(rep.ref){doc.setFont('helvetica','bold');doc.setFontSize(12);const L=doc.splitTextToSize(cl(rep.ref),TW);doc.text(L,M,y);y+=L.length*5.5+4}
   doc.setFontSize(10.5);
@@ -798,7 +944,7 @@ const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   rep.notes.forEach(n=>{const L=doc.splitTextToSize(cl('Nota: '+n),TW);brk(L.length*5+4);y+=2;doc.setTextColor(138,90,0);doc.text(L,M,y);y+=L.length*5});
   const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setDrawColor(29,43,216);doc.setLineWidth(.4);doc.line(M,264,W-M,264);
     doc.setFontSize(9.5);doc.setTextColor(29,43,216);doc.setFont('helvetica','bold');doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos'),M,269.5);
-    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(91,90,102);doc.text(cl('Versión 1.0 · Generado el '+fmt(today())+' · consultoresyproyectosintegral@gmail.com · WhatsApp 311 593 4074'),M,274);doc.text('Pág. '+p+' de '+N,W-M,269.5,{align:'right'})}
+    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(91,90,102);doc.text(cl('Generado el '+fmt(today())+' · consultoresyproyectosintegral@gmail.com · WhatsApp 311 593 4074'),M,274);doc.text('Pág. '+p+' de '+N,W-M,269.5,{align:'right'})}
   return doc.output('arraybuffer')};
 /* guarda un archivo: en iPhone con Compartir, en lo demás como descarga */
 const saveBlob=async(blob,name,say)=>{
@@ -999,7 +1145,13 @@ $('x-list').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if
 /* MODO 'pago': toda la app requiere licencia tras PRUEBA días. MODO 'freemium': lo básico gratis y lo marcado 🔒 requiere licencia. */
 const MODO='pago',PRUEBA=7;
 /* ENLACES DE PAGO: pegue aquí los enlaces de Wompi o Mercado Pago. Mientras estén vacíos, los botones abren WhatsApp. */
-const PAGO={m:'',a:''},AVISO=5;
+const PAGO={m:'https://checkout.wompi.co/l/ImaeVV',a:'https://checkout.wompi.co/l/GPjZig'},AVISO=5;
+/* límite de equipos por código: dirección del servidor de activaciones (Cloudflare Worker). Vacío = sin límite */
+const API='',MAXEQ=2;
+const devId=()=>{let d='';try{d=localStorage.getItem(KEY+'-dev')||''}catch(e){}if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(KEY+'-dev',d)}catch(e){}}return d};
+const devName=()=>{const u=navigator.userAgent;return(/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'Otro')+(/Mobi/.test(u)?' (celular)':'')};
+const apiCall=async(path,code)=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
+  try{const r=await fetch(API.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,dev:devId(),eq:devName()}),signal:ctl.signal});return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
 const WA='https://wa.me/573115934074?text=';
 document.querySelectorAll('[data-pay]').forEach(a=>{const k=a.dataset.pay,n=k==='m'?'mensual':'anual';
   if(/^https:\/\//.test(PAGO[k]))a.href=PAGO[k];else{a.href=WA+encodeURIComponent('Hola, quiero comprar SIS*P*SEC Pro, plan '+n+'.');a.textContent='Comprar '+n}});
@@ -1023,16 +1175,22 @@ const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl
   rn.innerHTML=rt?'<span>⏰ '+rt+'</span><button class="btn sm" type="button" data-buy>'+(LIC?'Renovar':'Ver planes')+'</button>':'';rn.hidden=!rt;
   $('lic-st').innerHTML=xe&&!LIC?'Su licencia venció el '+fmt(xe)+'. Renuévela con un código nuevo.':LIC?'Licencia activa a nombre de <b>'+esc(LIC.n||'')+'</b>'+(x?', vigente hasta el '+fmt(x)+'.':', sin vencimiento.'):pago?(tl>0?'Está usando la prueba gratuita: '+(tl===1?'le queda 1 día':'le quedan '+tl+' días')+'. Compre su licencia para seguir usando SIS*P*SEC.':'La prueba gratuita terminó. Active su licencia para seguir usando SIS*P*SEC.'):'Versión gratuita. Las funciones marcadas con 🔒 requieren licencia Pro.';
   $('lic-off').hidden=!LIC;
-  try{kRun()}catch(e){}try{sRun()}catch(e){}};
-const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';LIC=r.p;LEXP=null;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();return'ok'};
-const LMSG={ok:'<div class="warn" style="background:#dcfce7;color:#15803d">Licencia activada ✓ Gracias por su compra.</div>',bad:'<div class="err">El código no es válido. Cópielo completo, tal como se lo enviamos.</div>',exp:'<div class="err">Este código ya venció. Elija un plan arriba para renovarlo.</div>'};
+  try{kRun()}catch(e){}try{sRun()}catch(e){}try{if(!$('v-inicio').hidden)iRun()}catch(e){}};
+const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';
+  if(API){const a=await apiCall('/activar',r.code);if(!a)return'net';if(!a.ok)return a.razon==='limite'?'lim':'bad'}
+  LIC=r.p;LEXP=null;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();return'ok'};
+const LMSG={ok:'<div class="warn" style="background:#dcfce7;color:#15803d">Licencia activada ✓ Gracias por su compra.</div>',bad:'<div class="err">El código no es válido. Cópielo completo, tal como se lo enviamos.</div>',exp:'<div class="err">Este código ya venció. Elija un plan arriba para renovarlo.</div>',
+  lim:'<div class="err">Este código ya está activo en '+MAXEQ+' equipos, el máximo permitido. En uno de ellos vaya a Información › “Quitar licencia de este equipo” y vuelva a intentarlo aquí. Si ya no tiene ese equipo, escríbanos por WhatsApp.</div>',
+  net:'<div class="err">Para activar el código por primera vez necesita conexión a internet. Conéctese e inténtelo de nuevo; después la app funciona sin internet.</div>'};
 const dlg=$('pro-dlg');
 const proAsk=msg=>{$('pro-what').textContent=msg||'';$('pro-msg').innerHTML='';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 $('pro-close').addEventListener('click',()=>dlg.close());
 $('pro-act').addEventListener('click',async()=>{const r=await licSet($('pro-code').value);$('pro-msg').innerHTML=LMSG[r];if(r==='ok'){$('pro-code').value='';setTimeout(()=>dlg.close(),1500)}});
 $('lic-open').addEventListener('click',()=>proAsk(''));
 $('gate-act').addEventListener('click',()=>proAsk(''));
-$('lic-off').addEventListener('click',()=>{if(!confirm('¿Quitar la licencia de este equipo? Podrá activarla otra vez con el mismo código.'))return;try{localStorage.removeItem(KEY+'-lic')}catch(e){}LIC=null;applyLic()});
+$('lic-off').addEventListener('click',async()=>{if(!confirm('¿Quitar la licencia de este equipo? Se libera el cupo para usar el código en otro equipo. Sus contratos siguen guardados aquí y podrá activar otra vez el mismo código.'))return;
+  if(API){let c='';try{c=localStorage.getItem(KEY+'-lic')||''}catch(e){}const a=c?await apiCall('/liberar',c):{ok:true};if(!a||!a.ok){alert('Para liberar el cupo de este equipo necesita conexión a internet. Conéctese e inténtelo de nuevo.');return}}
+  try{localStorage.removeItem(KEY+'-lic')}catch(e){}LIC=null;applyLic()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-buy]'))proAsk('')});
 
 /* ================= SUPERVISIÓN ================= */
@@ -1048,31 +1206,76 @@ const polOut=(p,C)=>{const h=fromISO(p.hasta);let x=h===null?'<span class="sem g
   if(r!==null)x+=h!==null&&h>=r?' <span style="color:#15803d">✓ Cubre lo exigido (hasta el '+fmt(r)+')</span>':' <b style="color:var(--red)">⚠ Debe ampliarse hasta el '+fmt(r)+'</b>'+(h!==null?' ('+(r-h===1?'falta ':'faltan ')+pl(r-h,'día','días')+' de cobertura)':'');
   else if(!C&&(p.ea||p.em))x+=' Complete los hitos del contrato para calcular la cobertura exigida.';
   return x};
+/* valor, adiciones y pagos */
+const mny=v=>{const s=String(v??'').replace(/[^\d]/g,'');return s?+s:0};
+const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const pct=(a,b)=>b>0?Math.round(a/b*1000)/10:0,pcs=n=>String(n).replace('.',',');
+const finC=c=>{const vi=mny(c.vi),ad=(c.ad||[]).reduce((s,x)=>s+mny(x.v),0),tot=vi+ad,pg=(c.pg||[]).reduce((s,x)=>s+mny(x.v),0);
+  return{vi,ad,tot,pg,sal:tot-pg,pAd:pct(ad,vi),pPg:pct(pg,tot),has:vi>0||ad>0||pg>0}};
+const finSt=F=>!F.vi?null:F.pAd>50?['r','Adiciones superan el 50 %']:F.pAd>=40?['a','Adiciones cerca del 50 %']:null;
+/* liquidación (Ley 80 art. 60, Ley 1150 art. 11) */
+const liqC=(c,C)=>{if(!C||c.nliq)return null;const T=today(),m0=num(c.plq||''),m=isNaN(m0)||m0<1?4:m0,bil=addM(C.end,m),uni=addM(bil,2),jud=addM(uni,24),done=fromISO(c.liq||'');
+  let st,sh,nx=null;
+  if(done!==null){st=['g','Liquidado el '+fmt(done)];sh=['g','Liquidado']}
+  else if(T<=C.end){st=['v','Al terminar, liquidar de mutuo acuerdo hasta el '+fmt(bil)];sh=null;nx=[bil,'Plazo para liquidar de mutuo acuerdo']}
+  else if(T<=bil){st=['a','Liquidar de mutuo acuerdo a más tardar el '+fmt(bil)];sh=['a','Por liquidar'];nx=[bil,'Liquidación de mutuo acuerdo']}
+  else if(T<=uni){st=['r','Venció el plazo de mutuo acuerdo. Liquidación unilateral hasta el '+fmt(uni)];sh=['r','Liquidación unilateral'];nx=[uni,'Liquidación unilateral']}
+  else if(T<=jud){st=['r','Vencieron los plazos ordinarios. Aún puede liquidarse hasta el '+fmt(jud)+' (Ley 1150, art. 11)'];sh=['r','Liquidar ya'];nx=[jud,'Pérdida de competencia para liquidar']}
+  else{st=['r','Venció el término para liquidar el '+fmt(jud)];sh=['r','Sin liquidar']}
+  return{m,bil,uni,jud,done,st,sh,nx}};
 const alertsRun=()=>{const T=today(),L=[];
   DB.list.forEach(c=>{const C=cEnd(c),nm=c.ref||'Contrato sin nombre';if(C)L.push([C.end,'Terminación · '+nm]);
+    const Q=liqC(c,C);if(Q&&Q.nx&&Q.done===null){if(C.end<T)L.push([T,Q.st[1]+' · '+nm,1]);else L.push([Q.nx[0],Q.nx[1]+' · '+nm])}
+    const FS=finSt(finC(c));if(FS&&FS[0]==='r')L.push([T,'Las adiciones superan el 50 % del valor inicial · '+nm,1]);
     c.pol.forEach(p=>{const h=fromISO(p.hasta),r=polReq(p,C);if(h!==null)L.push([h,'Póliza de '+p.am.toLowerCase()+' · '+nm]);if(r!==null&&(h===null||h<r))L.push([T,'Pedir ampliación de la póliza de '+p.am.toLowerCase()+' hasta el '+fmt(r)+' · '+nm,1])});
     (c.bit||[]).forEach(e=>{if(e.t!=='req'||e.r)return;const v=fromISO(e.v||'');if(v===null)return;if(v<T)L.push([T,'Requerimiento sin respuesta (venció el '+fmt(v)+'): '+e.a+' · '+nm,1]);else L.push([v,'Respuesta al requerimiento: '+e.a+' · '+nm])})});
-  const S=L.filter(a=>a[2]||(a[0]-T<=45&&a[0]-T>=-30)).sort((a,b)=>(b[2]||0)-(a[2]||0)||a[0]-b[0]);
-  $('s-alerts').innerHTML=S.length?S.map(a=>'<li>'+(a[2]?'<span class="sem r">Acción</span>':semH(a[0]))+'<span>'+esc(a[1])+'</span><span>'+(a[2]?'':fmt(a[0]))+'</span></li>').join('')
-    :'<li><span class="note" style="margin:0">'+(DB.list.length?'Nada vence en los próximos 45 días.':'Aún no hay contratos guardados.')+'</span></li>'};
+  return L.filter(a=>a[2]||(a[0]-T<=45&&a[0]-T>=-30)).sort((a,b)=>(b[2]||0)-(a[2]||0)||a[0]-b[0])};
+const alertsHTML=(S,n)=>S.length?S.slice(0,n||S.length).map(a=>'<li>'+(a[2]?'<span class="sem r">Acción</span>':semH(a[0]))+'<span>'+esc(a[1])+'</span><span>'+(a[2]?'':fmt(a[0]))+'</span></li>').join('')
+    :'<li><span class="note" style="margin:0">'+(DB.list.length?'Nada vence en los próximos 45 días.':'Aún no hay contratos guardados.')+'</span></li>';
+/* pantalla de Inicio: saludo y resumen */
+const iRun=()=>{const T=today(),S=alertsRun(),h=new Date().getHours();
+  $('i-hi').textContent=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
+  $('i-sub').textContent='Hoy es '+lng(T)+'.';
+  let act=0,req=0,nx=null;DB.list.forEach(c=>{const C=cEnd(c);if(C&&C.ini<=T&&C.end>=T)act++;req+=(c.bit||[]).filter(e=>e.t==='req'&&!e.r).length});
+  S.forEach(a=>{if(!a[2]&&a[0]>=T&&(nx===null||a[0]<nx[0]))nx=a});const ac=S.filter(a=>a[2]).length;
+  $('i-t').textContent=!DB.list.length?'Bienvenido a SIS*P*SEC':ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus contratos están al día';
+  const K_=(cl,v,t,s)=>'<a class="kpi '+cl+'" href="#supervision"><b'+(/\//.test(String(v))?' class="dt"':'')+'>'+v+'</b><span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+'</a>';
+  $('i-kpi').innerHTML=K_('bl',act,act===1?'Contrato en ejecución':'Contratos en ejecución',pl(DB.list.length,'guardado','guardados'))+K_(ac?'r':'v',ac,'Requieren acción',ac?'Pólizas, liquidación o requerimientos':'Nada urgente')+
+    K_(req?'a':'v',req,'Requerimientos sin respuesta','')+K_('bl',nx?fmt(nx[0]):'—','Próximo vencimiento',nx?esc(nx[1]):'');
+  $('i-alerts').innerHTML=alertsHTML(S,6);
+  const st=$('lic-st');$('i-lic').innerHTML=st?st.innerHTML:'';$('i-buy').textContent=LIC?'Renovar o ver planes':'Ver planes'};
 const stH=s=>'<span class="sem '+s[0]+'">'+s[1]+'</span>';
 /* estado de una póliza y del contrato (para la tabla y la ficha) */
 const polSt=(p,C)=>{const h=fromISO(p.hasta),r=polReq(p,C),T=today();if(h===null)return['g','Sin fecha'];if(r!==null&&h<r)return['r','Ampliar'];if(h<T)return['r','Vencida'];if(h-T<=30)return['a','Vence pronto'];return['v',r!==null?'Cubre':'Vigente']};
 const cStat=c=>{const C=cEnd(c),T=today(),rq=(c.bit||[]).filter(reqLate).length;if(!C)return rq?['r','Requerimiento vencido']:['g','Sin hitos'];let act=0,soon=0;
   c.pol.forEach(p=>{const s=polSt(p,C);if(s[0]==='r'&&(s[1]==='Ampliar'||C.end>=T))act++;else if(s[0]==='a')soon++});
   if(act)return['r',act===1?'Ampliar póliza':'Ampliar '+act+' pólizas'];if(rq)return['r',rq===1?'Requerimiento vencido':rq+' requerimientos vencidos'];const d=C.end-T;
-  if(d<0)return['g','Terminado'];if(d<=30)return['a',d===0?'Termina hoy':'Termina en '+pl(d,'día','días')];if(soon)return['a','Póliza vence pronto'];return['v','Al día']};
+  const FS=finSt(finC(c));if(FS&&FS[0]==='r')return FS;
+  if(d<0){const Q=liqC(c,C);return Q&&Q.sh?Q.sh:['g','Terminado']}if(d<=30)return['a',d===0?'Termina hoy':'Termina en '+pl(d,'día','días')];if(soon)return['a','Póliza vence pronto'];return['v','Al día']};
 /* lista */
 const sList=()=>DB.list.length?'<div class="scroll"><table class="ctab"><thead><tr><th>Contrato</th><th>Terminación</th><th>Estado</th></tr></thead><tbody>'+
   DB.list.map(c=>{const C=cEnd(c);return'<tr data-sel="'+esc(c.id)+'" tabindex="0" role="link" aria-label="Ver ficha de '+esc(c.ref||'Contrato sin nombre')+'"><td><b>'+esc(c.ref||'Contrato sin nombre')+'</b>'+(c.ctr?'<small>'+esc(c.ctr)+'</small>':'')+'</td><td class="n">'+(C?fmt(C.end):'—')+'</td><td>'+stH(cStat(c))+'</td></tr>'}).join('')+
   '</tbody></table></div><p class="note">Toque un contrato para ver su ficha completa.</p>'
   :'<p class="note">Aún no hay contratos. Use “+ Nuevo contrato”, o calcule uno en <a href="#contrato">Hitos del contrato</a> y pulse “Guardar en Mis contratos”.</p>';
 /* ficha (solo lectura) */
+const secUrl=u=>{u=String(u||'').trim();return /^https:\/\/([\w-]+\.)*(colombiacompra\.gov\.co|secop\.gov\.co)\//i.test(u)?u:''};
+const finHTML=c=>{const F=finC(c),FS=finSt(F);if(!F.has)return'<h3>Valor y pagos</h3><p class="note">Sin valor registrado. Pulse <b>Editar</b> para llevar el control de adiciones y pagos.</p>';
+  let x='<h3>Valor y pagos</h3><div class="figs fin"><div><b>'+cop(F.vi)+'</b><span>Valor inicial</span></div><div><b>'+cop(F.ad)+'</b><span>Adiciones'+(F.vi?' · '+pcs(F.pAd)+' %':'')+'</span></div><div><b>'+cop(F.tot)+'</b><span>Valor total</span></div><div><b>'+cop(F.pg)+'</b><span>Pagado · '+pcs(F.pPg)+' %</span></div><div><b>'+cop(F.sal)+'</b><span>Saldo por pagar</span></div></div>'+
+    '<div class="prog" role="img" aria-label="Ejecución financiera '+pcs(F.pPg)+' %"><i style="width:'+Math.min(100,F.pPg)+'%"></i></div>';
+  if(FS)x+='<div class="'+(FS[0]==='r'?'err':'warn')+'">'+(FS[0]==='r'?'Las adiciones ('+pcs(F.pAd)+' %) superan el límite del 50 % del valor inicial':'Las adiciones van en el '+pcs(F.pAd)+' % del valor inicial; el límite es el 50 %')+' (Ley 80 de 1993, art. 40, parágrafo; el límite se mide en SMMLV).</div>';
+  if(F.sal<0)x+='<div class="err">Lo pagado supera el valor total del contrato. Revise los valores.</div>';
+  const R=[].concat((c.ad||[]).map(a=>['Adición',a]),(c.pg||[]).map(p=>['Pago',p])).sort((a,b)=>String(a[1].f||'').localeCompare(String(b[1].f||'')));
+  if(R.length)x+='<div class="scroll"><table class="mini"><thead><tr><th>Fecha</th><th>Movimiento</th><th style="text-align:right">Valor</th></tr></thead><tbody>'+R.map(([t,m])=>{const f=fromISO(m.f||'');return'<tr><td class="n">'+(f!==null?fmt(f):'—')+'</td><td><b>'+t+'</b>'+(m.d?'<small>'+esc(m.d)+'</small>':'')+'</td><td class="n" style="text-align:right">'+cop(mny(m.v))+'</td></tr>'}).join('')+'</tbody></table></div>';
+  return x};
+const liqHTML=(c,C)=>{if(c.nliq)return'<h3>Liquidación</h3><p class="note">Marcado como contrato que no requiere liquidación.</p>';if(!C)return'';const Q=liqC(c,C);
+  return'<h3>Liquidación <button class="help" type="button" data-guia="g-liq" aria-label="Ayuda sobre liquidación">?</button></h3>'+stH(Q.st)+kv([['De mutuo acuerdo hasta',fmt(Q.bil)+' <small>('+pl(Q.m,'mes','meses')+' después de la terminación)</small>'],['Unilateral hasta',fmt(Q.uni)],['Término máximo',fmt(Q.jud)+' <small>(2 años más, Ley 1150 art. 11)</small>'],['Acta de liquidación',Q.done!==null?fmt(Q.done):'Pendiente']])};
 const kv=rows=>'<table class="kv"><tbody>'+rows.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>';
 let FC=null;
 const drawF=()=>{const el=$('f-tl');if(el&&FC&&el.clientWidth)el.innerHTML=tlSVG(FC,el.clientWidth-18).svg};
 const fichaHTML=c=>{const C=cEnd(c),T=today();
   let x='<div class="btns" style="margin:0 0 12px"><button class="btn ghost sm" type="button" data-back>← Mis contratos</button></div><div class="panel"><div class="ftit"><h2>'+esc(c.ref||'Contrato sin nombre')+'</h2>'+stH(cStat(c))+'</div>';
+  const su=secUrl(c.secop);
+  if(su||c.np)x+='<div class="secop">'+(c.np?'<span>Proceso <b>'+esc(c.np)+'</b></span>':'')+(su?'<a class="btn ghost sm" href="'+esc(su)+'" target="_blank" rel="noopener">Abrir en SECOP ↗</a>':'')+'</div>';
   x+='<h3>Datos del contrato</h3>'+kv([['Entidad',esc(c.ent)||'—'],['Contratista',esc(c.ctr)||'—'],['Correo del contratista',esc(c.ctrm)||'—'],['Supervisor',esc(c.sup)||'—'],['Aseguradora',esc(c.aseg)||'—'],['Correo de la aseguradora',esc(c.asm)||'—'],['Ciudad',esc(c.ciu)||'—'],['Fecha de inicio',C?fmt(C.ini):'—'],
     ['Plazo inicial',C?esc(qtxt(C.q0))+' (terminaba el '+fmt(C.R0.end)+')':'—'],['Terminación vigente',C?'<b>'+fmt(C.end)+'</b>':'—'],
     ['Tiempo',C?(T<C.ini?'Inicia en '+pl(C.ini-T,'día','días'):T>C.end?'Terminó hace '+pl(T-C.end,'día','días'):'Faltan '+pl(C.end-T,'día','días')):'—']]);
@@ -1084,20 +1287,30 @@ const fichaHTML=c=>{const C=cEnd(c),T=today();
     c.pol.map(p=>{const h=fromISO(p.hasta),r=polReq(p,C);return'<tr><td><b>'+esc(p.am)+'</b>'+(p.no?'<small>No. '+esc(p.no)+'</small>':'')+'<div style="margin-top:4px">'+stH(polSt(p,C))+'</div></td><td class="n">'+(h!==null?fmt(h):'—')+'</td><td class="n">'+(r!==null?fmt(r):'—')+'</td></tr>'}).join('')+'</tbody></table></div>';
     c.pol.forEach(p=>{const h=fromISO(p.hasta),r=polReq(p,C);if(r!==null&&(h===null||h<r))x+='<div class="warn">Pedir ampliación de la póliza de '+esc(p.am.toLowerCase())+' hasta el <b>'+fmt(r)+'</b>'+(h!==null?' (faltan '+pl(r-h,'día','días')+' de cobertura)':'')+'.</div>'})}
   else x+='<p class="note">Sin amparos registrados.</p>';
+  x+=finHTML(c)+liqHTML(c,C);
   return x+bitHTML(c)+'<div class="btns" style="margin-top:18px"><button class="btn" type="button" data-edit>Editar</button><button class="btn ghost" type="button" data-pdf data-pro>Informe PDF</button><button class="x2" type="button" data-del>Eliminar</button></div></div>'};
 /* edición con Guardar cambios / Cancelar */
 const KED_P=$('k-ed').parentNode,KED_N=$('k-ed').nextSibling;
 const kedHome=()=>{const k=$('k-ed');if(k.parentNode!==KED_P)KED_P.insertBefore(k,KED_N)};
-const cinp=(f,l,v,ph,ty)=>'<div><label for="f-'+f+'">'+l+'</label><input type="'+(ty||'text')+'" maxlength="160" id="f-'+f+'" data-cf="'+f+'" value="'+esc(v||'')+'"'+(ph?' placeholder="'+ph+'"':'')+'></div>';
+const cinp=(f,l,v,ph,ty)=>'<div><label for="f-'+f+'">'+l+'</label><input type="'+(ty==='money'?'text':ty||'text')+'"'+(ty==='money'?' inputmode="numeric" data-money':ty==='number'?' min="1" step="1" inputmode="numeric"':' maxlength="'+(ty==='url'?400:160)+'"')+' id="f-'+f+'" data-cf="'+f+'" value="'+esc(v||'')+'"'+(ph?' placeholder="'+ph+'"':'')+'></div>';
+const linp=(l,i,f,lb,v,ty)=>'<div><label for="l'+l+f+i+'">'+lb+'</label><input type="'+(ty==='money'?'text':ty)+'"'+(ty==='money'?' inputmode="numeric" data-money':' maxlength="120"')+' id="l'+l+f+i+'" data-l="'+l+'" data-i="'+i+'" data-f="'+f+'" value="'+esc(ty==='money'&&v?cop(mny(v)):v||'')+'"></div>';
+const lnHTML=(l,m,i)=>'<div class="pol"><div class="row">'+linp(l,i,'f','Fecha',m.f,'date')+linp(l,i,'v','Valor ($)',m.v,'money')+linp(l,i,'d',l==='ad'?'Documento (otrosí, acta)':'Concepto (pago No., factura)',m.d,'text')+'</div><button class="x2" type="button" data-ldel="'+l+':'+i+'">Quitar</button></div>';
+const finEd=()=>{['ad','pg'].forEach(l=>{const L=ED.c[l]||(ED.c[l]=[]);$('f-'+l).innerHTML=L.length?L.map((m,i)=>lnHTML(l,m,i)).join(''):'<p class="note" style="margin:4px 0 0">'+(l==='ad'?'Sin adiciones.':'Sin pagos registrados.')+'</p>'});finSum()};
+const finSum=()=>{const e=$('f-fin');if(!e)return;const F=finC(ED.c),FS=finSt(F);e.innerHTML=F.has?'<p class="note" style="margin:0">Valor total <b>'+cop(F.tot)+'</b> · Pagado <b>'+cop(F.pg)+'</b> ('+pcs(F.pPg)+' %) · Saldo <b>'+cop(F.sal)+'</b>'+(F.vi?' · Adiciones '+pcs(F.pAd)+' % del inicial':'')+'</p>'+(FS?'<div class="'+(FS[0]==='r'?'err':'warn')+'">'+FS[1]+' del valor inicial (límite: 50 %).</div>':''):''};
 const pinp=(pj,f,l,v,type)=>'<div><label for="p'+f+pj+'">'+l+'</label><input type="'+type+'" id="p'+f+pj+'" data-p="'+pj+'" data-f="'+f+'" value="'+esc(v||'')+'"'+(type==='number'?' min="0" step="1" inputmode="numeric"':' maxlength="60"')+'></div>';
 const polHTML=(p,pj)=>'<div class="pol"><div class="row"><div><label for="pam'+pj+'">Amparo</label><select id="pam'+pj+'" data-p="'+pj+'" data-f="am">'+AMP.map(a=>'<option'+(a===p.am?' selected':'')+'>'+a+'</option>').join('')+'</select></div>'+
   pinp(pj,'no','Póliza No.',p.no,'text')+pinp(pj,'hasta','Vigente hasta',p.hasta,'date')+'</div>'+
   '<div class="row">'+pinp(pj,'ea','Debe cubrir + años',p.ea,'number')+pinp(pj,'em','+ meses',p.em,'number')+'</div><p class="note" style="margin-top:4px">Tiempo que la póliza debe seguir vigente después de la terminación del contrato. <a href="#guia" data-guia="g-polizas">¿Qué escribo en &ldquo;Debe cubrir&rdquo;?</a></p>'+
   '<p class="note" id="po'+pj+'"></p><button class="x2" type="button" data-pdel="'+pj+'">Quitar amparo</button></div>';
 const edHTML=()=>{const c=ED.c;return'<h2 style="font-size:28px;margin:0">'+(ED.isNew?'Nuevo contrato':'Editar contrato')+'</h2><p class="note" style="margin:4px 0 12px">Nada se guarda hasta que pulse <b>Guardar cambios</b>.</p>'+
-  '<div class="panel"><h2>Datos del contrato</h2>'+cinp('ref','Contrato No. / objeto',c.ref,'Ej.: Contrato 045 de 2026 - Obra vía urbana')+cinp('ent','Entidad contratante',c.ent,'Ej.: Alcaldía de ...')+'<div class="row">'+cinp('ctr','Contratista',c.ctr)+cinp('ctrm','Correo del contratista',c.ctrm,'','email')+'</div><div class="row">'+cinp('aseg','Aseguradora',c.aseg)+cinp('asm','Correo de la aseguradora',c.asm,'','email')+'</div><div class="row">'+cinp('sup','Supervisor (firma los requerimientos)',c.sup)+cinp('ciu','Ciudad',c.ciu,'Ej.: Inírida')+'</div></div>'+
+  '<div class="panel"><h2>Datos del contrato</h2>'+cinp('ref','Contrato No. / objeto',c.ref,'Ej.: Contrato 045 de 2026 - Obra vía urbana')+'<div class="row">'+cinp('np','Número del proceso',c.np,'Ej.: SAMC-012-2026')+cinp('secop','Enlace del proceso en SECOP I o II',c.secop,'https://community.secop.gov.co/...','url')+'</div>'+cinp('ent','Entidad contratante',c.ent,'Ej.: Alcaldía de ...')+'<div class="row">'+cinp('ctr','Contratista',c.ctr)+cinp('ctrm','Correo del contratista',c.ctrm,'','email')+'</div><div class="row">'+cinp('aseg','Aseguradora',c.aseg)+cinp('asm','Correo de la aseguradora',c.asm,'','email')+'</div><div class="row">'+cinp('sup','Supervisor (firma los requerimientos)',c.sup)+cinp('ciu','Ciudad',c.ciu,'Ej.: Inírida')+'</div></div>'+
   '<div id="f-kslot" style="margin-top:16px"></div><div class="panel" style="margin-top:16px"><p class="lbl" style="margin:0">Terminación vigente</p><p class="long" id="f-kend" style="margin:4px 0 0"></p></div>'+
   '<div class="panel" style="margin-top:16px"><h2>Pólizas y amparos <button class="help" type="button" data-guia="g-polizas" aria-label="Ayuda sobre pólizas">?</button></h2><div id="f-pols"></div><div class="btns"><button class="btn sm" type="button" data-padd>+ Amparo</button></div></div>'+
+  '<div class="panel" style="margin-top:16px"><h2>Valor y pagos <button class="help" type="button" data-guia="g-fin" aria-label="Ayuda sobre valor y pagos">?</button></h2>'+cinp('vi','Valor inicial del contrato ($)',c.vi?cop(mny(c.vi)):'','Ej.: 250.000.000','money')+
+  '<h3>Adiciones</h3><div id="f-ad"></div><div class="btns" style="margin-top:8px"><button class="btn ghost sm" type="button" data-ladd="ad">+ Adición</button></div>'+
+  '<h3>Pagos realizados</h3><div id="f-pg"></div><div class="btns" style="margin-top:8px"><button class="btn ghost sm" type="button" data-ladd="pg">+ Pago</button></div><div id="f-fin" style="margin-top:12px"></div></div>'+
+  '<div class="panel" style="margin-top:16px"><h2>Liquidación <button class="help" type="button" data-guia="g-liq" aria-label="Ayuda sobre liquidación">?</button></h2><div class="row">'+cinp('plq','Meses para liquidar de mutuo acuerdo',c.plq,'4 si el contrato no dice otro','number')+cinp('liq','Fecha del acta de liquidación',c.liq,'','date')+'</div>'+
+  '<label class="chk"><input type="checkbox" data-cf="nliq"'+(c.nliq?' checked':'')+'><span>Este contrato no requiere liquidación<small>Por ejemplo, prestación de servicios profesionales y de apoyo a la gestión (Decreto 019 de 2012, art. 217). Verifique lo que diga el contrato.</small></span></label></div>'+
   '<div class="edbar"><button class="btn" type="button" data-save>Guardar cambios</button><button class="btn ghost" type="button" data-cancel>Cancelar</button></div>'};
 const polEd=()=>{$('f-pols').innerHTML=ED.c.pol.length?ED.c.pol.map(polHTML).join(''):'<p class="note">Sin amparos. Pulse “+ Amparo” para registrar cada amparo de la garantía.</p>';edRefresh()};
 const edRefresh=()=>{if(!ED)return;const C=cEnd({k:K}),e=$('f-kend');if(!e)return;
@@ -1114,20 +1327,22 @@ const edEnd=(save,nav)=>{if(!ED)return;const c=ED.c;
 window.addEventListener('beforeunload',e=>{if((ED&&ED.d)||(BF&&BF.d)){e.preventDefault();e.returnValue=''}});
 /* pantalla de Supervisión según el estado: edición, ficha o lista */
 const sRun=()=>{const home=$('s-home'),fic=$('s-fic');kedHome();
-  if(ED){home.hidden=true;fic.hidden=false;fic.innerHTML=edHTML();$('f-kslot').appendChild($('k-ed'));kForm();kRun();polEd();return}
+  if(ED){home.hidden=true;fic.hidden=false;fic.innerHTML=edHTML();$('f-kslot').appendChild($('k-ed'));kForm();kRun();polEd();finEd();return}
   const c=SEL&&DB.list.find(x=>x.id===SEL);
   if(c&&BF){home.hidden=true;fic.hidden=false;fic.innerHTML=bfHTML(c);qInfo();return}BF=null;
   if(c){home.hidden=true;fic.hidden=false;fic.innerHTML=fichaHTML(c);FC=cEnd(c);drawF();return}
   SEL=null;FC=null;home.hidden=false;fic.hidden=true;fic.innerHTML='';
   $('s-lock').innerHTML=PRO?'':lockHTML('Supervisión de contratos','Guarde varios contratos, controle las pólizas con semáforo, calcule hasta cuándo deben ampliarse y envíe los vencimientos al calendario del celular.');
-  alertsRun();$('s-list').innerHTML=sList()};
+  $('s-alerts').innerHTML=alertsHTML(alertsRun());$('s-list').innerHTML=sList()};
+$('s-fic').addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.money!==undefined){const n=mny(t.value);t.value=n?cop(n):''}});
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const blankK=()=>({ini:'',ref:'',a:'',m:'',d:'',t:'c',r:false,ev:[]});
 const goSel=id=>{location.hash='#supervision/'+encodeURIComponent(id)};
 $('s-list').addEventListener('click',e=>{const r=e.target.closest('tr[data-sel]');if(r)goSel(r.dataset.sel)});
 $('s-list').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-sel]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goSel(r.dataset.sel)}});
 $('s-fic').addEventListener('input',e=>{if(!ED)return;const t=e.target;ED.d=true;
-  if(t.dataset.cf){ED.c[t.dataset.cf]=t.value;return}
+  if(t.dataset.cf){ED.c[t.dataset.cf]=t.type==='checkbox'?t.checked:t.dataset.money!==undefined?String(mny(t.value)||''):t.value;if(t.dataset.cf==='vi')finSum();return}
+  if(t.dataset.l){const m=(ED.c[t.dataset.l]||[])[+t.dataset.i];if(!m)return;m[t.dataset.f]=t.dataset.money!==undefined?String(mny(t.value)||''):t.value;finSum();return}
   if(t.dataset.p!==undefined&&t.dataset.f){const pj=t.dataset.p,p=ED.c.pol[+pj];if(!p)return;p[t.dataset.f]=t.value;
     if(t.dataset.f==='am'&&/salarios/i.test(t.value)&&!p.ea&&!p.em){p.ea='3';const i=$('pea'+pj);if(i)i.value='3'}edRefresh()}});
 $('s-fic').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D_=b.dataset;
@@ -1141,6 +1356,8 @@ $('s-fic').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(!ED)return;
   else if(D_.padd!==undefined){ED.d=true;ED.c.pol.push({am:'Cumplimiento',no:'',hasta:'',ea:'',em:''});polEd();const s=$('pam'+(ED.c.pol.length-1));if(s)s.focus()}
   else if(D_.pdel!==undefined){ED.d=true;ED.c.pol.splice(+D_.pdel,1);polEd()}
+  else if(D_.ladd){ED.d=true;const L=ED.c[D_.ladd]||(ED.c[D_.ladd]=[]);L.push({f:toISO(today()),v:'',d:''});finEd();const i=$('l'+D_.ladd+'v'+(L.length-1));if(i)i.focus()}
+  else if(D_.ldel){ED.d=true;const[l,i]=D_.ldel.split(':');ED.c[l].splice(+i,1);finEd()}
   else if(D_.save!==undefined)edEnd(true);
   else if(D_.cancel!==undefined){if(ED.d&&!confirm('¿Descartar los cambios sin guardar?'))return;edEnd(false)}});
 $('s-new').addEventListener('click',()=>{if(location.hash!=='#supervision')history.replaceState(null,'','#supervision');SEL=null;edStart({id:newId(),ref:'',ctr:'',sup:'',aseg:'',k:blankK(),pol:[],bit:[]},true)});
@@ -1155,8 +1372,16 @@ const supRep=c=>{const C=cEnd(c),tables=[],notes=[];
   const B=(c.bit||[]).slice().sort((a,b)=>(a.f||'').localeCompare(b.f||''));
   if(B.length)tables.push({t:'Bitácora',h:['Fecha','Anotación',''],rows:B.map(e=>{const fr=fromISO(e.f||''),st=bSt(e);return[fr!==null?fmt(fr):'-',(e.t==='req'?'Requerimiento al '+(e.to==='ase'?'garante':'contratista'):(e.cat||'Anotación'))+': '+(e.a||'')+(st?' ('+st[1]+')':'')+(e.r&&e.rd?'. Respuesta: '+e.rd:''),'']})});
   B.filter(reqLate).forEach(e=>notes.push('El requerimiento "'+(e.a||'')+'" no ha sido respondido y su plazo venció el '+fmt(fromISO(e.v))+'.'));
-  return{t:'Informe de supervisión',f:'Informe_supervision_'+toISO(today()),ref:c.ref||'',tl:C,tables,notes,
-    items:[['Terminación vigente',C?lng(C.end):'Sin hitos registrados'],['Estado',C?semC(C.end)[1]:'-'],['Contratista',c.ctr||'-'],['Supervisor',c.sup||'-'],['Aseguradora',c.aseg||'-'],['Fecha del informe',lng(today())]]}};
+  const F=finC(c),FS=finSt(F),Q=liqC(c,C),M=[].concat((c.ad||[]).map(a=>['Adición',a]),(c.pg||[]).map(p=>['Pago',p])).sort((a,b)=>String(a[1].f||'').localeCompare(String(b[1].f||'')));
+  if(M.length)tables.splice(1,0,{t:'Adiciones y pagos',h:['Fecha','Movimiento','Valor'],rows:M.map(([t,m])=>{const f=fromISO(m.f||'');return[f!==null?fmt(f):'-',t+(m.d?': '+m.d:''),cop(mny(m.v))]})});
+  if(FS)notes.push('Las adiciones equivalen al '+pcs(F.pAd)+' % del valor inicial (límite: 50 %, Ley 80 art. 40).');
+  if(Q&&Q.done===null&&C&&C.end<today())notes.push(Q.st[1]+'.');
+  const items=[['Terminación vigente',C?lng(C.end):'Sin hitos registrados'],['Estado',C?semC(C.end)[1]:'-'],['Contratista',c.ctr||'-'],['Supervisor',c.sup||'-'],['Aseguradora',c.aseg||'-']];
+  if(c.np)items.push(['Proceso',c.np]);
+  if(F.has)items.push(['Valor total',cop(F.tot)+(F.ad?' (inicial '+cop(F.vi)+' + adiciones '+cop(F.ad)+')':'')],['Pagado',cop(F.pg)+' ('+pcs(F.pPg)+' %) · saldo '+cop(F.sal)]);
+  if(Q)items.push(['Liquidación',Q.done!==null?'Liquidado el '+fmt(Q.done):'Mutuo acuerdo hasta el '+fmt(Q.bil)+'; unilateral hasta el '+fmt(Q.uni)]);
+  items.push(['Fecha del informe',lng(today())]);
+  return{t:'Informe de supervisión',f:'Informe_supervision_'+toISO(today()),ref:c.ref||'',tl:C,tables,notes,items}};
 /* ================= BITÁCORA Y REQUERIMIENTOS ================= */
 const BCAT=['Visita o seguimiento','Comunicación recibida','Reunión','Novedad','Otro'];
 const TPL={amp:'Ampliación de garantía',inf:'Solicitud de información o aclaraciones',inc:'Requerimiento por incumplimiento o retraso',ss:'Aportes a seguridad social y parafiscales',lib:'Comunicación libre'};
@@ -1265,7 +1490,8 @@ $('s-fic').addEventListener('click',async ev=>{const b=ev.target.closest('button
 /* vencimientos al calendario (.ics) */
 const icsE=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),icsD=n=>toISO(n).replace(/-/g,''),fold=l=>{let o='';while(l.length>72){o+=l.slice(0,72)+'\r\n ';l=l.slice(72)}return o+l};
 $('s-ics').addEventListener('click',e=>{if(!PRO)return proAsk('Enviar vencimientos al calendario es una función Pro.');const say=sayer(e.currentTarget),ev=[];
-  DB.list.forEach(c=>{const C=cEnd(c),nm=c.ref||'Contrato';if(C)ev.push([C.end,'Vence contrato: '+nm,c.id+'-t']);c.pol.forEach((p,j)=>{const h=fromISO(p.hasta);if(h!==null)ev.push([h,'Vence póliza '+p.am.toLowerCase()+': '+nm,c.id+'-p'+j])});(c.bit||[]).forEach(e=>{const v=fromISO(e.v||'');if(e.t==='req'&&!e.r&&v!==null)ev.push([v,'Vence respuesta a requerimiento: '+nm,c.id+'-r'+e.id])})});
+  DB.list.forEach(c=>{const C=cEnd(c),nm=c.ref||'Contrato';if(C)ev.push([C.end,'Vence contrato: '+nm,c.id+'-t']);c.pol.forEach((p,j)=>{const h=fromISO(p.hasta);if(h!==null)ev.push([h,'Vence póliza '+p.am.toLowerCase()+': '+nm,c.id+'-p'+j])});(c.bit||[]).forEach(e=>{const v=fromISO(e.v||'');if(e.t==='req'&&!e.r&&v!==null)ev.push([v,'Vence respuesta a requerimiento: '+nm,c.id+'-r'+e.id])});
+    const Q=liqC(c,cEnd(c));if(Q&&Q.done===null){ev.push([Q.bil,'Plazo para liquidar de mutuo acuerdo: '+nm,c.id+'-lb']);ev.push([Q.uni,'Plazo para liquidación unilateral: '+nm,c.id+'-lu'])}});
   if(!ev.length){$('s-icsmsg').textContent='No hay fechas para enviar: guarde contratos con hitos o pólizas con fecha de vigencia.';return}
   const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),A=t=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsE(t[1])];
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SISPSEC//Plazos y supervision//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
@@ -1283,18 +1509,29 @@ $('s-res').addEventListener('change',async e=>{const f=e.target.files&&e.target.
 let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{drawTL();drawF()},150)});
 /* ================= GUÍA ================= */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-guia]');if(!a)return;e.preventDefault();const d=$(a.dataset.guia);if(!d)return;
-  if(location.hash!=='#guia')location.hash='#guia';d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)});
+  if(location.hash!=='#guia')location.hash='#guia';const dd=d.closest('details');if(dd)dd.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)});
 $('g-print').addEventListener('click',()=>{document.querySelectorAll('#v-guia details').forEach(d=>d.open=true);document.querySelectorAll('#v-guia img').forEach(i=>i.loading='eager');setTimeout(()=>window.print(),400)});
 /* ================= NAVEGACIÓN ================= */
 document.querySelectorAll('[data-hoy]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.hoy);i.value=toISO(today());i.dispatchEvent(new Event('input'))}));
-const V=['plazo','contrato','supervision','entre','calendario','guia','info'];
-const route=()=>{const h=location.hash.slice(1);if(h.startsWith('lic=')){const code=decodeURIComponent(h.slice(4));history.replaceState(null,'','#info');licSet(code).then(r=>{proAsk('');$('pro-msg').innerHTML=LMSG[r]});return route()}
+const V=['inicio','plazo','contrato','supervision','entre','calendario','guia','info'];
+const route=()=>{const h=location.hash.slice(1);
+  if(h.startsWith('pagado')){const id=(/[?&]id=([\w-]+)/.exec(location.href)||[])[1]||'';history.replaceState(null,'',location.pathname+'#inicio');
+    const a=document.querySelector('#pro-dlg .contact a');if(a)a.href=WA+encodeURIComponent('Hola, ya pagué SIS*P*SEC Pro por Wompi'+(id?' (referencia '+id+')':'')+'. Mi nombre para la licencia es: ');
+    proAsk('✓ ¡Gracias por su pago! Toque “Ya pagué: enviar comprobante” para recibir su código de activación por WhatsApp.');return route()}
+  if(h.startsWith('lic=')){const code=decodeURIComponent(h.slice(4));history.replaceState(null,'','#info');licSet(code).then(r=>{proAsk('');$('pro-msg').innerHTML=LMSG[r]});return route()}
   if(ED&&location.hash!==ED.h){if(ED.d&&!confirm('Tiene cambios sin guardar en este contrato. ¿Descartarlos?')){history.replaceState(null,'',ED.h);return}edEnd(false,false)}
   if(BF&&location.hash!==BF.h){if(BF.d&&!confirm('Tiene un texto sin guardar en la bitácora. ¿Descartarlo?')){history.replaceState(null,'',BF.h);return}BF=null}
   let hv=h;if(h.startsWith('supervision/')){SEL=decodeURIComponent(h.slice(12));hv='supervision'}else if(h==='supervision')SEL=null;
-  const v=V.includes(hv)?hv:'plazo';V.forEach(n=>$('v-'+n).hidden=n!==v);
+  const v=V.includes(hv)?hv:'inicio';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL()};
+  const tm=$('t-mas');if(['contrato','entre','calendario','info'].includes(v))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
+  if(mdlg.open)mdlg.close();
+  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun()};
+const mdlg=$('mas-dlg');
+$('t-mas').addEventListener('click',()=>{try{mdlg.showModal()}catch(e){mdlg.setAttribute('open','')}});
+$('mas-close').addEventListener('click',()=>mdlg.close());
+mdlg.addEventListener('click',e=>{if(e.target===mdlg)mdlg.close();else if(e.target.closest('a'))mdlg.close()});
+$('i-new').addEventListener('click',e=>{e.preventDefault();if(!PRO)return proAsk('La supervisión de contratos es una función Pro.');history.pushState(null,'','#supervision');route();$('s-new').click()});
 window.addEventListener('hashchange',route);
 applyLic();kForm();allRun();route();
 (async()=>{let c=null;try{c=localStorage.getItem(KEY+'-lic')}catch(e){}if(c){const r=await licCheck(c);if(r&&!r.exp)LIC=r.p;else if(r&&r.exp)LEXP=r.p}applyLic()})();
