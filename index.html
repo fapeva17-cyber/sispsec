@@ -1147,7 +1147,7 @@ const MODO='pago',PRUEBA=7;
 /* ENLACES DE PAGO: pegue aquí los enlaces de Wompi o Mercado Pago. Mientras estén vacíos, los botones abren WhatsApp. */
 const PAGO={m:'https://checkout.wompi.co/l/ImaeVV',a:'https://checkout.wompi.co/l/GPjZig'},AVISO=5;
 /* límite de equipos por código: dirección del servidor de activaciones (Cloudflare Worker). Vacío = sin límite */
-const API='',MAXEQ=2;
+const API='https://sispsec-activaciones.consultoresyproyectosintegral.workers.dev',MAXEQ=2;
 const devId=()=>{let d='';try{d=localStorage.getItem(KEY+'-dev')||''}catch(e){}if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(KEY+'-dev',d)}catch(e){}}return d};
 const devName=()=>{const u=navigator.userAgent;return(/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'Otro')+(/Mobi/.test(u)?' (celular)':'')};
 const apiCall=async(path,code)=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
