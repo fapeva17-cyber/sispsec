@@ -279,6 +279,86 @@ footer{border-top:0;padding:18px 16px calc(var(--tabH) + 40px)}
 @media(max-width:899px){.dock{bottom:calc(var(--tabH) + env(safe-area-inset-bottom,0px));padding-bottom:10px;left:8px;right:8px;border-radius:16px;box-shadow:var(--sh)}}
 @media(min-width:1024px){footer{padding-bottom:24px}}
 @media print{.tabs,.top,nav,.dock,footer,#gate,dialog,main>section:not(#v-guia),.noprint{display:none!important}main{padding:0}.gch{break-inside:auto;border:0}.gch>summary::after{content:""}.guia figure{break-inside:avoid}}@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.flash{animation:fl .5s ease}@keyframes fl{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+/* ===== Apariencia estilo Lex: celeste, tarjetas de colores, íconos grandes, búho al centro ===== */
+:root,:root[data-theme]{color-scheme:light;--navy:#0F4761;--teal:#139A8E;--green:#2BB673;--yel:#F7B733;--ink:#1B2430;--mut:#5B6675;--blue:#0F4761;--blueink:#ffffff;--bsoft:#DFF3FF;--soft:#F1F6FA;--line:#E1E8EF;--bg:#ffffff;--page:#EAF6FF;--sh:0 4px 14px rgba(15,71,97,.10);--tabH:74px}
+body{font-family:"Segoe UI",system-ui,Roboto,Inter,Arial,sans-serif;background:linear-gradient(180deg,#DFF3FF 0%,#F6FBFF 380px,#F6FBFF 100%) fixed;font-size:16px}
+h1,.big{font-family:"Segoe UI",system-ui,Roboto,Inter,sans-serif;font-weight:800;letter-spacing:-.01em}
+h2,h3{font-weight:800;color:var(--navy)}
+.panel,.stick>.res,.stick>.cals,.stick>.leg,.fine,.seal,.gch,.ctab{border-radius:22px;box-shadow:var(--sh)}
+.panel h2{font-size:20px}
+/* barra superior */
+.top{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(15,71,97,.08)}
+.top h1 .tm{color:var(--navy)}
+.tools{display:flex;gap:6px;align-items:center}
+.pill2{background:#fff;border:0;border-radius:999px;padding:7px 12px;font:700 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.10);cursor:pointer;min-height:36px;white-space:nowrap}
+.pill2:active{transform:scale(.95)}
+.inst{background:#fff;color:var(--navy);border-radius:999px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.10)}
+/* íconos de colores */
+.em{display:inline-grid;place-items:center;flex:none;font-size:20px;line-height:1;width:36px;height:36px;border-radius:12px;background:var(--bsoft)}
+nav.side a .em{font-size:19px}
+.mas a .em{font-size:20px}
+/* portada: búho y burbuja */
+.hero{background:none;color:var(--ink);box-shadow:none;padding:4px 0 0;align-items:flex-end;gap:6px}
+.hero .owl{order:-1;width:clamp(96px,22vw,128px);margin:0;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(15,71,97,.25))}
+.hero>div{background:#fff;border-radius:22px 22px 22px 6px;padding:14px 18px;box-shadow:0 4px 14px rgba(15,71,97,.13);margin-bottom:34px;flex:1}
+.hero .hi{color:#E07A00;font-weight:700;opacity:1}
+.hero h2{color:var(--navy)!important;font-size:clamp(21px,3.6vw,28px)!important}
+.hero p{color:var(--mut);opacity:1}
+@keyframes bob{50%{transform:translateY(-6px)}}
+/* números */
+.kpi{border-radius:22px;box-shadow:var(--sh);border-top:5px solid var(--teal)}
+.kpi.r{border-top-color:#EF476F}.kpi.a{border-top-color:var(--yel)}.kpi.v{border-top-color:var(--green)}.kpi.bl{border-top-color:#4A7BF7}
+.kpi b{font-weight:800}
+/* accesos rápidos como tarjetas de colores */
+.quick a{color:#fff;border-radius:22px;padding:12px;min-height:118px;justify-content:space-between;box-shadow:0 6px 14px rgba(0,0,0,.14);transition:transform .15s;animation:pop .5s both}
+.quick a:hover{filter:brightness(1.05);background-color:transparent}
+.quick a:active{transform:scale(.95)}
+.quick a b{font-size:15px;line-height:1.2}
+.quick a small{color:rgba(255,255,255,.9)}
+.quick .ic{font-size:30px;line-height:1;background:rgba(255,255,255,.22);width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin-bottom:6px}
+.quick a:nth-child(1){background:linear-gradient(135deg,#FF8A3D,#FF5E62)}
+.quick a:nth-child(2){background:linear-gradient(135deg,#B05CF0,#7B3FE4)}
+.quick a:nth-child(3){background:linear-gradient(135deg,#2BB673,#139A8E)}
+.quick a:nth-child(4){background:linear-gradient(135deg,#4A7BF7,#2F4FD8)}
+.quick a:nth-child(2){animation-delay:.06s}.quick a:nth-child(3){animation-delay:.12s}.quick a:nth-child(4){animation-delay:.18s}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+/* botones */
+.btn{border-radius:16px;font-weight:700;background:var(--navy);border-color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.sm{border-radius:12px}
+.seg button[aria-pressed=true]{background:var(--navy)}
+.big{color:var(--navy)}
+.res{border-top-color:var(--teal)}
+.figs div{border-left-color:var(--teal)}
+.prog i{background:linear-gradient(90deg,#2BB673,#7ED957)}
+input[type=date],input[type=number],input[type=text],input[type=email],input[type=url],select,textarea{border-radius:14px;border-color:#D3DDE7;background:#fff}
+.ev,.card{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pill{background:var(--yel);color:#3a2500}
+dialog{border-radius:26px}
+dialog h2{color:var(--navy)}
+/* barra inferior del celular */
+.tabs{height:auto;box-shadow:0 -3px 12px rgba(0,0,0,.07);padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px));align-items:end}
+.tabs a,.tabs button{font:700 11px/1.2 "Segoe UI",system-ui,sans-serif;color:#7A8696;min-height:58px}
+.tabs .pi{width:auto;height:30px;font-size:23px;line-height:1;background:none!important;transition:transform .2s}
+.tabs [aria-current=page]{color:var(--navy);font-weight:800}
+.tabs [aria-current=page] .pi{transform:translateY(-3px) scale(1.15)}
+.tabs .owlb .pi{width:62px;height:62px;border-radius:50%;background:var(--yel)!important;margin-top:-32px;box-shadow:0 6px 14px rgba(247,183,51,.55);transform:none!important}
+.tabs .owlb .pi .owl{width:40px;filter:none}
+.tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--yel),0 6px 14px rgba(247,183,51,.55)}
+/* menú lateral del computador */
+@media(min-width:1024px){
+  .top{background:#fff}
+  nav.side a{border-radius:16px;font-weight:600}
+  nav.side a[aria-current=page]{background:var(--bsoft);color:var(--navy)}
+  nav.side a[aria-current=page] .em{background:#fff;box-shadow:0 2px 6px rgba(15,71,97,.15)}
+  .tools{margin-top:14px;padding:0 6px}
+}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabH) + 24px);transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media(min-width:1024px){.toast{bottom:28px;left:calc(50% + var(--sideW)/2)}}
+@media(prefers-reduced-motion:reduce){.hero .owl,.quick a{animation:none}}
+@media(max-width:899px){.igrid>.panel:nth-child(2){order:-1}}
+main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
 </style>
 </head>
 <body>
@@ -331,31 +411,31 @@ footer{border-top:0;padding:18px 16px calc(var(--tabH) + 40px)}
     </div>
   </a>
   <nav class="side" aria-label="Secciones">
-    <a href="#inicio"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a>
-    <a href="#plazo"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Calcular plazo</a>
-    <a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a>
-    <a href="#supervision"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>Supervisión</a>
-    <a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>Días entre fechas</a>
-    <a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a>
-    <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía</a>
-    <a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información</a>
+    <a href="#inicio"><span class="em" aria-hidden="true">🏠</span>Inicio</a>
+    <a href="#plazo"><span class="em" aria-hidden="true">⏱️</span>Calcular plazo</a>
+    <a href="#contrato"><span class="em" aria-hidden="true">🚩</span>Hitos del contrato</a>
+    <a href="#supervision"><span class="em" aria-hidden="true">📂</span>Supervisión</a>
+    <a href="#entre"><span class="em" aria-hidden="true">🔁</span>Días entre fechas</a>
+    <a href="#calendario"><span class="em" aria-hidden="true">📅</span>Calendario</a>
+    <a href="#guia"><span class="em" aria-hidden="true">📘</span>Guía</a>
+    <a href="#info"><span class="em" aria-hidden="true">ℹ️</span>Información</a>
   </nav>
-  <button class="inst" type="button" id="inst" hidden>Instalar app</button>
+  <div class="tools"><button class="pill2" type="button" id="letra" title="Tamaño de la letra" aria-label="Cambiar el tamaño de la letra">A+</button><button class="inst" type="button" id="inst" hidden>📲 Instalar</button></div>
 </header>
 <nav class="tabs" aria-label="Menú principal">
-  <a href="#inicio"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a>
-  <a href="#plazo"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>Plazos</a>
-  <a href="#supervision"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>Contratos</a>
-  <a href="#guia"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>Guía</a>
-  <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></span>Más</button>
+  <a href="#inicio"><span class="pi">🏠</span>Inicio</a>
+  <a href="#plazo"><span class="pi">⏱️</span>Plazos</a>
+  <a href="#supervision" class="owlb"><span class="pi"><svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg></span>Contratos</a>
+  <a href="#guia"><span class="pi">📘</span>Guía</a>
+  <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi">☰</span>Más</button>
 </nav>
 <dialog id="mas-dlg" aria-label="Más secciones"><div class="in">
   <h2>Más herramientas</h2>
   <ul class="mas">
-    <li><a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a></li>
-    <li><a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>Días entre fechas</a></li>
-    <li><a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a></li>
-    <li><a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información, planes y licencia</a></li>
+    <li><a href="#contrato"><span class="em" aria-hidden="true">🚩</span>Hitos del contrato</a></li>
+    <li><a href="#entre"><span class="em" aria-hidden="true">🔁</span>Días entre fechas</a></li>
+    <li><a href="#calendario"><span class="em" aria-hidden="true">📅</span>Calendario</a></li>
+    <li><a href="#info"><span class="em" aria-hidden="true">ℹ️</span>Información, planes y licencia</a></li>
   </ul>
   <div class="btns"><button class="btn ghost" type="button" id="mas-close">Cerrar</button></div>
 </div></dialog>
@@ -383,10 +463,10 @@ footer{border-top:0;padding:18px 16px calc(var(--tabH) + 40px)}
     <div class="panel"><h2>Atención ahora</h2><ul class="alerts" id="i-alerts"></ul><div class="btns"><a class="btn ghost sm" href="#supervision">Ver mis contratos</a></div></div>
     <div class="panel"><h2>Accesos rápidos</h2>
       <div class="quick">
-        <a href="#plazo"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
-        <a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
-        <a href="#supervision" id="i-new"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
-        <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><b>Guía de uso</b><small>Paso a paso con imágenes</small></a>
+        <a href="#plazo"><span class="ic" aria-hidden="true">⏱️</span><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
+        <a href="#contrato"><span class="ic" aria-hidden="true">🚩</span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
+        <a href="#supervision" id="i-new"><span class="ic" aria-hidden="true">📝</span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
+        <a href="#guia"><span class="ic" aria-hidden="true">📘</span><b>Guía de uso</b><small>Paso a paso con imágenes</small></a>
       </div>
     </div>
   </div>
@@ -1543,6 +1623,15 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$(
 $('inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('inst').hidden=true});
 window.addEventListener('appinstalled',()=>{$('inst').hidden=true});
 }
+
+/* ---- letra grande (A+) ---- */
+(function(){const z=[1,1.12,1.25],nom=['Letra normal','Letra grande','Letra muy grande'];
+ function ap(v){document.body.style.zoom=v}
+ const g=+(localStorage.spsZoom||1);if(z.includes(g))ap(g);
+ document.getElementById('letra').addEventListener('click',()=>{const i=(z.indexOf(+(localStorage.spsZoom||1))+1)%z.length;localStorage.spsZoom=z[i];ap(z[i]);
+  let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.textContent=nom[i];t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},1600)});
+})();
 </script>
 </body>
 </html>
