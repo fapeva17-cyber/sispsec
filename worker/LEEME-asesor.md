@@ -1,8 +1,8 @@
 # Asesoría de SIS*P*SEC: cómo activarla
 
-La app ya trae el módulo **Asesoría** y la biblioteca `conocimiento_cce.json`, con unos 6.000 apartes de:
+La app ya trae el módulo **Asesoría** y la biblioteca `conocimiento_cce.json`, con unos 10.000 apartes de:
 - guías y manuales de CCE,
-- 1.868 conceptos de la relatoría sobre ejecución y supervisión,
+- unos 3.300 conceptos de la relatoría sobre selección (cierre, ofertas, subsanación, poderes, RUP, evaluación), ejecución, supervisión y liquidación,
 - Ley 80, Ley 1150, Ley 1474, Ley 1882, Ley 2195 y Decreto 1082 de 2015.
 
 Falta crear el servidor que habla con Claude. Se hace una sola vez y toma unos 10 minutos.
@@ -50,3 +50,7 @@ Descargue de nuevo las páginas de la relatoría (`conceptos` y `normativa`) y e
 python3 herramientas/build_cce.py <carpeta_relatoria> <carpeta_guias> conocimiento_cce.json
 ```
 Después cambie `VERSION` en `sw.js` y suba los cambios.
+
+## Escritos a la entidad
+
+El mismo Worker atiende `/redactar`: arma reclamaciones, observaciones al informe de evaluación, derechos de petición, solicitudes para subsanar y de reconsideración, con asunto, hechos, fundamentos y peticiones. Cada escrito cuenta como una pregunta del cupo diario. El nombre, la identificación y el correo de quien firma se ponen en el equipo del usuario y nunca llegan al Worker ni a Claude.

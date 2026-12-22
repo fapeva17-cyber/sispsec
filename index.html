@@ -479,6 +479,23 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
 .as-acts .ico{width:18px;height:18px}
 .as-legal{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;line-height:1.6;color:var(--mut)}
 .as-legal.pide{outline:0;border-color:#F0C67A;background:var(--asoft2);color:#5C3B06}
+
+.es-dlg{width:min(680px,94vw);max-height:92vh;padding:0;overflow:auto}
+.es-paso{padding:24px}
+.es-dlg h2{font-size:20px;margin:0 0 4px}
+.es-sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.es-2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
+.es-dlg textarea{width:100%;border:1px solid var(--line2);border-radius:var(--rc);padding:12px;font-family:inherit;font-size:15px;line-height:1.55;color:var(--ink);background:var(--bg)}
+#es-txt{min-height:46vh;font-size:14.5px}
+.es-fs{border:1px solid var(--line);border-radius:12px;padding:4px 16px 16px;margin:20px 0 0}
+.es-fs legend{font-size:14px;font-weight:600;padding:0 6px}.es-fs legend small{font-weight:400;color:var(--mut)}
+.es-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px;position:sticky;bottom:0;background:var(--bg);padding-top:12px}
+.es-sp{flex:1}
+.es-msg{min-height:1.4em;margin:12px 0 0;font-size:14px;color:var(--mut)}
+.es-msg.err{color:var(--red)}
+.es-faltan{background:var(--asoft2);border:1px solid #F0C67A;color:#5C3B06;border-radius:var(--rc);padding:12px 16px;font-size:14px;margin-bottom:12px}
+.es-faltan ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:600px){.es-paso{padding:20px 16px}.es-bar .btn{flex:1 1 40%}.es-sp{display:none}}
 </style>
 </head>
 <body>
@@ -523,7 +540,7 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  </defs></svg>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol></defs></svg>
   <a class="brand" href="#inicio" aria-label="SIS*P*SEC, ir al inicio">
     <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
     <div>
@@ -626,6 +643,42 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
         <span class="q" id="as-cupo"></span>
       </div>
     </form>
+    <dialog class="es-dlg" id="es-dlg" aria-labelledby="es-tit">
+      <form method="dialog" class="es-paso" id="es-p1" autocomplete="on">
+        <h2 id="es-tit">Escrito a la entidad</h2>
+        <p class="es-sub">La IA redacta el asunto, los hechos, los fundamentos y las peticiones. Su nombre, identificación y correo se ponen en este equipo y no se envían a la IA.</p>
+        <label for="es-tipo">Tipo de escrito</label>
+        <select id="es-tipo">
+          <option value="reclamacion">Reclamación</option>
+          <option value="observacion">Observaciones al informe de evaluación</option>
+          <option value="subsanacion">Solicitud para que se permita subsanar</option>
+          <option value="peticion">Derecho de petición</option>
+          <option value="recurso">Solicitud de reconsideración de una decisión</option>
+        </select>
+        <div class="es-2"><div><label for="es-ent">Entidad</label><input type="text" id="es-ent" placeholder="Ej.: Alcaldía de Inírida"></div>
+        <div><label for="es-proc">Proceso o contrato</label><input type="text" id="es-proc" placeholder="Ej.: SA-MC-012-2026"></div></div>
+        <label for="es-caso">Qué pasó</label>
+        <textarea id="es-caso" rows="4" maxlength="1500" placeholder="Cuente los hechos con fechas, si las tiene."></textarea>
+        <fieldset class="es-fs"><legend>Quién firma <small>(no se envía a la IA)</small></legend>
+          <div class="es-2"><div><label for="es-nom">Nombre</label><input type="text" id="es-nom" autocomplete="name"></div>
+          <div><label for="es-id">Identificación</label><input type="text" id="es-id" placeholder="C.C. o NIT"></div></div>
+          <div class="es-2"><div><label for="es-cal">En calidad de</label><input type="text" id="es-cal" list="es-cals" placeholder="Ej.: representante legal de …"><datalist id="es-cals"><option value="oferente"><option value="proponente"><option value="contratista"><option value="representante legal de "><option value="apoderado de "></datalist></div>
+          <div><label for="es-ciu">Ciudad</label><input type="text" id="es-ciu" autocomplete="address-level2"></div></div>
+          <label for="es-mail">Correo para notificaciones</label><input type="email" id="es-mail" autocomplete="email">
+        </fieldset>
+        <p class="es-msg" id="es-msg1" role="status"></p>
+        <div class="es-bar"><button class="btn ghost" value="cancel" formnovalidate>Cancelar</button><button class="btn" type="button" id="es-go">Redactar escrito</button></div>
+      </form>
+      <div class="es-paso" id="es-p2" hidden>
+        <h2>Revise el escrito</h2>
+        <p class="es-sub">Corrija lo que haga falta antes de enviarlo. Usted lo firma y responde por su contenido.</p>
+        <div class="es-faltan" id="es-faltan" hidden></div>
+        <label for="es-txt" class="sr" style="position:absolute;left:-9999px">Texto del escrito</label>
+        <textarea id="es-txt" rows="18"></textarea>
+        <p class="es-msg" id="es-msg2" role="status"></p>
+        <div class="es-bar"><button class="btn ghost" type="button" id="es-back">Volver</button><span class="es-sp"></span><button class="btn ghost" type="button" id="es-copy">Copiar</button><button class="btn ghost" type="button" id="es-pdf">Descargar PDF</button><button class="btn" type="button" id="es-send">Enviar por correo</button></div>
+      </div>
+    </dialog>
     <div class="as-legal" id="as-legal"><b>Exclusión de responsabilidad.</b> El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido. No escriba datos personales en la pregunta.<div id="as-acep" hidden><button type="button" class="btn" id="as-acepto">Entiendo y acepto</button></div></div>
   </div>
 </section>
@@ -1187,7 +1240,7 @@ const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
 const saveBlob=async(blob,name,say)=>{
   if(DL){try{await DL.save({filename:name,data:await blob.arrayBuffer()});return say('Descargado ✓')}catch(e){const c=e&&e.code;return say(c==='declined'?'Descarga cancelada':'No se pudo descargar ('+(c||'error')+')')}}
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return say('Listo ✓')}}catch(e){if(e&&e.name==='AbortError')return say('Cancelado')}}
-  try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return say('Descargado ✓')}catch(e){return say('No se pudo descargar')}};
+  try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;(document.querySelector('dialog[open]')||document.body).appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return say('Descargado ✓')}catch(e){return say('No se pudo descargar')}};
 const sayer=btn=>{if(!btn.dataset.o)btn.dataset.o=btn.innerHTML;const o=btn.dataset.o;return t=>{btn.textContent=t;setTimeout(()=>btn.innerHTML=o,4000)}};
 /* SVG -> PNG (para la imagen de la línea de tiempo y el PDF) */
 const svgPNG=(svg,w,h,sc)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=w*sc;c.height=h*sc;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);ok(c)}catch(e){no(e)}};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
@@ -1805,7 +1858,7 @@ const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'sca
   return'<div class="as-src"><b>Fuentes</b>'+ids.map(id=>{const t=ASKB.trozos[+String(id).slice(1)];if(!t)return'';const f=ASKB.fuentes[t[0]];
     return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-'+(ico[f[0]]||'doc')+'"/></svg><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
 const asPintar=()=>{const h=asHist(),log=$('as-log');$('as-sug').hidden=h.length>0;
-  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" class="go" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button></div>':'')+'</div>').join('')};
+  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad</button></div>':'')+'</div>').join('')};
 const asCupo=(u,t)=>{$('as-cupo').textContent=t?'Hoy: '+u+' de '+t+' preguntas':''};
 const AS_ERR={limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
   ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};
@@ -1867,7 +1920,55 @@ const asAccion=async(btn,enviar)=>{const say=sayer(btn);if(!window.jspdf)return 
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:asunto,text:cuerpo});return say('Listo ✓')}}catch(e){if(e&&e.name==='AbortError')return say('Cancelado')}
   await saveBlob(blob,D.f+'.pdf',()=>{});say('PDF descargado: adjúntelo');
   location.href='mailto:?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo.length>1700?cuerpo.slice(0,1700)+'…\n\n(Ver el texto completo y la exclusión de responsabilidad en el PDF adjunto)':cuerpo)};
-$('as-log').addEventListener('click',e=>{const b=e.target.closest('[data-aspdf],[data-asmail]');if(b)asAccion(b,b.hasAttribute('data-asmail'))});
+/* ---- Escrito a la entidad (reclamación, observaciones, petición…) ---- */
+const ES_TIPO={reclamacion:'reclamación',observacion:'observaciones al informe de evaluación',subsanacion:'solicitud para que se permita subsanar',peticion:'derecho de petición',recurso:'solicitud de reconsideración de la decisión'};
+const ES_F=['tipo','ent','proc','nom','id','cal','ciu','mail'];
+let ESD=null;
+const esDlg=$('es-dlg');
+const esFecha=d=>{const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],p=P(d);return p.d+' de '+M[p.m-1]+' de '+p.y};
+const esGuardaF=()=>{const o={};ES_F.forEach(k=>o[k]=$('es-'+k).value);try{localStorage.setItem(KEY+'-firma',JSON.stringify(o))}catch(e){}};
+const esCargaF=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY+'-firma')||'{}')}catch(e){}ES_F.forEach(k=>{if(o[k])$('es-'+k).value=o[k]})};
+const esAbrir=async i=>{const h=asHist(),m=h[i];if(!m)return;let q=m.q;if(!q)for(let k=i-1;k>=0;k--)if(h[k].r==='me'){q=h[k].t;break}
+  ESD={i,q:q||'',r:asTxt(m.t),f:m.f||[]};esCargaF();if(m.c&&!$('es-proc').value)$('es-proc').value=m.c;
+  $('es-caso').value=ESD.q;$('es-msg1').textContent='';$('es-msg1').className='es-msg';$('es-p1').hidden=false;$('es-p2').hidden=true;
+  try{esDlg.showModal()}catch(e){esDlg.setAttribute('open','')}};
+const esArmar=R=>{const v=k=>$('es-'+k).value.trim(),B=(x,t)=>x||'['+t+']',tipo=$('es-tipo').value;
+  const L=[B(v('ciu'),'ciudad')+', '+esFecha(today()),'','Señores',B(v('ent'),'entidad'),'E. S. D.','','Referencia: '+B(v('proc'),'proceso o contrato'),'Asunto: '+(R.asunto||ES_TIPO[tipo]),'','Respetados señores:','',
+    B(v('nom'),'nombre')+', identificado(a) con '+B(v('id'),'número de identificación')+', en calidad de '+B(v('cal'),'calidad')+', de manera respetuosa presento '+ES_TIPO[tipo]+', con fundamento en lo siguiente:','',
+    'HECHOS',''];
+  R.hechos.forEach((x,k)=>L.push((k+1)+'. '+x,''));
+  L.push('FUNDAMENTOS','');R.fundamentos.forEach(x=>L.push(x,''));
+  L.push('PETICIONES','');R.peticiones.forEach((x,k)=>L.push((k+1)+'. '+x,''));
+  L.push('NOTIFICACIONES','','Recibiré notificaciones en el correo electrónico '+B(v('mail'),'correo electrónico')+'.','','Atentamente,','','','',B(v('nom'),'nombre'),B(v('id'),'identificación'),B(v('cal'),'calidad'));
+  return L.join('\n')};
+const esApartes=idx=>idx.map(i=>{const t=ASKB.trozos[i],f=ASKB.fuentes[t[0]];return{id:'t'+i,fuente:asEtq(t)+(f[0]==='concepto'?' — '+t[1]:''),fecha:f[3]||'',texto:t[2]}});
+$('es-go').addEventListener('click',async()=>{const caso=$('es-caso').value.trim(),msg=$('es-msg1');if(caso.length<10){msg.className='es-msg err';msg.textContent='Cuente brevemente qué pasó.';$('es-caso').focus();return}
+  esGuardaF();const b=$('es-go');b.disabled=true;msg.className='es-msg';msg.textContent='Redactando el escrito con las fuentes de la consulta…';
+  try{await asLoad();const idx=[...new Set([...ESD.f.map(x=>+String(x).slice(1)),...asBuscar(caso)])].filter(i=>ASKB.trozos[i]).slice(0,10);
+    const lic=(()=>{try{return localStorage.getItem(KEY+'-lic')||''}catch(e){return''}})();
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),90000);let r;
+    try{r=await(await fetch(ASESOR_API+'/redactar',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({tipo:$('es-tipo').value,caso,proceso:$('es-proc').value.trim(),orientacion:ESD.r,apartes:esApartes(idx),code:LIC?lic:'',dev:devId()})})).json()}finally{clearTimeout(tm)}
+    if(!r||!r.ok){msg.className='es-msg err';msg.textContent=AS_ERR[r&&r.error]||'No pude redactar el escrito. Intente de nuevo.';if(r&&r.tope)asCupo(r.error==='limite'?r.tope:r.usadas,r.tope);return}
+    if(r.tope)asCupo(r.usadas,r.tope);
+    $('es-txt').value=esArmar(r);const F=$('es-faltan'),fl=(r.faltan||[]);F.hidden=!fl.length;F.innerHTML=fl.length?'<b>Complete antes de enviar:</b><ul>'+fl.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+    ESD.asunto=r.asunto||ES_TIPO[$('es-tipo').value];$('es-p1').hidden=true;$('es-p2').hidden=false;$('es-msg2').textContent='';$('es-txt').focus();$('es-txt').setSelectionRange(0,0);$('es-txt').scrollTop=0;
+  }catch(e){msg.className='es-msg err';msg.textContent=AS_ERR.red}finally{b.disabled=false}});
+$('es-back').addEventListener('click',()=>{$('es-p2').hidden=true;$('es-p1').hidden=false});
+const esPDF=()=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),W=215.9,M=25,TW=W-2*M;let y=28;
+  doc.setTextColor(20,17,15);
+  $('es-txt').value.split('\n').forEach(l=>{const tit=/^[A-ZÁÉÍÓÚÑ ]{5,}$/.test(l.trim()),asu=/^(Asunto|Referencia):/.test(l);
+    doc.setFont('helvetica',tit||asu?'bold':'normal');doc.setFontSize(11);
+    const S=l.trim()?doc.splitTextToSize(cl(l),TW):[''];S.forEach(x=>{if(y>262){doc.addPage();y=25}doc.text(x,M,y,tit||!l.trim()?{}:{maxWidth:TW,align:S.length>1&&x!==S[S.length-1]?'justify':'left'});y+=5.6})});
+  return new Blob([doc.output('arraybuffer')],{type:'application/pdf'})};
+const esNombre=()=>(ES_TIPO[$('es-tipo').value].split(' ')[0].replace(/^./,c=>c.toUpperCase())+' '+($('es-proc').value.trim()||fmt(today()).replace(/\//g,'-'))).replace(/[\\/:*?"<>|]/g,'-');
+$('es-pdf').addEventListener('click',e=>{if(!window.jspdf)return;saveBlob(esPDF(),esNombre()+'.pdf',sayer(e.currentTarget))});
+$('es-copy').addEventListener('click',e=>{const say=sayer(e.currentTarget);(navigator.clipboard?navigator.clipboard.writeText($('es-txt').value):Promise.reject()).then(()=>say('Copiado ✓'),()=>{$('es-txt').select();say('Seleccionado')})});
+$('es-send').addEventListener('click',async e=>{const say=sayer(e.currentTarget);if(!window.jspdf)return;const blob=esPDF(),nm=esNombre()+'.pdf',asunto=(ESD&&ESD.asunto)||'Escrito',txt=$('es-txt').value;
+  try{const f=new File([blob],nm,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:asunto,text:txt});return say('Listo ✓')}}catch(x){if(x&&x.name==='AbortError')return say('Cancelado')}
+  await saveBlob(blob,nm,()=>{});say('PDF descargado: adjúntelo');
+  location.href='mailto:?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(txt.length>1800?txt.slice(0,1800)+'…\n\n(Ver el escrito completo en el PDF adjunto)':txt)});
+$('as-log').addEventListener('click',e=>{const w=e.target.closest('[data-asesc]');if(w)return esAbrir(+w.dataset.asesc);const b=e.target.closest('[data-aspdf],[data-asmail]');if(b)asAccion(b,b.hasAttribute('data-asmail'))});
 $('as-form').addEventListener('submit',e=>{e.preventDefault();const q=$('as-q').value;$('as-q').value='';$('as-q').style.height='';asPreguntar(q)});
 $('as-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('as-form').requestSubmit()}});
 $('as-q').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
