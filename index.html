@@ -358,6 +358,43 @@ dialog h2{color:var(--navy)}
 @media(min-width:1024px){.toast{bottom:28px;left:calc(50% + var(--sideW)/2)}}
 @media(prefers-reduced-motion:reduce){.hero .owl,.quick a{animation:none}}
 @media(max-width:899px){.igrid>.panel:nth-child(2){order:-1}}
+/* ===== Asesoría ===== */
+.as-wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.as-head{display:flex;gap:12px;align-items:flex-end}
+.as-head .owl{width:84px;flex:none;animation:bob 3s ease-in-out infinite}
+.as-head .bub{background:#fff;border-radius:22px 22px 22px 6px;padding:14px 18px;box-shadow:0 4px 14px rgba(15,71,97,.13);margin-bottom:22px;flex:1}
+.as-head h2{margin:0 0 4px;font-size:21px}
+.as-head p{margin:0;color:var(--mut);font-size:14.5px}
+.as-sug{display:flex;flex-wrap:wrap;gap:8px}
+.as-sug button{border:0;background:#fff;border-radius:999px;padding:9px 14px;font-family:inherit;font-weight:600;font-size:14px;line-height:1.25;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.08);cursor:pointer;text-align:left}
+.as-sug button:active{transform:scale(.97)}
+.as-log{display:flex;flex-direction:column;gap:10px}
+.as-msg{max-width:92%;padding:12px 15px;border-radius:20px;font-size:15.5px;line-height:1.5;animation:pop .25s both}
+.as-msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.as-msg.bot{align-self:flex-start;background:#fff;box-shadow:0 3px 12px rgba(15,71,97,.10);border-bottom-left-radius:6px}
+.as-msg.bot.err{background:#FFF6E0;color:#6B4E00;box-shadow:none}
+.as-msg ul,.as-msg ol{margin:6px 0;padding-left:20px}
+.as-src{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px}
+.as-src b{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.as-src a{display:flex;gap:8px;align-items:flex-start;padding:5px 0;color:var(--navy);text-decoration:none;font-weight:600}
+.as-src a span{flex:none}.as-src a span+span{flex:1;min-width:0;overflow-wrap:anywhere}
+.as-src a small{display:block;font-weight:400;color:var(--mut)}
+.as-note{font-size:12.5px;color:var(--mut);margin-top:8px}
+.as-dots span{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:var(--teal);animation:asdot 1s infinite}
+.as-dots span:nth-child(2){animation-delay:.15s}.as-dots span:nth-child(3){animation-delay:.3s}
+@keyframes asdot{50%{transform:translateY(-6px);opacity:.4}}
+.as-form{position:sticky;bottom:calc(var(--tabH) + 10px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:24px;padding:8px;box-shadow:0 6px 20px rgba(15,71,97,.16);display:flex;flex-direction:column;gap:6px;z-index:4}
+@media(min-width:1024px){.as-form{bottom:16px}}
+.as-row{display:flex;gap:8px;align-items:flex-end}
+.as-row textarea{flex:1;min-height:48px;max-height:160px;border:0;border-radius:16px;background:var(--soft);font-family:inherit;font-size:16px;line-height:1.4;padding:12px 14px;resize:none}
+.as-row textarea:focus-visible{outline:3px solid #9DBBE6}
+.as-send{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer}
+.as-send:disabled{opacity:.5;cursor:default}
+.as-opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);padding:0 6px}
+.as-opts select{min-height:36px;padding:4px 8px;font-size:13.5px;border-radius:10px;width:auto;max-width:100%}
+.as-opts .q{margin-left:auto;font-weight:600}
+.as-legal{font-size:12.5px;color:var(--mut);background:#fff;border-radius:16px;padding:10px 14px}
+
 main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
 </style>
 </head>
@@ -417,6 +454,7 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
     <a href="#supervision"><span class="em" aria-hidden="true">📂</span>Supervisión</a>
     <a href="#entre"><span class="em" aria-hidden="true">🔁</span>Días entre fechas</a>
     <a href="#calendario"><span class="em" aria-hidden="true">📅</span>Calendario</a>
+    <a href="#asesoria"><span class="em" aria-hidden="true">💬</span>Asesoría</a>
     <a href="#guia"><span class="em" aria-hidden="true">📘</span>Guía</a>
     <a href="#info"><span class="em" aria-hidden="true">ℹ️</span>Información</a>
   </nav>
@@ -426,7 +464,7 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
   <a href="#inicio"><span class="pi">🏠</span>Inicio</a>
   <a href="#plazo"><span class="pi">⏱️</span>Plazos</a>
   <a href="#supervision" class="owlb"><span class="pi"><svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg></span>Contratos</a>
-  <a href="#guia"><span class="pi">📘</span>Guía</a>
+  <a href="#asesoria"><span class="pi">💬</span>Asesoría</a>
   <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi">☰</span>Más</button>
 </nav>
 <dialog id="mas-dlg" aria-label="Más secciones"><div class="in">
@@ -435,6 +473,7 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
     <li><a href="#contrato"><span class="em" aria-hidden="true">🚩</span>Hitos del contrato</a></li>
     <li><a href="#entre"><span class="em" aria-hidden="true">🔁</span>Días entre fechas</a></li>
     <li><a href="#calendario"><span class="em" aria-hidden="true">📅</span>Calendario</a></li>
+    <li><a href="#guia"><span class="em" aria-hidden="true">📘</span>Guía de uso</a></li>
     <li><a href="#info"><span class="em" aria-hidden="true">ℹ️</span>Información, planes y licencia</a></li>
   </ul>
   <div class="btns"><button class="btn ghost" type="button" id="mas-close">Cerrar</button></div>
@@ -466,11 +505,43 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
         <a href="#plazo"><span class="ic" aria-hidden="true">⏱️</span><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
         <a href="#contrato"><span class="ic" aria-hidden="true">🚩</span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
         <a href="#supervision" id="i-new"><span class="ic" aria-hidden="true">📝</span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
-        <a href="#guia"><span class="ic" aria-hidden="true">📘</span><b>Guía de uso</b><small>Paso a paso con imágenes</small></a>
+        <a href="#asesoria"><span class="ic" aria-hidden="true">💬</span><b>Preguntar al asesor</b><small>Guías, conceptos CCE y normas</small></a>
       </div>
     </div>
   </div>
   <div class="panel" style="margin-top:16px"><h2>Su plan</h2><p style="margin:0" id="i-lic"></p><div class="btns"><button class="btn sm" type="button" data-buy id="i-buy">Ver planes</button><a class="btn ghost sm" href="#info">Información</a></div></div>
+</section>
+
+<!-- ============ ASESORÍA ============ -->
+<section id="v-asesoria" hidden>
+  <div class="as-wrap">
+    <div class="as-head">
+      <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
+      <div class="bub"><h2>Asesoría en contratación</h2><p>Pregunte sobre la ejecución y supervisión de sus contratos. Respondo con las guías y conceptos de Colombia Compra Eficiente y con la Ley 80, 1150, 1474, 1882, 2195 y el Decreto 1082, y le digo de dónde sale cada cosa.</p></div>
+    </div>
+    <div class="as-sug" id="as-sug" aria-label="Preguntas sugeridas">
+      <button type="button">¿Se puede prorrogar un contrato cuyo plazo ya venció?</button>
+      <button type="button">¿Cuál es el límite para adicionar el valor de un contrato?</button>
+      <button type="button">¿Qué debe hacer el supervisor si el contratista incumple?</button>
+      <button type="button">¿Cuándo hay que ampliar la garantía de cumplimiento?</button>
+      <button type="button">¿Qué plazo hay para liquidar un contrato?</button>
+      <button type="button">¿Qué se debe tener en cuenta al suspender un contrato?</button>
+    </div>
+    <div class="as-log" id="as-log" aria-live="polite"></div>
+    <form class="as-form" id="as-form" autocomplete="off">
+      <div class="as-row">
+        <label for="as-q" class="sr" style="position:absolute;left:-9999px">Su pregunta</label>
+        <textarea id="as-q" rows="1" maxlength="800" placeholder="Escriba su pregunta…"></textarea>
+        <button class="as-send" id="as-send" type="submit" aria-label="Enviar pregunta">➤</button>
+      </div>
+      <div class="as-opts">
+        <label for="as-ctr" style="margin:0;font-size:13px;font-weight:500">Relacionar con:</label>
+        <select id="as-ctr"><option value="">Ningún contrato</option></select>
+        <span class="q" id="as-cupo"></span>
+      </div>
+    </form>
+    <p class="as-legal">Las respuestas son orientación general generada con IA a partir de las fuentes citadas: revíselas antes de decidir. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. La decisión en cada caso es de la Entidad, su ordenador del gasto y su área jurídica. No escriba datos personales en la pregunta.</p>
+  </div>
 </section>
 
 <!-- ============ CALCULAR PLAZO ============ -->
@@ -1593,7 +1664,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-guia]');if
 $('g-print').addEventListener('click',()=>{document.querySelectorAll('#v-guia details').forEach(d=>d.open=true);document.querySelectorAll('#v-guia img').forEach(i=>i.loading='eager');setTimeout(()=>window.print(),400)});
 /* ================= NAVEGACIÓN ================= */
 document.querySelectorAll('[data-hoy]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.hoy);i.value=toISO(today());i.dispatchEvent(new Event('input'))}));
-const V=['inicio','plazo','contrato','supervision','entre','calendario','guia','info'];
+const V=['inicio','plazo','contrato','supervision','asesoria','entre','calendario','guia','info'];
 const route=()=>{const h=location.hash.slice(1);
   if(h.startsWith('pagado')){const id=(/[?&]id=([\w-]+)/.exec(location.href)||[])[1]||'';history.replaceState(null,'',location.pathname+'#inicio');
     const a=document.querySelector('#pro-dlg .contact a');if(a)a.href=WA+encodeURIComponent('Hola, ya pagué SIS*P*SEC Pro por Wompi'+(id?' (referencia '+id+')':'')+'. Mi nombre para la licencia es: ');
@@ -1604,14 +1675,75 @@ const route=()=>{const h=location.hash.slice(1);
   let hv=h;if(h.startsWith('supervision/')){SEL=decodeURIComponent(h.slice(12));hv='supervision'}else if(h==='supervision')SEL=null;
   const v=V.includes(hv)?hv:'inicio';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const tm=$('t-mas');if(['contrato','entre','calendario','info'].includes(v))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
+  const tm=$('t-mas');if(['contrato','entre','calendario','guia','info'].includes(v))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
-  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun()};
+  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen()};
 const mdlg=$('mas-dlg');
 $('t-mas').addEventListener('click',()=>{try{mdlg.showModal()}catch(e){mdlg.setAttribute('open','')}});
 $('mas-close').addEventListener('click',()=>mdlg.close());
 mdlg.addEventListener('click',e=>{if(e.target===mdlg)mdlg.close();else if(e.target.closest('a'))mdlg.close()});
 $('i-new').addEventListener('click',e=>{e.preventDefault();if(!PRO)return proAsk('La supervisión de contratos es una función Pro.');history.pushState(null,'','#supervision');route();$('s-new').click()});
+/* ================= ASESORÍA (IA con guías, conceptos CCE y normas) ================= */
+const ASESOR_API='https://sispsec-asesor.consultoresyproyectosintegral.workers.dev';
+const AS_KB_URL='conocimiento_cce.json';
+let ASKB=null,ASKBp=null,ASIDX=null,ASBUSY=false;
+const AS_STOP=new Set(('a al ante bajo con contra de del desde el en entre era es esa ese eso esta este esto ha hay la las le les lo los mas me mi mis muy ni no nos o para pero por que se si sin sobre su sus te tu un una uno unos y ya yo como cual cuales cuando donde quien puedo puede debo debe tengo tiene hacer hago cuanto cuanta cuantos cuantas usted ser sea son fue han tiene tener esta estan contrato contratos entidad entidades estatal estatales').split(' '));
+const asNorm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const asRaiz=w=>/\d/.test(w)?w:w.replace(/(aciones|acion|amente|mente|es|s)$/,'').slice(0,7);
+const asPal=s=>asNorm(s).split(/[^a-z0-9.ñ]+/).map(w=>w.replace(/^\.+|\.+$/g,'')).filter(w=>w&&!AS_STOP.has(w)&&(w.length>2||/\d/.test(w))).map(asRaiz);
+const asEtq=t=>{const f=ASKB.fuentes[t[0]];return f[1]+(f[0]==='norma'?', '+t[1]:f[0]==='guia'?' · '+t[1]:'')};
+const asLoad=()=>ASKBp||(ASKBp=fetch(AS_KB_URL).then(r=>{if(!r.ok)throw new Error('kb');return r.json()}).then(kb=>{
+  ASKB=kb;const N=kb.trozos.length,df=new Map(),docs=new Array(N);let tot=0;
+  kb.trozos.forEach((t,i)=>{const f=kb.fuentes[t[0]],w=asPal(f[1]+' '+t[1]+' '+t[1]+' '+t[2]),tf=new Map();
+    w.forEach(x=>tf.set(x,(tf.get(x)||0)+1));tf.forEach((_,x)=>df.set(x,(df.get(x)||0)+1));docs[i]={tf,len:w.length};tot+=w.length});
+  ASIDX={df,docs,prom:tot/N,N};return kb}).catch(e=>{ASKBp=null;throw e}));
+const asBuscar=q=>{const Q=[...new Set(asPal(q))];if(!Q.length)return[];const{df,docs,prom,N}=ASIDX,k1=1.4,b=.75;
+  const art=(q.match(/\b\d+(?:\.\d+){2,}\b/)||[])[0],sc=[];
+  docs.forEach((d,i)=>{let s=0;Q.forEach(x=>{const f=d.tf.get(x);if(!f)return;const n=df.get(x),idf=Math.log(1+(N-n+.5)/(n+.5));s+=idf*f*(k1+1)/(f+k1*(1-b+b*d.len/prom))});
+    if(s<=0)return;const t=ASKB.trozos[i],F=ASKB.fuentes[t[0]];if(art&&t[1].includes(art))s+=15;if(F[0]==='concepto'&&F[3]>='2024')s*=1.08;sc.push([s,i])});
+  sc.sort((a,c)=>c[0]-a[0]);if(!sc.length)return[];const top=sc[0][0],out=[],porF=new Map();let ch=0,tipos=new Set();
+  for(const[s,i]of sc){if(out.length>=9||s<top*.3)break;const t=ASKB.trozos[i],n=porF.get(t[0])||0;if(n>=2)continue;if(ch+t[2].length>26000&&out.length)continue;
+    porF.set(t[0],n+1);out.push(i);ch+=t[2].length;tipos.add(ASKB.fuentes[t[0]][0])}
+  /* si no salió ninguna norma, se agrega la mejor norma relacionada para no responder solo con conceptos */
+  if(!tipos.has('norma')){const n=sc.find(([s,i])=>ASKB.fuentes[ASKB.trozos[i][0]][0]==='norma'&&s>=top*.15);if(n&&!out.includes(n[1]))out.push(n[1])}
+  return out};
+const asCtx=id=>{const c=DB.list.find(x=>x.id===id);if(!c)return'';const C=cEnd(c),ev=(c.k&&c.k.ev)||[],T=today();
+  const L=['Contrato: '+(c.ref||'sin nombre')];if(C){L.push('Inicio: '+fmt(C.ini));L.push('Terminación vigente: '+fmt(C.end)+(C.end<T?' (ya terminó)':''))}
+  L.push('Hoy: '+fmt(T));const np=ev.filter(e=>e.k==='p').length,ns=ev.filter(e=>e.k==='s').length;if(np||ns)L.push('Modificaciones registradas: '+np+' prórroga(s), '+ns+' suspensión(es)');
+  (c.pol||[]).forEach(p=>{if(p.amp||p.hasta)L.push('Póliza '+(p.amp||'')+(p.hasta?' vigente hasta '+fmt(fromISO(p.hasta)):''))});return L.join('. ')};
+const asHist=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-as')||'[]')}catch(e){return[]}};
+const asSaveH=h=>{try{localStorage.setItem(KEY+'-as',JSON.stringify(h.slice(-30)))}catch(e){}};
+const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'⚖️',concepto:'📄',guia:'📘'};
+  return'<div class="as-src"><b>Fuentes</b>'+ids.map(id=>{const t=ASKB.trozos[+String(id).slice(1)];if(!t)return'';const f=ASKB.fuentes[t[0]];
+    return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><span>'+(ico[f[0]]||'📄')+'</span><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
+const asPintar=()=>{const h=asHist(),log=$('as-log');$('as-sug').hidden=h.length>0;
+  log.innerHTML=h.map(m=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+'</div>').join('')};
+const asCupo=(u,t)=>{$('as-cupo').textContent=t?'Hoy: '+u+' de '+t+' preguntas':''};
+const AS_ERR={limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
+  ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};
+const asOpen=()=>{const s=$('as-ctr'),v=s.value;s.innerHTML='<option value="">Ningún contrato</option>'+DB.list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.ref||'Contrato sin nombre')+'</option>').join('');s.value=DB.list.some(c=>c.id===v)?v:'';
+  asPintar();asLoad().catch(()=>{})};
+const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;ASBUSY=true;$('as-send').disabled=true;
+  const h=asHist();h.push({r:'me',t:q});asSaveH(h);asPintar();
+  const log=$('as-log');log.insertAdjacentHTML('beforeend','<div class="as-msg bot" id="as-wait"><span class="as-dots"><span></span><span></span><span></span></span> Buscando en guías, conceptos y normas…</div>');
+  $('as-wait').scrollIntoView({block:'end',behavior:'smooth'});
+  let m;
+  try{await asLoad();const ids=asBuscar(q);
+    const lic=(()=>{try{return localStorage.getItem(KEY+'-lic')||''}catch(e){return''}})();
+    const ap=ids.map(i=>{const t=ASKB.trozos[i],f=ASKB.fuentes[t[0]];return{id:'t'+i,fuente:asEtq(t)+(f[0]==='concepto'?' — '+t[1]:''),fecha:f[3]||'',texto:t[2]}});
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),90000);let r;
+    try{r=await(await fetch(ASESOR_API+'/asesorar',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({pregunta:q,apartes:ap,code:LIC?lic:'',dev:devId(),contexto:asCtx($('as-ctr').value)})})).json()}finally{clearTimeout(tm)}
+    if(!r||!r.ok)m={r:'bot',e:1,t:esc(AS_ERR[r&&r.error]||'No pude obtener respuesta. Intente de nuevo.')};
+    else{m={r:'bot',t:r.respuesta,f:r.fuentes||[]};if(!r.encontrado)m.n='No encontré una respuesta clara en las fuentes de SIS*P*SEC.'}
+    if(r&&r.tope)asCupo(r.usadas,r.tope);if(r&&r.error==='limite')asCupo(r.tope,r.tope);
+  }catch(e){m={r:'bot',e:1,t:esc(e&&e.message==='kb'?'No pude cargar la biblioteca de guías y conceptos. Revise su conexión.':AS_ERR.red)}}
+  const h2=asHist();h2.push(m);asSaveH(h2);ASBUSY=false;$('as-send').disabled=false;asPintar();
+  const last=$('as-log').lastElementChild;if(last)last.scrollIntoView({block:'start',behavior:'smooth'})};
+$('as-form').addEventListener('submit',e=>{e.preventDefault();const q=$('as-q').value;$('as-q').value='';$('as-q').style.height='';asPreguntar(q)});
+$('as-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('as-form').requestSubmit()}});
+$('as-q').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
+$('as-sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)asPreguntar(b.textContent)});
 window.addEventListener('hashchange',route);
 applyLic();kForm();allRun();route();
 (async()=>{let c=null;try{c=localStorage.getItem(KEY+'-lic')}catch(e){}if(c){const r=await licCheck(c);if(r&&!r.exp)LIC=r.p;else if(r&&r.exp)LEXP=r.p}applyLic()})();
