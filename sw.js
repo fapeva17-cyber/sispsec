@@ -1,6 +1,6 @@
 /* SIS*P*SEC — funcionamiento sin internet.
    Al publicar una versión nueva, cambie VERSION para que los equipos la descarguen. */
-const VERSION = 'sps-1.2.0';
+const VERSION = 'sps-1.3.0';
 const APP = ['./', './index.html', './manifest.webmanifest', './lib/jspdf.umd.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
   './guia/g01-licencia.jpg', './guia/g02-dialogo.jpg', './guia/g03-plazo-datos.jpg', './guia/g04-plazo-resultado.jpg', './guia/g05-hitos-contrato.jpg', './guia/g06-hitos-modif.jpg', './guia/g07-hitos-resultado.jpg', './guia/g08-sup-alertas.jpg', './guia/g09-sup-poliza.jpg', './guia/g10-sup-lista.jpg', './guia/g11-entre.jpg', './guia/g12-calendario.jpg', './guia/g13-respaldo.jpg', './guia/g14-sup-ficha.jpg', './guia/g15-bitacora.jpg', './guia/g16-requerimiento.jpg', './guia/g17-inicio.jpg', './guia/g18-valor.jpg'];

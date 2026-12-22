@@ -280,83 +280,119 @@ footer{border-top:0;padding:18px 16px calc(var(--tabH) + 40px)}
 @media(min-width:1024px){footer{padding-bottom:24px}}
 @media print{.tabs,.top,nav,.dock,footer,#gate,dialog,main>section:not(#v-guia),.noprint{display:none!important}main{padding:0}.gch{break-inside:auto;border:0}.gch>summary::after{content:""}.guia figure{break-inside:avoid}}@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}.flash{animation:fl .5s ease}@keyframes fl{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
 
-/* ===== Apariencia estilo Lex: celeste, tarjetas de colores, íconos grandes, búho al centro ===== */
-:root,:root[data-theme]{color-scheme:light;--navy:#0F4761;--teal:#139A8E;--green:#2BB673;--yel:#F7B733;--ink:#1B2430;--mut:#5B6675;--blue:#0F4761;--blueink:#ffffff;--bsoft:#DFF3FF;--soft:#F1F6FA;--line:#E1E8EF;--bg:#ffffff;--page:#EAF6FF;--sh:0 4px 14px rgba(15,71,97,.10);--tabH:74px}
-body{font-family:"Segoe UI",system-ui,Roboto,Inter,Arial,sans-serif;background:linear-gradient(180deg,#DFF3FF 0%,#F6FBFF 380px,#F6FBFF 100%) fixed;font-size:16px}
-h1,.big{font-family:"Segoe UI",system-ui,Roboto,Inter,sans-serif;font-weight:800;letter-spacing:-.01em}
-h2,h3{font-weight:800;color:var(--navy)}
-.panel,.stick>.res,.stick>.cals,.stick>.leg,.fine,.seal,.gch,.ctab{border-radius:22px;box-shadow:var(--sh)}
-.panel h2{font-size:20px}
-/* barra superior */
-.top{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(15,71,97,.08)}
-.top h1 .tm{color:var(--navy)}
-.tools{display:flex;gap:6px;align-items:center}
-.pill2{background:#fff;border:0;border-radius:999px;padding:7px 12px;font:700 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.10);cursor:pointer;min-height:36px;white-space:nowrap}
-.pill2:active{transform:scale(.95)}
-.inst{background:#fff;color:var(--navy);border-radius:999px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.10)}
-/* íconos de colores */
-.em{display:inline-grid;place-items:center;flex:none;font-size:20px;line-height:1;width:36px;height:36px;border-radius:12px;background:var(--bsoft)}
-nav.side a .em{font-size:19px}
-.mas a .em{font-size:20px}
-/* portada: búho y burbuja */
-.hero{background:none;color:var(--ink);box-shadow:none;padding:4px 0 0;align-items:flex-end;gap:6px}
-.hero .owl{order:-1;width:clamp(96px,22vw,128px);margin:0;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(15,71,97,.25))}
-.hero>div{background:#fff;border-radius:22px 22px 22px 6px;padding:14px 18px;box-shadow:0 4px 14px rgba(15,71,97,.13);margin-bottom:34px;flex:1}
-.hero .hi{color:#E07A00;font-weight:700;opacity:1}
-.hero h2{color:var(--navy)!important;font-size:clamp(21px,3.6vw,28px)!important}
-.hero p{color:var(--mut);opacity:1}
-@keyframes bob{50%{transform:translateY(-6px)}}
-/* números */
-.kpi{border-radius:22px;box-shadow:var(--sh);border-top:5px solid var(--teal)}
-.kpi.r{border-top-color:#EF476F}.kpi.a{border-top-color:var(--yel)}.kpi.v{border-top-color:var(--green)}.kpi.bl{border-top-color:#4A7BF7}
-.kpi b{font-weight:800}
-/* accesos rápidos como tarjetas de colores */
-.quick a{color:#fff;border-radius:22px;padding:12px;min-height:118px;justify-content:space-between;box-shadow:0 6px 14px rgba(0,0,0,.14);transition:transform .15s;animation:pop .5s both}
-.quick a:hover{filter:brightness(1.05);background-color:transparent}
-.quick a:active{transform:scale(.95)}
-.quick a b{font-size:15px;line-height:1.2}
-.quick a small{color:rgba(255,255,255,.9)}
-.quick .ic{font-size:30px;line-height:1;background:rgba(255,255,255,.22);width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin-bottom:6px}
-.quick a:nth-child(1){background:linear-gradient(135deg,#FF8A3D,#FF5E62)}
-.quick a:nth-child(2){background:linear-gradient(135deg,#B05CF0,#7B3FE4)}
-.quick a:nth-child(3){background:linear-gradient(135deg,#2BB673,#139A8E)}
-.quick a:nth-child(4){background:linear-gradient(135deg,#4A7BF7,#2F4FD8)}
-.quick a:nth-child(2){animation-delay:.06s}.quick a:nth-child(3){animation-delay:.12s}.quick a:nth-child(4){animation-delay:.18s}
-@keyframes pop{from{opacity:0;transform:scale(.8)}}
-/* botones */
-.btn{border-radius:16px;font-weight:700;background:var(--navy);border-color:var(--navy)}
-.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-.btn.sm{border-radius:12px}
-.seg button[aria-pressed=true]{background:var(--navy)}
-.big{color:var(--navy)}
-.res{border-top-color:var(--teal)}
-.figs div{border-left-color:var(--teal)}
-.prog i{background:linear-gradient(90deg,#2BB673,#7ED957)}
-input[type=date],input[type=number],input[type=text],input[type=email],input[type=url],select,textarea{border-radius:14px;border-color:#D3DDE7;background:#fff}
-.ev,.card{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.pill{background:var(--yel);color:#3a2500}
-dialog{border-radius:26px}
-dialog h2{color:var(--navy)}
+/* ===== Apariencia profesional =====
+   Mirada: sobria, precisa, institucional. Claro. Un solo color de acción (azul institucional #0F4761).
+   Tipos: Inter para todo; Spectral solo en la marca y en la fecha resultado.
+   Espacios: 4 8 12 16 24 32 48 64. Radios: 8 controles, 12 tarjetas. Profundidad: borde fino + sombra mínima. */
+:root,:root[data-theme]{color-scheme:light;--navy:#0F4761;--accent:#0F4761;--accent-h:#0B3A50;--asoft:#E8F1F6;--ink:#101828;--mut:#535E6E;--mut2:#7A8494;
+  --blue:#0F4761;--blueink:#fff;--bsoft:#E8F1F6;--page:#F4F6F8;--bg:#fff;--soft:#F7F9FB;--line:#E4E8EE;--line2:#D0D7DF;
+  --red:#B42318;--rsoft:#FEF3F2;--amber:#93510A;--asoft2:#FFF7E6;--green:#067647;--gsoft:#ECFDF3;--teal:#0F4761;--yel:#F5B83D;
+  --sh:0 1px 2px rgba(16,24,40,.05);--sh2:0 4px 16px rgba(16,24,40,.08);--tabH:68px;--sideW:256px;--r:12px;--rc:8px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);font-size:16px;line-height:1.55;color:var(--ink)}
+h1,.big{font-weight:600}
+h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+h3{font-size:16px;margin:24px 0 8px}
+p{max-width:75ch}
+/* superficies */
+.panel,.stick>.res,.stick>.cals,.stick>.leg,.fine,.seal,.gch,.ctab,.kpi{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.panel{padding:24px}
+.panel h2{font-size:18px;margin-bottom:16px}
+.stick>.res{border-top:1px solid var(--line);padding:24px}
+.fine{font-size:14px;line-height:1.6;color:var(--mut);padding:16px 20px}
+.fine b{color:var(--ink)}
+@media(max-width:600px){.panel,.stick>.res{padding:20px 16px}}
+/* íconos: un solo juego de línea */
+.ico{width:20px;height:20px;stroke-width:1.75}
+/* barra superior (celular) */
+.top{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line);padding:8px 16px}
+.top h1{font-size:20px;gap:8px}
+.top h1 .tm{color:var(--accent)}
+.top .owl{width:36px;filter:none}
+.pill{background:var(--asoft2);color:var(--amber);font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:5px 8px;border-radius:999px;text-transform:uppercase}
+.pill.ok{background:var(--gsoft);color:var(--green)}
+.tools{display:flex;gap:8px;align-items:center}
+.pill2{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:0 12px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--rc);font:600 14px/1 Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.pill2:hover{background:var(--soft)}
+.inst{display:inline-flex;gap:8px;align-items:center;background:var(--accent);color:#fff;border-radius:var(--rc);font-weight:600}
+/* inicio */
+.hero{display:flex;align-items:center;gap:16px;background:none;color:var(--ink);box-shadow:none;border-radius:0;padding:8px 0 8px}
+.hero .owl{order:-1;width:56px;margin:0;filter:none}
+.hero>div{flex:1}
+.hero .hi{margin:0;color:var(--mut);font-size:14px;font-weight:500;opacity:1}
+.hero h2{color:var(--ink)!important;font-size:clamp(24px,3.2vw,32px)!important;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+.hero p{color:var(--mut);opacity:1;font-size:15px;margin:0}
+.kpis{gap:12px;margin:24px 0}
+.kpi{padding:16px 20px;transition:border-color .15s,box-shadow .15s}
+a.kpi:hover{border-color:var(--line2);box-shadow:var(--sh2)}
+.kpi b{font-weight:600;font-size:28px;letter-spacing:-.02em}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi small{font-size:13px;color:var(--mut2)}
+.igrid{gap:16px}
+.quick{display:flex;flex-direction:column;gap:0;margin:0 -8px}
+.quick a{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;grid-template-rows:auto auto;column-gap:12px;row-gap:0;align-items:center;min-height:0;padding:12px 8px;border-radius:var(--rc);background:none;color:var(--ink);text-decoration:none;box-shadow:none;animation:none}
+.quick a+a{border-top:1px solid var(--line);border-radius:0}
+.quick a:hover{background:var(--soft)}
+.quick a .ic{grid-row:1/3;width:40px;height:40px;border-radius:10px;background:var(--asoft);color:var(--accent);display:grid;place-items:center;margin:0}
+.quick a .ic .ico{width:20px;height:20px}
+.quick a b{font-size:15px;font-weight:600;line-height:1.3}
+.quick a small{font-size:13px;color:var(--mut);line-height:1.4}
+.quick a::after{content:"";grid-column:3;grid-row:1/3;width:8px;height:8px;border:solid var(--mut2);border-width:2px 2px 0 0;transform:rotate(45deg);justify-self:center}
+/* botones: una acción principal, el resto secundario */
+.btn{min-height:44px;padding:8px 16px;border-radius:var(--rc);border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;font-size:15px;transition:background .15s,border-color .15s;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.btn:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{background:var(--soft);border-color:var(--mut2)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px;border-radius:var(--rc)}
+.btn:disabled{opacity:.5;cursor:default}
+.hoy{color:var(--accent)}
+/* controles */
+label{font-size:14px;font-weight:500;color:var(--ink)}
+input[type=date],input[type=number],input[type=text],input[type=email],input[type=url],input[type=search],select,textarea{border:1px solid var(--line2);border-radius:var(--rc);background:var(--bg);min-height:44px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--mut2)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,71,97,.18)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{background:var(--soft);border:1px solid var(--line);border-radius:var(--rc);padding:3px;gap:3px}
+.seg button{min-height:38px;border-radius:6px;color:var(--mut);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.chk input{accent-color:var(--accent)}
+/* resultado */
+.big{color:var(--accent)}
+.res{border-top:0}
+.figs div{border-left:2px solid var(--line2)}
+.prog i{background:var(--accent)}
+.ev,.card{background:var(--bg);border:1px solid var(--line);box-shadow:none}
+dialog{border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 48px rgba(16,24,40,.18)}
+dialog::backdrop{background:rgba(16,24,40,.45)}
+dialog h2{color:var(--ink)}
+.mas a{gap:12px;font-weight:500;min-height:52px}
+.mas a .ico{color:var(--mut)}
 /* barra inferior del celular */
-.tabs{height:auto;box-shadow:0 -3px 12px rgba(0,0,0,.07);padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px));align-items:end}
-.tabs a,.tabs button{font:700 11px/1.2 "Segoe UI",system-ui,sans-serif;color:#7A8696;min-height:58px}
-.tabs .pi{width:auto;height:30px;font-size:23px;line-height:1;background:none!important;transition:transform .2s}
-.tabs [aria-current=page]{color:var(--navy);font-weight:800}
-.tabs [aria-current=page] .pi{transform:translateY(-3px) scale(1.15)}
-.tabs .owlb .pi{width:62px;height:62px;border-radius:50%;background:var(--yel)!important;margin-top:-32px;box-shadow:0 6px 14px rgba(247,183,51,.55);transform:none!important}
-.tabs .owlb .pi .owl{width:40px;filter:none}
-.tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--yel),0 6px 14px rgba(247,183,51,.55)}
+.tabs{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -1px 0 var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));align-items:end}
+.tabs a,.tabs button{font:500 11.5px/1.2 Inter,system-ui,sans-serif;color:var(--mut);min-height:54px;gap:4px}
+.tabs .pi{width:56px;height:30px;border-radius:999px;background:none;transition:background .15s}
+.tabs .pi .ico{width:22px;height:22px}
+.tabs [aria-current=page]{color:var(--accent);font-weight:600}
+.tabs [aria-current=page] .pi{background:var(--asoft)}
+.tabs .owlb .pi{width:56px;height:56px;margin-top:-26px;border-radius:50%;background:var(--accent)!important;box-shadow:0 0 0 4px var(--page),0 4px 12px rgba(15,71,97,.3)}
+.tabs .owlb .pi .owl{width:34px;filter:none}
+.tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 4px var(--page),0 0 0 6px var(--accent)}
 /* menú lateral del computador */
 @media(min-width:1024px){
-  .top{background:#fff}
-  nav.side a{border-radius:16px;font-weight:600}
-  nav.side a[aria-current=page]{background:var(--bsoft);color:var(--navy)}
-  nav.side a[aria-current=page] .em{background:#fff;box-shadow:0 2px 6px rgba(15,71,97,.15)}
-  .tools{margin-top:14px;padding:0 6px}
+  .top{background:var(--bg);backdrop-filter:none;box-shadow:1px 0 0 var(--line);padding:24px 16px}
+  .brand{padding:0 8px;gap:12px}.top .owl{width:44px}
+  .top h1{font-size:21px}
+  nav.side{margin-top:32px;gap:2px}
+  nav.side a{min-height:40px;padding:8px 12px;border-radius:var(--rc);font-size:15px;font-weight:500;color:var(--mut);gap:12px}
+  nav.side a .ico{color:var(--mut2)}
+  nav.side a:hover{background:var(--soft);color:var(--ink)}
+  nav.side a[aria-current=page]{background:var(--asoft);color:var(--accent);font-weight:600}
+  nav.side a[aria-current=page] .ico{color:var(--accent)}
+  .tools{margin-top:auto;padding:16px 8px 0;border-top:1px solid var(--line)}
+  main{padding:40px clamp(24px,4vw,64px) 48px}
 }
-.toast{position:fixed;left:50%;bottom:calc(var(--tabH) + 24px);transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-@media(min-width:1024px){.toast{bottom:28px;left:calc(50% + var(--sideW)/2)}}
-@media(prefers-reduced-motion:reduce){.hero .owl,.quick a{animation:none}}
+footer{color:var(--mut2);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabH) + 24px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--rc);font-weight:500;font-size:14px;z-index:60;box-shadow:var(--sh2)}
+@media(min-width:1024px){.toast{bottom:32px;left:calc(50% + var(--sideW)/2)}}
 @media(max-width:899px){.igrid>.panel:nth-child(2){order:-1}}
 /* ===== Asesoría ===== */
 .as-wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -377,7 +413,7 @@ dialog h2{color:var(--navy)}
 .as-src{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px}
 .as-src b{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .as-src a{display:flex;gap:8px;align-items:flex-start;padding:5px 0;color:var(--navy);text-decoration:none;font-weight:600}
-.as-src a span{flex:none}.as-src a span+span{flex:1;min-width:0;overflow-wrap:anywhere}
+.as-src a>span{flex:1;min-width:0;overflow-wrap:anywhere}.as-src a .ico{flex:none}
 .as-src a small{display:block;font-weight:400;color:var(--mut)}
 .as-note{font-size:12.5px;color:var(--mut);margin-top:8px}
 .as-dots span{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:var(--teal);animation:asdot 1s infinite}
@@ -402,10 +438,52 @@ dialog h2{color:var(--navy)}
 .as-legal{font-size:12.5px;color:var(--mut);background:#fff;border-radius:16px;padding:10px 14px}
 
 main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
+
+/* Asesoría, versión sobria */
+.as-wrap{gap:16px}
+.as-head{align-items:center;gap:16px}
+.as-head .owl{width:56px;animation:none;filter:none}
+@media(max-width:600px){.as-head .owl{display:none}.hero .owl{width:44px;align-self:flex-start;margin-top:4px}}
+.as-head .bub{background:none;box-shadow:none;padding:0;margin:0;border-radius:0}
+.as-head h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.as-head p{font-size:15px;color:var(--mut);max-width:70ch}
+.as-sug button{background:var(--bg);border:1px solid var(--line2);box-shadow:none;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);padding:8px 14px;min-height:40px}
+.as-sug button:hover{background:var(--soft);border-color:var(--mut2)}
+@media(max-width:700px){.as-sug{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.as-sug::-webkit-scrollbar{display:none}.as-sug button{flex:none;max-width:78vw;white-space:normal;scroll-snap-align:start}}
+.prods li>span{flex:none;width:36px;height:36px;border-radius:8px;background:var(--asoft);color:var(--accent);display:grid;place-items:center}
+.prods li{background:var(--bg)}
+.as-msg{font-size:15.5px;border-radius:12px;animation:none}
+.as-msg.me{background:var(--accent);border-bottom-right-radius:4px}
+.as-msg.bot{background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh);border-bottom-left-radius:4px;max-width:100%}
+.as-msg.bot.err{background:var(--asoft2);border-color:#F7D9A4;color:var(--amber)}
+.as-src{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.as-src b{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mut)}
+.as-src a{padding:8px 0;color:var(--ink);font-weight:500}
+.as-src a:hover span+span{color:var(--accent);text-decoration:underline}
+.as-src a .ico{color:var(--mut2);margin-top:2px}
+.as-dots span{background:var(--accent)}
+.as-form{background:var(--bg);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--sh2);padding:8px}
+.as-form:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,71,97,.15),var(--sh2)}
+.as-row textarea{background:none;border:0;border-radius:8px;min-height:44px;box-shadow:none!important}
+.as-row textarea:focus-visible{outline:0}
+.as-send{width:44px;height:44px;border-radius:var(--rc);background:var(--accent);display:grid;place-items:center}
+.as-send:hover{background:var(--accent-h)}
+.as-send .ico{width:20px;height:20px}
+.as-opts{border-top:1px solid var(--line);padding:8px 8px 0;margin-top:4px}
+.as-opts select{min-height:36px}
+.as-acts{margin-top:16px}
+.as-acts button{display:inline-flex;align-items:center;gap:8px;border-radius:var(--rc);min-height:40px;font-size:14px;font-weight:600;background:var(--bg);color:var(--ink);border:1px solid var(--line2)}
+.as-acts button:hover{background:var(--soft)}
+.as-acts button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.as-acts button.go:hover{background:var(--accent-h)}
+.as-acts .ico{width:18px;height:18px}
+.as-legal{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;line-height:1.6;color:var(--mut)}
+.as-legal.pide{outline:0;border-color:#F0C67A;background:var(--asoft2);color:#5C3B06}
 </style>
 </head>
 <body>
 <header class="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol><symbol id="i-range" viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.4A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20zM4 20a1.5 1.5 0 0 0 1.5 1.5H20"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol><symbol id="i-filep" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M12 11.5v6M9 14.5h6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6.5a3 3 0 0 0 5 0zM19 7l-2.5 6.5a3 3 0 0 0 5 0z"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol></defs></svg>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="owl" viewBox="0 0 100 112">
     <defs>
       <linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d77a"/><stop offset=".55" stop-color="#d9a92e"/><stop offset="1" stop-color="#a87412"/></linearGradient>
@@ -454,33 +532,33 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
     </div>
   </a>
   <nav class="side" aria-label="Secciones">
-    <a href="#inicio"><span class="em" aria-hidden="true">🏠</span>Inicio</a>
-    <a href="#plazo"><span class="em" aria-hidden="true">⏱️</span>Calcular plazo</a>
-    <a href="#contrato"><span class="em" aria-hidden="true">🚩</span>Hitos del contrato</a>
-    <a href="#supervision"><span class="em" aria-hidden="true">📂</span>Supervisión</a>
-    <a href="#entre"><span class="em" aria-hidden="true">🔁</span>Días entre fechas</a>
-    <a href="#calendario"><span class="em" aria-hidden="true">📅</span>Calendario</a>
-    <a href="#asesoria"><span class="em" aria-hidden="true">💬</span>Asesoría</a>
-    <a href="#guia"><span class="em" aria-hidden="true">📘</span>Guía</a>
-    <a href="#info"><span class="em" aria-hidden="true">ℹ️</span>Información</a>
+    <a href="#inicio"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a>
+    <a href="#plazo"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg>Calcular plazo</a>
+    <a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a>
+    <a href="#supervision"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>Supervisión</a>
+    <a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-range"/></svg>Días entre fechas</a>
+    <a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a>
+    <a href="#asesoria"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Asesoría</a>
+    <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía</a>
+    <a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información</a>
   </nav>
-  <div class="tools"><button class="pill2" type="button" id="letra" title="Tamaño de la letra" aria-label="Cambiar el tamaño de la letra">A+</button><button class="inst" type="button" id="inst" hidden>📲 Instalar</button></div>
+  <div class="tools"><button class="pill2" type="button" id="letra" title="Tamaño de la letra" aria-label="Cambiar el tamaño de la letra">A+</button><button class="inst" type="button" id="inst" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Instalar</button></div>
 </header>
 <nav class="tabs" aria-label="Menú principal">
-  <a href="#inicio"><span class="pi">🏠</span>Inicio</a>
-  <a href="#plazo"><span class="pi">⏱️</span>Plazos</a>
+  <a href="#inicio"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a>
+  <a href="#plazo"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></span>Plazos</a>
   <a href="#supervision" class="owlb"><span class="pi"><svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg></span>Contratos</a>
-  <a href="#asesoria"><span class="pi">💬</span>Asesoría</a>
-  <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi">☰</span>Más</button>
+  <a href="#asesoria"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>Asesoría</a>
+  <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></span>Más</button>
 </nav>
 <dialog id="mas-dlg" aria-label="Más secciones"><div class="in">
   <h2>Más herramientas</h2>
   <ul class="mas">
-    <li><a href="#contrato"><span class="em" aria-hidden="true">🚩</span>Hitos del contrato</a></li>
-    <li><a href="#entre"><span class="em" aria-hidden="true">🔁</span>Días entre fechas</a></li>
-    <li><a href="#calendario"><span class="em" aria-hidden="true">📅</span>Calendario</a></li>
-    <li><a href="#guia"><span class="em" aria-hidden="true">📘</span>Guía de uso</a></li>
-    <li><a href="#info"><span class="em" aria-hidden="true">ℹ️</span>Información, planes y licencia</a></li>
+    <li><a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a></li>
+    <li><a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-range"/></svg>Días entre fechas</a></li>
+    <li><a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a></li>
+    <li><a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía de uso</a></li>
+    <li><a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información, planes y licencia</a></li>
   </ul>
   <div class="btns"><button class="btn ghost" type="button" id="mas-close">Cerrar</button></div>
 </div></dialog>
@@ -508,10 +586,10 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
     <div class="panel"><h2>Atención ahora</h2><ul class="alerts" id="i-alerts"></ul><div class="btns"><a class="btn ghost sm" href="#supervision">Ver mis contratos</a></div></div>
     <div class="panel"><h2>Accesos rápidos</h2>
       <div class="quick">
-        <a href="#plazo"><span class="ic" aria-hidden="true">⏱️</span><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
-        <a href="#contrato"><span class="ic" aria-hidden="true">🚩</span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
-        <a href="#supervision" id="i-new"><span class="ic" aria-hidden="true">📝</span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
-        <a href="#asesoria"><span class="ic" aria-hidden="true">💬</span><b>Preguntar al asesor</b><small>Guías, conceptos CCE y normas</small></a>
+        <a href="#plazo"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></span><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
+        <a href="#contrato"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
+        <a href="#supervision" id="i-new"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-filep"/></svg></span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
+        <a href="#asesoria"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Preguntar al asesor</b><small>Guías, conceptos CCE y normas</small></a>
       </div>
     </div>
   </div>
@@ -523,7 +601,7 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
   <div class="as-wrap">
     <div class="as-head">
       <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
-      <div class="bub"><h2>Asesoría en contratación</h2><p>Pregunte sobre la ejecución y supervisión de sus contratos. Respondo con las guías y conceptos de Colombia Compra Eficiente y con la Ley 80, 1150, 1474, 1882, 2195 y el Decreto 1082, y le digo de dónde sale cada cosa.</p></div>
+      <div class="bub"><h2>Asesoría en contratación</h2><p>Pregunte sobre sus procesos y contratos, o cuénteme lo que le pasó con sus palabras. Respondo con las guías y conceptos de Colombia Compra Eficiente y con las leyes 80, 1150, 1474, 1882, 2195 y el Decreto 1082, y cito cada fuente.</p></div>
     </div>
     <div class="as-sug" id="as-sug" aria-label="Preguntas sugeridas">
       <button type="button">¿Se puede prorrogar un contrato cuyo plazo ya venció?</button>
@@ -532,13 +610,15 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
       <button type="button">¿Cuándo hay que ampliar la garantía de cumplimiento?</button>
       <button type="button">¿Qué plazo hay para liquidar un contrato?</button>
       <button type="button">¿Qué se debe tener en cuenta al suspender un contrato?</button>
+      <button type="button">Hoy fue el cierre y no me recibieron la oferta porque no llevé el poder. ¿Qué hago?</button>
+      <button type="button">¿Me pueden rechazar la oferta por un documento que se puede subsanar?</button>
     </div>
     <div class="as-log" id="as-log" aria-live="polite"></div>
     <form class="as-form" id="as-form" autocomplete="off">
       <div class="as-row">
         <label for="as-q" class="sr" style="position:absolute;left:-9999px">Su pregunta</label>
-        <textarea id="as-q" rows="1" maxlength="800" placeholder="Escriba su pregunta…"></textarea>
-        <button class="as-send" id="as-send" type="submit" aria-label="Enviar pregunta">➤</button>
+        <textarea id="as-q" rows="1" maxlength="800" placeholder="Escriba su pregunta o caso…"></textarea>
+        <button class="as-send" id="as-send" type="submit" aria-label="Enviar pregunta"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
       </div>
       <div class="as-opts">
         <label for="as-ctr" style="margin:0;font-size:13px;font-weight:500">Relacionar con:</label>
@@ -615,7 +695,7 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
         <h2>Modificaciones <button class="help" type="button" data-guia="g-hitos" aria-label="Ayuda sobre prórrogas y suspensiones">?</button></h2>
         <p class="note" style="margin-top:0">Se aplican en el orden de la lista. La prórroga corre desde el día siguiente a la terminación vigente. La suspensión y su ampliación corren la terminación tantos días como dure la pausa; puede indicarlas por duración o por fecha de reinicio.</p>
         <div id="k-evs"></div>
-        <div class="btns"><button class="btn" type="button" id="k-addp">+ Prórroga</button><button class="btn" type="button" id="k-adds">+ Suspensión</button><button class="btn" type="button" id="k-adda">+ Ampliación de suspensión</button><button class="btn ghost k-calc" type="button" id="k-clear">Limpiar</button></div>
+        <div class="btns"><button class="btn ghost" type="button" id="k-addp">+ Prórroga</button><button class="btn ghost" type="button" id="k-adds">+ Suspensión</button><button class="btn ghost" type="button" id="k-adda">+ Ampliación de suspensión</button><button class="btn ghost k-calc" type="button" id="k-clear">Limpiar</button></div>
       </div>
       </div>
       <div class="fine">
@@ -922,15 +1002,15 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
     <div>
       <h2 style="font-size:28px">Nuestros productos</h2>
       <ul class="prods">
-        <li><span aria-hidden="true">📅</span><div><b>Cálculo de plazos contractuales</b><small>Días hábiles, prórrogas, suspensiones y su ampliación.</small></div></li>
-        <li><span aria-hidden="true">🛡️</span><div><b>Supervisión de contratos</b><small>Pólizas con alertas de vencimiento, requerimientos, bitácora e informes.</small></div></li>
-        <li><span aria-hidden="true">🤖</span><div><b>Software a la medida con inteligencia artificial</b><small>Elaboración automática de estudios previos, minutas de CPS, actas de modificación, suspensión y adición, recepción y aprobación de garantías, certificados de contratos e informes, entre otros.</small></div></li>
+        <li><span aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><div><b>Cálculo de plazos contractuales</b><small>Días hábiles, prórrogas, suspensiones y su ampliación.</small></div></li>
+        <li><span aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Supervisión de contratos</b><small>Pólizas con alertas de vencimiento, requerimientos, bitácora e informes.</small></div></li>
+        <li><span aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span><div><b>Software a la medida con inteligencia artificial</b><small>Elaboración automática de estudios previos, minutas de CPS, actas de modificación, suspensión y adición, recepción y aprobación de garantías, certificados de contratos e informes, entre otros.</small></div></li>
       </ul>
       <h3>¿Tiene dudas o le interesa alguno de nuestros productos?</h3>
       <p style="margin:0">Con gusto le atendemos.</p>
       <div class="contact">
         <a class="btn" href="https://wa.me/573115934074?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20SIS*P*SEC">WhatsApp 311 593 4074</a>
-        <a class="btn ghost" href="mailto:consultoresyproyectosintegral@gmail.com?subject=Informaci%C3%B3n%20SIS*P*SEC">consultoresyproyectosintegral@gmail.com</a>
+        <a class="btn ghost" href="mailto:consultoresyproyectosintegral@gmail.com?subject=Informaci%C3%B3n%20SIS*P*SEC">Escribir un correo</a>
       </div>
       <details class="norma">
         <summary>Reglas de cálculo</summary>
@@ -1108,7 +1188,7 @@ const saveBlob=async(blob,name,say)=>{
   if(DL){try{await DL.save({filename:name,data:await blob.arrayBuffer()});return say('Descargado ✓')}catch(e){const c=e&&e.code;return say(c==='declined'?'Descarga cancelada':'No se pudo descargar ('+(c||'error')+')')}}
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return say('Listo ✓')}}catch(e){if(e&&e.name==='AbortError')return say('Cancelado')}}
   try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return say('Descargado ✓')}catch(e){return say('No se pudo descargar')}};
-const sayer=btn=>{const o=btn.dataset.o||(btn.dataset.o=btn.textContent);return t=>{btn.textContent=t;setTimeout(()=>btn.textContent=o,4000)}};
+const sayer=btn=>{if(!btn.dataset.o)btn.dataset.o=btn.innerHTML;const o=btn.dataset.o;return t=>{btn.textContent=t;setTimeout(()=>btn.innerHTML=o,4000)}};
 /* SVG -> PNG (para la imagen de la línea de tiempo y el PDF) */
 const svgPNG=(svg,w,h,sc)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=w*sc;c.height=h*sc;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);ok(c)}catch(e){no(e)}};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
 const pdfSave=async(rep,btn)=>{if(!PRO)return proAsk('El informe en PDF es una función Pro.');const say=sayer(btn);
@@ -1322,7 +1402,7 @@ const licCheck=async code=>{try{code=String(code||'').replace(/\s+/g,'');const m
   const p=JSON.parse(new TextDecoder().decode(b64d(m[1])));const x=fromISO(p.x||'');return{p,code,exp:x!==null&&x<today()}}catch(e){return null}};
 const trialLeft=()=>{let t0=null;try{t0=fromISO(localStorage.getItem(KEY+'-t0')||'')}catch(e){}if(t0===null||t0>today()){t0=today();try{localStorage.setItem(KEY+'-t0',toISO(t0))}catch(e){}}return Math.max(0,PRUEBA-(today()-t0))};
 const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl>0);document.body.classList.toggle('pro',PRO);
-  const pill=$('pro-pill');pill.textContent=LIC?'LICENCIA ✓':pago?(tl>0?'PRUEBA · '+pl(tl,'día','días'):'SIN LICENCIA'):'GRATIS';pill.classList.toggle('on',!!LIC);
+  const pill=$('pro-pill');pill.classList.toggle('ok',!!LIC);pill.textContent=LIC?'LICENCIA ✓':pago?(tl>0?'PRUEBA · '+pl(tl,'día','días'):'SIN LICENCIA'):'GRATIS';pill.classList.toggle('on',!!LIC);
   $('gate').hidden=!(pago&&!PRO);
   const x=LIC&&fromISO(LIC.x||''),xe=LEXP&&fromISO(LEXP.x||'');
   $('gate-t').textContent=xe?'Su licencia venció el '+fmt(xe)+'. Renuévela para seguir usando la aplicación; sus datos siguen guardados.':'Su prueba gratuita terminó. Para seguir usando la aplicación, active su licencia.';
@@ -1693,7 +1773,9 @@ $('i-new').addEventListener('click',e=>{e.preventDefault();if(!PRO)return proAsk
 const ASESOR_API='https://sispsec-asesor.consultoresyproyectosintegral.workers.dev';
 const AS_KB_URL='conocimiento_cce.json';
 let ASKB=null,ASKBp=null,ASIDX=null,ASBUSY=false;
-const AS_STOP=new Set(('a al ante bajo con contra de del desde el en entre era es esa ese eso esta este esto ha hay la las le les lo los mas me mi mis muy ni no nos o para pero por que se si sin sobre su sus te tu un una uno unos y ya yo como cual cuales cuando donde quien puedo puede debo debe tengo tiene hacer hago cuanto cuanta cuantos cuantas usted ser sea son fue han tiene tener esta estan contrato contratos entidad entidades estatal estatales').split(' '));
+const AS_STOP=new Set(('a al ante bajo con contra de del desde el en entre era es esa ese eso esta este esto ha hay la las le les lo los mas me mi mis muy ni no nos o para pero por que se si sin sobre su sus te tu un una uno unos y ya yo como cual cuales cuando donde quien puedo puede debo debe tengo tiene hacer hago cuanto cuanta cuantos cuantas usted ser sea son fue han tiene tener esta estan contrato contratos entidad entidades estatal estatales hoy ayer resulta quieren quiere dijeron dicen hice hizo lleve traje porque pues ahora caso xxx tal').split(' '));
+const AS_SIN=[[/propuest/g,'propuesta oferta'],[/\bpoder\b/g,'poder apoderado representacion representante'],[/\brecib/g,'recibir recepcion'],[/rechaz/g,'rechazo'],[/subsan/g,'subsanar subsanable subsanacion'],[/\bcierre\b/g,'cierre presentacion ofertas'],[/\bplata\b/g,'valor'],[/\bplatica\b/g,'valor'],[/\bpapeles\b/g,'documentos'],[/\bpolizas?\b/g,'poliza garantia'],[/\bmulta/g,'multa sancion'],[/\bcontratista\b/g,'contratista'],[/\badicion/g,'adicion valor'],[/\bpliegos?\b/g,'pliego condiciones'],[/no (ha|han) (empezado|iniciado|comenzado)|no (empezo|inicio|comenzo)|no ha hecho nada|no cumple|no ha cumplido/g,'incumplimiento retraso ejecucion obligaciones contratista'],[/se (vencio|termino|acabo)/g,'vencido terminado plazo'],[/tarde/g,'tarde extemporanea hora'],[/no me (dejaron|dejo|quieren|quiso)/g,'negativa entidad']];
+const asExp=q=>{let t=asNorm(q);AS_SIN.forEach(([r,v])=>{t=t.replace(r,v)});return t};
 const asNorm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const asRaiz=w=>/\d/.test(w)?w:w.replace(/(aciones|acion|amente|mente|es|s)$/,'').slice(0,7);
 const asPal=s=>asNorm(s).split(/[^a-z0-9.ñ]+/).map(w=>w.replace(/^\.+|\.+$/g,'')).filter(w=>w&&!AS_STOP.has(w)&&(w.length>2||/\d/.test(w))).map(asRaiz);
@@ -1703,7 +1785,7 @@ const asLoad=()=>ASKBp||(ASKBp=fetch(AS_KB_URL).then(r=>{if(!r.ok)throw new Erro
   kb.trozos.forEach((t,i)=>{const f=kb.fuentes[t[0]],w=asPal(f[1]+' '+t[1]+' '+t[1]+' '+t[2]),tf=new Map();
     w.forEach(x=>tf.set(x,(tf.get(x)||0)+1));tf.forEach((_,x)=>df.set(x,(df.get(x)||0)+1));docs[i]={tf,len:w.length};tot+=w.length});
   ASIDX={df,docs,prom:tot/N,N};return kb}).catch(e=>{ASKBp=null;throw e}));
-const asBuscar=q=>{const Q=[...new Set(asPal(q))];if(!Q.length)return[];const{df,docs,prom,N}=ASIDX,k1=1.4,b=.75;
+const asBuscar=q=>{const Q=[...new Set(asPal(asExp(q)))];if(!Q.length)return[];const{df,docs,prom,N}=ASIDX,k1=1.4,b=.75;
   const art=(q.match(/\b\d+(?:\.\d+){2,}\b/)||[])[0],sc=[];
   docs.forEach((d,i)=>{let s=0;Q.forEach(x=>{const f=d.tf.get(x);if(!f)return;const n=df.get(x),idf=Math.log(1+(N-n+.5)/(n+.5));s+=idf*f*(k1+1)/(f+k1*(1-b+b*d.len/prom))});
     if(s<=0)return;const t=ASKB.trozos[i],F=ASKB.fuentes[t[0]];if(art&&t[1].includes(art))s+=15;if(F[0]==='concepto'&&F[3]>='2024')s*=1.08;sc.push([s,i])});
@@ -1719,11 +1801,11 @@ const asCtx=id=>{const c=DB.list.find(x=>x.id===id);if(!c)return'';const C=cEnd(
   (c.pol||[]).forEach(p=>{if(p.amp||p.hasta)L.push('Póliza '+(p.amp||'')+(p.hasta?' vigente hasta '+fmt(fromISO(p.hasta)):''))});return L.join('. ')};
 const asHist=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-as')||'[]')}catch(e){return[]}};
 const asSaveH=h=>{try{localStorage.setItem(KEY+'-as',JSON.stringify(h.slice(-30)))}catch(e){}};
-const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'⚖️',concepto:'📄',guia:'📘'};
+const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'scale',concepto:'doc',guia:'book'};
   return'<div class="as-src"><b>Fuentes</b>'+ids.map(id=>{const t=ASKB.trozos[+String(id).slice(1)];if(!t)return'';const f=ASKB.fuentes[t[0]];
-    return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><span>'+(ico[f[0]]||'📄')+'</span><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
+    return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-'+(ico[f[0]]||'doc')+'"/></svg><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
 const asPintar=()=>{const h=asHist(),log=$('as-log');$('as-sug').hidden=h.length>0;
-  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'">📄 PDF</button><button type="button" class="go" data-asmail="'+i+'">✉️ Enviar</button></div>':'')+'</div>').join('')};
+  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" class="go" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button></div>':'')+'</div>').join('')};
 const asCupo=(u,t)=>{$('as-cupo').textContent=t?'Hoy: '+u+' de '+t+' preguntas':''};
 const AS_ERR={limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
   ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};

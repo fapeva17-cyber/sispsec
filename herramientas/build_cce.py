@@ -9,10 +9,11 @@ Uso:
    y .../normativa?per_page=100&page=N).
 <carpeta_guias>: lista.tsv (id, título, url) y el texto de cada guía en <id>.txt (pdftotext -layout).
 
-Qué incluye:
+Qué incluye (temas de selección y de ejecución):
   - Normas: Ley 80 de 1993, Ley 1150 de 2007, Ley 1474 de 2011, Ley 1882 de 2018, Ley 2195 de 2022
     y el Título 1 de la Parte 2 del Libro 2 del Decreto 1082 de 2015 (artículos 2.2.1.*), artículo por artículo.
-  - Conceptos de CCE: solo los temas (descriptores) de ejecución y supervisión del contrato.
+  - Conceptos de CCE: temas de la etapa de selección (ofertas, cierre, subsanación, habilitantes, evaluación)
+    y de la ejecución y supervisión del contrato.
   - Guías y manuales de CCE: por secciones.
 """
 import glob, html, json, os, re, sys, unicodedata
@@ -22,7 +23,12 @@ TEMAS = re.compile(r'supervis|interventor|pr[oó]rrog|suspensi|adici[oó]n|modif
                    r'liquidaci|multa|cl[aá]usula penal|incumpl|caducidad|terminaci[oó]n|cesi[oó]n|anticipo|pago anticipado|'
                    r'plazo|reajuste|ejecuci[oó]n|acta de inicio|recibo|mayores cantidades|obra adicional|desequilibrio|'
                    r'equilibrio econ|vigencia|potestades excepcionales|interpretaci[oó]n unilateral|cumplimiento|'
-                   r'sanci[oó]n|contratista|forma de pago|pagos?\b|estabilidad|calidad|responsabilidad', re.I)
+                   r'sanci[oó]n|contratista|forma de pago|pagos?\b|estabilidad|calidad|responsabilidad|'
+                   r'oferta|propuesta|proponente|oferente|cierre|subsan|poder\b|apoderad|representa|habilitante|'
+                   r'evaluaci|adjudica|desierta|adenda|observaci|pliego|invitaci[oó]n|selecci[oó]n|licitaci|'
+                   r'm[ií]nima cuant|menor cuant|concurso de m[eé]ritos|contrataci[oó]n directa|rechazo|requisitos|'
+                   r'experiencia|RUP|registro [uú]nico|consorcio|uni[oó]n temporal|audiencia|cronograma|'
+                   r'SECOP|plazo para presentar|inhabilidad|incompatibilidad|conflicto de inter|precio artificial', re.I)
 MAX = 1800
 
 
