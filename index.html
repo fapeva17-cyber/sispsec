@@ -393,6 +393,12 @@ dialog h2{color:var(--navy)}
 .as-opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);padding:0 6px}
 .as-opts select{min-height:36px;padding:4px 8px;font-size:13.5px;border-radius:10px;width:auto;max-width:100%}
 .as-opts .q{margin-left:auto;font-weight:600}
+.as-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.as-acts button{border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:#EAF4FB;color:var(--navy)}
+.as-acts button.go{background:var(--teal);color:#fff}
+.as-legal b{color:var(--ink,#14110F)}
+#as-acep{margin-top:10px}
+.as-legal.pide{outline:3px solid var(--yel);background:#FFF9E6;color:#4A3B00}
 .as-legal{font-size:12.5px;color:var(--mut);background:#fff;border-radius:16px;padding:10px 14px}
 
 main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
@@ -540,7 +546,7 @@ main a:not(.btn):not(.kpi):not(.quick a){color:var(--navy);font-weight:600}
         <span class="q" id="as-cupo"></span>
       </div>
     </form>
-    <p class="as-legal">Las respuestas son orientación general generada con IA a partir de las fuentes citadas: revíselas antes de decidir. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. La decisión en cada caso es de la Entidad, su ordenador del gasto y su área jurídica. No escriba datos personales en la pregunta.</p>
+    <div class="as-legal" id="as-legal"><b>Exclusión de responsabilidad.</b> El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido. No escriba datos personales en la pregunta.<div id="as-acep" hidden><button type="button" class="btn" id="as-acepto">Entiendo y acepto</button></div></div>
   </div>
 </section>
 
@@ -1717,13 +1723,13 @@ const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'⚖
   return'<div class="as-src"><b>Fuentes</b>'+ids.map(id=>{const t=ASKB.trozos[+String(id).slice(1)];if(!t)return'';const f=ASKB.fuentes[t[0]];
     return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><span>'+(ico[f[0]]||'📄')+'</span><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
 const asPintar=()=>{const h=asHist(),log=$('as-log');$('as-sug').hidden=h.length>0;
-  log.innerHTML=h.map(m=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+'</div>').join('')};
+  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'">📄 PDF</button><button type="button" class="go" data-asmail="'+i+'">✉️ Enviar</button></div>':'')+'</div>').join('')};
 const asCupo=(u,t)=>{$('as-cupo').textContent=t?'Hoy: '+u+' de '+t+' preguntas':''};
 const AS_ERR={limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
   ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};
 const asOpen=()=>{const s=$('as-ctr'),v=s.value;s.innerHTML='<option value="">Ningún contrato</option>'+DB.list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.ref||'Contrato sin nombre')+'</option>').join('');s.value=DB.list.some(c=>c.id===v)?v:'';
-  asPintar();asLoad().catch(()=>{})};
-const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;ASBUSY=true;$('as-send').disabled=true;
+  asPintar();asAcepUI();asLoad().catch(()=>{})};
+const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;if(!asAcepto()){asAcepUI();$('as-legal').scrollIntoView({block:'center',behavior:'smooth'});$('as-q').value=q;return}ASBUSY=true;$('as-send').disabled=true;
   const h=asHist();h.push({r:'me',t:q});asSaveH(h);asPintar();
   const log=$('as-log');log.insertAdjacentHTML('beforeend','<div class="as-msg bot" id="as-wait"><span class="as-dots"><span></span><span></span><span></span></span> Buscando en guías, conceptos y normas…</div>');
   $('as-wait').scrollIntoView({block:'end',behavior:'smooth'});
@@ -1735,11 +1741,51 @@ const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;ASBUSY=t
     try{r=await(await fetch(ASESOR_API+'/asesorar',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
       body:JSON.stringify({pregunta:q,apartes:ap,code:LIC?lic:'',dev:devId(),contexto:asCtx($('as-ctr').value)})})).json()}finally{clearTimeout(tm)}
     if(!r||!r.ok)m={r:'bot',e:1,t:esc(AS_ERR[r&&r.error]||'No pude obtener respuesta. Intente de nuevo.')};
-    else{m={r:'bot',t:r.respuesta,f:r.fuentes||[]};if(!r.encontrado)m.n='No encontré una respuesta clara en las fuentes de SIS*P*SEC.'}
+    else{const cs=DB.list.find(x=>x.id===$('as-ctr').value);m={r:'bot',t:r.respuesta,f:r.fuentes||[],q,d:toISO(today()),c:cs?(cs.ref||'Contrato sin nombre'):''};if(!r.encontrado)m.n='No encontré una respuesta clara en las fuentes de SIS*P*SEC.'}
     if(r&&r.tope)asCupo(r.usadas,r.tope);if(r&&r.error==='limite')asCupo(r.tope,r.tope);
   }catch(e){m={r:'bot',e:1,t:esc(e&&e.message==='kb'?'No pude cargar la biblioteca de guías y conceptos. Revise su conexión.':AS_ERR.red)}}
   const h2=asHist();h2.push(m);asSaveH(h2);ASBUSY=false;$('as-send').disabled=false;asPintar();
   const last=$('as-log').lastElementChild;if(last)last.scrollIntoView({block:'start',behavior:'smooth'})};
+const AS_EXCL='El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido.';
+const asAcepto=()=>{try{return localStorage.getItem(KEY+'-asok')==='1'}catch(e){return true}};
+const asAcepUI=()=>{$('as-acep').hidden=asAcepto();$('as-legal').classList.toggle('pide',!asAcepto())};
+$('as-acepto').addEventListener('click',()=>{try{localStorage.setItem(KEY+'-asok','1')}catch(e){}asAcepUI()});
+/* ---- PDF y envío de una consulta ---- */
+const asTxt=h=>{const d=document.createElement('div');d.innerHTML=String(h).replace(/<br\s*\/?>/gi,'\n').replace(/<li>/gi,'\n- ').replace(/<\/(p|ul|ol)>/gi,'\n');return d.textContent.replace(/\n{3,}/g,'\n\n').trim()};
+const asDatos=async i=>{const h=asHist(),m=h[i];if(!m||m.r!=='bot')return null;let q=m.q;if(!q)for(let k=i-1;k>=0;k--)if(h[k].r==='me'){q=h[k].t;break}
+  try{await asLoad()}catch(e){}
+  const src=(m.f||[]).map(id=>{const t=ASKB&&ASKB.trozos[+String(id).slice(1)];if(!t)return null;const f=ASKB.fuentes[t[0]];return{n:asEtq(t)+(f[0]==='concepto'?' - '+t[1].replace(/ \(cont\.\)$/,''):''),u:f[2]}}).filter(Boolean);
+  const fe=m.d?fmt(fromISO(m.d)):fmt(today());return{q:q||'',r:asTxt(m.t),src,c:m.c||'',fe,f:'Consulta SISPSEC '+fe.replace(/\//g,'-')}};
+const asMkPDF=D=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),W=215.9,M=20,TW=W-2*M;let y;
+  const brk=n=>{if(y+n>256){doc.addPage();y=22}};
+  const par=(t,sz,st,col)=>{doc.setFont('helvetica',st);doc.setFontSize(sz);doc.setTextColor(...col);cl(t).split('\n').forEach(p=>{const L=doc.splitTextToSize(p||' ',TW);L.forEach(l=>{brk(sz*.45);doc.text(l,M,y);y+=sz*.45})})};
+  const tit=t=>{y+=4;brk(12);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(29,43,216);doc.text(cl(t),M,y);y+=2;doc.setDrawColor(220,220,227);doc.line(M,y,W-M,y);y+=6};
+  doc.setFillColor(29,43,216);doc.rect(0,0,W,30,'F');if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(cl('Consulta de asesoría contractual'),M,15);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
+  y=42;par('Fecha de la consulta: '+D.fe+(D.c?'\nContrato relacionado: '+D.c:''),10.5,'normal',[91,90,102]);
+  tit('Pregunta');par(D.q,11,'bold',[20,17,15]);
+  tit('Respuesta');par(D.r,11,'normal',[20,17,15]);
+  if(D.src.length){tit('Fuentes consultadas');D.src.forEach((s,k)=>{doc.setFont('helvetica','normal');doc.setFontSize(10.5);const L=doc.splitTextToSize(cl((k+1)+'. '+s.n),TW);brk(L.length*4.8+5);doc.setTextColor(20,17,15);doc.text(L,M,y);y+=L.length*4.8;
+    doc.setFontSize(8.5);doc.setTextColor(29,43,216);const U=doc.splitTextToSize(s.u,TW-5);U.forEach(u=>{doc.textWithLink(u,M+5,y,{url:s.u});y+=3.8});y+=1.5})}
+  {doc.setFont('helvetica','normal');doc.setFontSize(8.5);const L=doc.splitTextToSize(cl(AS_EXCL),TW-8),hh=L.length*3.7+11;y+=6;brk(hh);
+    doc.setFillColor(255,249,230);doc.setDrawColor(247,183,51);doc.setLineWidth(.5);doc.roundedRect(M,y,TW,hh,2,2,'FD');
+    doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(107,78,0);doc.text(cl('EXCLUSIÓN DE RESPONSABILIDAD'),M+4,y+6);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(L,M+4,y+10.5);y+=hh}
+  const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setDrawColor(29,43,216);doc.setLineWidth(.4);doc.line(M,264,W-M,264);
+    doc.setFontSize(9.5);doc.setTextColor(29,43,216);doc.setFont('helvetica','bold');doc.text(cl('SIS*P*SEC · Asesoría'),M,269.5);
+    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(91,90,102);doc.text(cl('Generado el '+fmt(today())+' · consultoresyproyectosintegral@gmail.com · WhatsApp 311 593 4074'),M,274);doc.text('Pág. '+p+' de '+N,W-M,269.5,{align:'right'})}
+  return new Blob([doc.output('arraybuffer')],{type:'application/pdf'})};
+const asAccion=async(btn,enviar)=>{const say=sayer(btn);if(!window.jspdf)return say('Sin generador de PDF');
+  const D=await asDatos(+(btn.dataset.aspdf??btn.dataset.asmail));if(!D)return;let blob;try{blob=asMkPDF(D)}catch(e){return say('No se pudo generar el PDF')}
+  if(!enviar)return saveBlob(blob,D.f+'.pdf',say);
+  const asunto='Consulta: '+D.q.slice(0,90)+(D.q.length>90?'…':'');
+  const cuerpo='Buen día,\n\nAdjunto la consulta realizada sobre el siguiente asunto:\n\n'+D.q+'\n\n'+D.r+'\n\nFuentes:\n'+D.src.map((s,k)=>(k+1)+'. '+s.n+'\n'+s.u).join('\n')+'\n\nEXCLUSIÓN DE RESPONSABILIDAD: '+AS_EXCL+'\n\nCordialmente,\n';
+  try{const f=new File([blob],D.f+'.pdf',{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:asunto,text:cuerpo});return say('Listo ✓')}}catch(e){if(e&&e.name==='AbortError')return say('Cancelado')}
+  await saveBlob(blob,D.f+'.pdf',()=>{});say('PDF descargado: adjúntelo');
+  location.href='mailto:?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo.length>1700?cuerpo.slice(0,1700)+'…\n\n(Ver el texto completo y la exclusión de responsabilidad en el PDF adjunto)':cuerpo)};
+$('as-log').addEventListener('click',e=>{const b=e.target.closest('[data-aspdf],[data-asmail]');if(b)asAccion(b,b.hasAttribute('data-asmail'))});
 $('as-form').addEventListener('submit',e=>{e.preventDefault();const q=$('as-q').value;$('as-q').value='';$('as-q').style.height='';asPreguntar(q)});
 $('as-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('as-form').requestSubmit()}});
 $('as-q').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
