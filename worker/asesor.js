@@ -78,7 +78,7 @@ async function contar(env, clave, tope) {
 
 /* ---------- Claude ---------- */
 async function llamarClaude(env, mensaje, sistema = SISTEMA, esquema = ESQUEMA) {
-  const llave = env.ANTHROPIC_API_KEY;
+  const llave = String(env.ANTHROPIC_API_KEY || '').replace(/\s+/g, '');
   if (!llave) return { ok: false, error: 'config' };
   const cuerpo = {
     model: env.MODELO || 'claude-opus-5-6',
