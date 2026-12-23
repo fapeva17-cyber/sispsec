@@ -579,6 +579,39 @@ details.as-legal summary .lnk{font-size:inherit;padding:0}
 .pdel{width:40px;height:40px}
 @media(max-width:899px){.hero .owl{display:none}}
 @media(max-width:640px){.phr{grid-template-columns:24px minmax(0,1.25fr) minmax(0,1fr) 40px}}
+
+/* Asesoría: estilo de asistente conversacional */
+#v-asesoria [hidden]{display:none!important}
+#v-asesoria .as-wrap{max-width:760px;gap:18px}
+#v-asesoria .as-head{flex-direction:column;align-items:center;text-align:center;padding:28px 0 4px}
+#v-asesoria .as-head .owl{display:block;width:72px;animation:none;margin:0 auto}
+#v-asesoria .as-head h2{font-size:clamp(24px,5vw,30px);margin:10px 0 6px}
+#v-asesoria .as-head p{margin:0 auto;max-width:46ch;font-size:15px}
+#v-asesoria .as-sug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;margin:0;padding:0}
+#v-asesoria .as-sug button{max-width:none;text-align:left;border-radius:14px;padding:12px 14px;min-height:64px;font-size:14px;line-height:1.35;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font-weight:500}
+#v-asesoria .as-sug button:nth-child(n+5){display:none}
+@media(max-width:520px){#v-asesoria .as-sug{grid-template-columns:1fr}#v-asesoria .as-sug button{min-height:0}}
+.as-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:var(--hdH,0px);z-index:3;background:var(--bg2,#F4F6F8);padding:6px 0}
+.as-bar b{font-size:17px}
+.as-newc{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.as-newc .ico{width:16px;height:16px}
+#v-asesoria .as-log{gap:22px}
+#v-asesoria .as-msg{font-size:16px;line-height:1.6}
+#v-asesoria .as-msg.me{background:#E3EEF4;color:var(--ink);border-radius:20px 20px 6px 20px;padding:10px 16px;max-width:85%}
+#v-asesoria .as-msg.bot{position:relative;background:none;border:0;box-shadow:none;padding:2px 0 0 44px;max-width:100%;border-radius:0}
+#v-asesoria .as-msg.bot::before{content:"";position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#0F4761 url(icons/icon-192.png) center/26px no-repeat}
+#v-asesoria .as-msg.bot.err{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#8A4B00;line-height:1.45}
+#v-asesoria .as-msg.bot.err>.ico{width:18px;height:18px;flex:none}
+#v-asesoria .as-msg.bot.err>span{flex:1;min-width:180px}
+#v-asesoria .as-msg.bot.err button{border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:36px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+#v-asesoria .as-src{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+#v-asesoria .as-acts button{border-radius:999px}
+#v-asesoria .as-form{border-radius:26px;padding:6px 6px 6px 10px;box-shadow:0 8px 24px rgba(16,24,40,.10)}
+#v-asesoria .as-send{border-radius:50%}
+#v-asesoria .as-opts{border-top:0;padding:0 6px 4px;margin:0}
+#v-asesoria .as-opts select{border-radius:999px;min-height:32px;font-size:13px;padding:2px 28px 2px 10px}
+#v-asesoria.as-on .as-legal:not(.pide){background:none;border:0;padding:0 8px;font-size:12px;text-align:center}
+#v-asesoria.as-on .as-legal:not(.pide):not([open]) summary{-webkit-line-clamp:1;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -713,8 +746,9 @@ details.as-legal summary .lnk{font-size:inherit;padding:0}
   <div class="as-wrap">
     <div class="as-head">
       <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
-      <div class="bub"><h2>Asesoría en contratación</h2><p>Pregunte sobre sus procesos y contratos, o cuénteme lo que le pasó con sus palabras. Respondo con las guías y conceptos de Colombia Compra Eficiente y con las leyes 80, 1150, 1474, 1882, 2195 y el Decreto 1082, y cito cada fuente.</p></div>
+      <div class="bub"><h2>¿En qué le ayudo hoy?</h2><p>Cuénteme su caso con sus palabras. Respondo con las guías y conceptos de Colombia Compra Eficiente y las leyes de contratación, y cito cada fuente.</p></div>
     </div>
+    <div class="as-bar" id="as-bar" hidden><b>Asesoría</b><button type="button" class="as-newc" id="as-new"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Nueva consulta</button></div>
     <div class="as-sug" id="as-sug" aria-label="Preguntas sugeridas">
       <button type="button">¿Se puede prorrogar un contrato cuyo plazo ya venció?</button>
       <button type="button">¿Cuál es el límite para adicionar el valor de un contrato?</button>
@@ -2119,8 +2153,8 @@ const asSaveH=h=>{try{localStorage.setItem(KEY+'-as',JSON.stringify(h.slice(-30)
 const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'scale',concepto:'doc',guia:'book'};
   return'<div class="as-src"><b>Fuentes</b>'+ids.map(id=>{const t=ASKB.trozos[+String(id).slice(1)];if(!t)return'';const f=ASKB.fuentes[t[0]];
     return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-'+(ico[f[0]]||'doc')+'"/></svg><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
-const asPintar=()=>{const h=asHist(),log=$('as-log');$('as-sug').hidden=h.length>0;
-  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':'<div class="as-msg bot'+(m.e?' err':'')+'">'+m.t+(m.e?'':asSrcHtml(m.f))+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad</button></div>':'')+'</div>').join('')};
+const asPintar=()=>{const h=asHist(),log=$('as-log'),c=h.length>0;$('as-sug').hidden=c;document.querySelector('#v-asesoria .as-head').hidden=c;$('as-bar').hidden=!c;$('v-asesoria').classList.toggle('as-on',c);
+  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':m.e?'<div class="as-msg bot err"><span>'+m.t+'</span>'+(i===h.length-1&&h[i-1]&&h[i-1].r==='me'?'<button type="button" data-asretry="'+i+'">Reintentar</button>':'')+'</div>':'<div class="as-msg bot">'+m.t+asSrcHtml(m.f)+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad</button></div>':'')+'</div>').join('')};
 const asCupo=(u,t)=>{$('as-cupo').textContent=t?'Hoy: '+u+' de '+t+' preguntas':''};
 const AS_ERR={llave:'La llave de la inteligencia artificial del servidor no es válida. Escríbanos por WhatsApp para corregirlo.',saldo:'El servicio de inteligencia artificial del servidor se quedó sin saldo. Escríbanos por WhatsApp.',api:'El asesor tuvo un problema al responder. Intente de nuevo; si se repite, escríbanos por WhatsApp.',limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
   ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};
@@ -2128,7 +2162,7 @@ const asOpen=()=>{const s=$('as-ctr'),v=s.value;s.innerHTML='<option value="">Ni
   const w=AS_PRE||v;AS_PRE='';s.value=[...s.options].some(o=>o.value===w)?w:'';
   asPintar();asAcepUI();asLoad().catch(()=>{})};
 const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;if(!asAcepto()){asAcepUI();$('as-legal').scrollIntoView({block:'center',behavior:'smooth'});$('as-q').value=q;return}ASBUSY=true;$('as-send').disabled=true;
-  const h=asHist();h.push({r:'me',t:q});asSaveH(h);asPintar();
+  const h=asHist();while(h.length&&h[h.length-1].e){h.pop();if(h.length&&h[h.length-1].r==='me')h.pop()}h.push({r:'me',t:q});asSaveH(h);asPintar();
   const log=$('as-log');log.insertAdjacentHTML('beforeend','<div class="as-msg bot" id="as-wait"><span class="as-dots"><span></span><span></span><span></span></span> Buscando en guías, conceptos y normas…</div>');
   $('as-wait').scrollIntoView({block:'end',behavior:'smooth'});
   let m;
@@ -2235,10 +2269,11 @@ $('es-send').addEventListener('click',async e=>{const say=sayer(e.currentTarget)
   try{const f=new File([blob],nm,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:asunto,text:txt});return say('Listo ✓')}}catch(x){if(x&&x.name==='AbortError')return say('Cancelado')}
   await saveBlob(blob,nm,()=>{});say('PDF descargado: adjúntelo');
   location.href='mailto:?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(txt.length>1800?txt.slice(0,1800)+'…\n\n(Ver el escrito completo en el PDF adjunto)':txt)});
-$('as-log').addEventListener('click',e=>{const w=e.target.closest('[data-asesc]');if(w)return esAbrir(+w.dataset.asesc);const b=e.target.closest('[data-aspdf],[data-asmail]');if(b)asAccion(b,b.hasAttribute('data-asmail'))});
+$('as-log').addEventListener('click',e=>{const rt=e.target.closest('[data-asretry]');if(rt){const h=asHist(),i=+rt.dataset.asretry,q=h[i-1]&&h[i-1].t;if(q)asPreguntar(q);return}const w=e.target.closest('[data-asesc]');if(w)return esAbrir(+w.dataset.asesc);const b=e.target.closest('[data-aspdf],[data-asmail]');if(b)asAccion(b,b.hasAttribute('data-asmail'))});
 $('as-form').addEventListener('submit',e=>{e.preventDefault();const q=$('as-q').value;$('as-q').value='';$('as-q').style.height='';asPreguntar(q)});
 $('as-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('as-form').requestSubmit()}});
 $('as-q').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
+$('as-new').addEventListener('click',()=>{if(!confirm('¿Empezar una consulta nueva? La conversación actual se borra de la pantalla (los PDF que ya descargó no se afectan).'))return;asSaveH([]);asPintar();scrollTo({top:0});$('as-q').focus()});
 $('as-sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)asPreguntar(b.textContent)});
 window.addEventListener('hashchange',route);
 applyLic();kForm();allRun();route();
@@ -2246,7 +2281,7 @@ if(!PF&&$('gate').hidden){try{pfd.showModal()}catch(e){pfd.setAttribute('open','
 (async()=>{let c=null;try{c=localStorage.getItem(KEY+'-lic')}catch(e){}if(c){const r=await licCheck(c);if(r&&!r.exp)LIC=r.p;else if(r&&r.exp)LEXP=r.p}applyLic()})();
 
 /* ================= APP INSTALABLE ================= */
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.querySelector('dialog[open]')&&!(typeof ED!=="undefined"&&ED&&ED.d)){rl=true;location.reload()}})})}
 let instEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('inst').hidden=true});
