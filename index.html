@@ -1260,7 +1260,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
   <nav class="toc noprint" aria-label="Capítulos de la guía">
    <a href="#guia" data-guia="g-inicio">1. Empezar</a><a href="#guia" data-guia="g-plazo">2. Calcular plazo</a><a href="#guia" data-guia="g-hitos">3. Hitos del contrato</a><a href="#guia" data-guia="g-sup">4. Supervisión</a><a href="#guia" data-guia="g-polizas">5. Pólizas</a><a href="#guia" data-guia="g-bit">6. Bit&aacute;cora y requerimientos</a><a href="#guia" data-guia="g-fin">7. Valor, pagos y liquidación</a><a href="#guia" data-guia="g-otros">8. Fechas y calendario</a><a href="#guia" data-guia="g-resp">9. Respaldo</a><a href="#guia" data-guia="g-faq">10. Preguntas</a>
   </nav>
-  <div class="btns noprint" style="margin-top:0"><button class="btn ghost sm" type="button" id="g-print">Imprimir o guardar la guía en PDF</button></div>
+  <div class="btns noprint" style="margin-top:0"><a class="btn sm" href="manual/SISPSEC_Manual_de_uso.pdf" target="_blank" rel="noopener" download data-manual>Descargar el manual completo (PDF)</a><button class="btn ghost sm" type="button" id="g-print">Imprimir o guardar la guía en PDF</button></div>
 
   <details class="gch" id="g-inicio"><summary><span class="n">1</span>Empezar: instalar y activar</summary><div class="gb">
    <ol class="steps">
@@ -1458,7 +1458,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
         <p class="note" style="margin-top:4px">Soluciones digitales para la contratación pública en Colombia.</p>
         <div class="figs">
           <div><b>2026</b><span>Colombia</span></div>
-          <div><b>Pro</b><span>Plan mensual o anual</span></div>
+          <div><b>2 planes</b><span>Básico y Pro con Asesoría</span></div>
         </div>
       </div>
       <div class="panel" style="margin-top:16px">
@@ -1470,6 +1470,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
         <h2>Su licencia</h2>
         <p id="lic-st" style="margin:0"></p>
         <div class="btns"><button class="btn" type="button" id="lic-open">Activar o comprar Pro</button><button class="btn ghost sm" type="button" id="lic-off" hidden>Quitar licencia de este equipo</button></div>
+        <p class="note" style="margin-top:10px">¿Primera vez? <a href="manual/SISPSEC_Manual_de_uso.pdf" target="_blank" rel="noopener" download data-manual>Descargue el manual de uso en PDF</a>: explica paso a paso los planes, los plazos, la supervisión y la asesoría.</p>
       </div>
     </div>
     <div>
@@ -1544,7 +1545,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión 1.11.1 · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión 1.11.2 · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -2435,8 +2436,8 @@ const route=async()=>{const h=location.hash.slice(1);
   if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
-const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.11.1'},o||{}))}catch(_){}};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:PLAN_N[a.dataset.pay]||'otro'})},true);
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.11.2'},o||{}))}catch(_){}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-manual]'))ph('manual_descargado');const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:PLAN_N[a.dataset.pay]||'otro'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;
   const fin=v=>{o.onclick=n.onclick=d.oncancel=null;if(d.open)d.close();res(v)};o.onclick=()=>fin(true);n.onclick=()=>fin(false);d.oncancel=e=>{e.preventDefault();fin(false)};
