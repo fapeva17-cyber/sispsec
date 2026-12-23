@@ -1006,14 +1006,14 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
           <option value="peticion">Derecho de petición</option>
           <option value="recurso">Solicitud de reconsideración de una decisión</option>
         </select>
-        <div class="es-2"><div><label for="es-ent">Entidad</label><input type="text" id="es-ent" placeholder="Ej.: Alcaldía de Inírida"></div>
-        <div><label for="es-proc">Proceso o contrato</label><input type="text" id="es-proc" placeholder="Ej.: SA-MC-012-2026"></div></div>
+        <div class="es-2"><div><label for="es-ent">Entidad</label><input type="text" id="es-ent" placeholder="Nombre de la entidad"></div>
+        <div><label for="es-proc">Proceso o contrato</label><input type="text" id="es-proc" placeholder="Como aparece en SECOP"></div></div>
         <label for="es-caso">Qué pasó</label>
         <textarea id="es-caso" rows="4" maxlength="1500" placeholder="Cuente los hechos con fechas, si las tiene."></textarea>
         <fieldset class="es-fs"><legend>Quién firma <small>(no se envía a la IA)</small></legend>
           <div class="es-2"><div><label for="es-nom">Nombre</label><input type="text" id="es-nom" autocomplete="name"></div>
           <div><label for="es-id">Identificación</label><input type="text" id="es-id" placeholder="C.C. o NIT"></div></div>
-          <div class="es-2"><div><label for="es-cal">En calidad de</label><input type="text" id="es-cal" list="es-cals" placeholder="Ej.: representante legal de …"><datalist id="es-cals"><option value="oferente"><option value="proponente"><option value="contratista"><option value="representante legal de "><option value="apoderado de "></datalist></div>
+          <div class="es-2"><div><label for="es-cal">En calidad de</label><input type="text" id="es-cal" list="es-cals" placeholder="Cargo con el que firma"><datalist id="es-cals"><option value="oferente"><option value="proponente"><option value="contratista"><option value="representante legal de "><option value="apoderado de "></datalist></div>
           <div><label for="es-ciu">Ciudad</label><input type="text" id="es-ciu" autocomplete="address-level2"></div></div>
           <label for="es-mail">Correo para notificaciones</label><input type="email" id="es-mail" autocomplete="email">
         </fieldset>
@@ -1080,7 +1080,7 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
         <p class="note" style="margin-top:0" id="k-sample">Datos de ejemplo: cámbielos por los de su contrato o pulse Limpiar.</p>
         <div class="btns k-calc" style="margin-top:0"><button class="btn sm" type="button" id="k-save" data-pro>Guardar en Mis contratos</button><span class="note" id="k-saved" style="margin:0;align-self:center"></span></div>
         <div class="k-calc"><label for="k-ref">Contrato No. / objeto (opcional, sale en el informe)</label>
-        <input type="text" id="k-ref" maxlength="160" placeholder="Ej.: Contrato 045 de 2026 - Obra vía urbana"></div>
+        <input type="text" id="k-ref" maxlength="160" placeholder="Número u objeto del contrato"></div>
         <label for="k-ini">Fecha de inicio (acta de inicio) <button class="hoy" data-hoy="k-ini" type="button">Hoy</button></label>
         <input type="date" id="k-ini">
         <label>Plazo inicial · tipo de días</label>
@@ -1187,7 +1187,7 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
       <p class="note" style="margin-top:0">Para decretos de día cívico, cierres de despacho u otros días que la entidad declare no hábiles. Se guardan en este dispositivo.</p>
       <div class="row">
         <div><label for="x-d">Fecha</label><input type="date" id="x-d"></div>
-        <div><label for="x-t">Motivo</label><input type="text" id="x-t" maxlength="80" placeholder="Ej.: Decreto día cívico"></div>
+        <div><label for="x-t">Motivo</label><input type="text" id="x-t" maxlength="80" placeholder="Por qué no es hábil"></div>
       </div>
       <div class="btns"><button class="btn" type="button" id="x-add">Agregar día no hábil</button></div>
       <div id="x-msg"></div>
@@ -1990,10 +1990,10 @@ const polHTML=(p,pj)=>'<div class="pol"><div class="row"><div><label for="pam'+p
   '<div class="row">'+pinp(pj,'ea','Debe cubrir + años',p.ea,'number')+pinp(pj,'em','+ meses',p.em,'number')+'</div><p class="note" style="margin-top:4px">Tiempo que la póliza debe seguir vigente después de la terminación del contrato. <a href="#guia" data-guia="g-polizas">¿Qué escribo en &ldquo;Debe cubrir&rdquo;?</a></p>'+
   '<p class="note" id="po'+pj+'"></p><button class="x2" type="button" data-pdel="'+pj+'">Quitar amparo</button></div>';
 const edHTML=()=>{const c=ED.c;return'<h2 style="font-size:28px;margin:0">'+(ED.isNew?'Nuevo contrato':'Editar contrato')+'</h2><p class="note" style="margin:4px 0 12px">Nada se guarda hasta que pulse <b>Guardar cambios</b>.</p>'+
-  '<div class="panel"><h2>Datos del contrato</h2>'+cinp('ref','Contrato No. / objeto',c.ref,'Ej.: Contrato 045 de 2026 - Obra vía urbana')+'<div class="row">'+cinp('np','Número del proceso',c.np,'Ej.: SAMC-012-2026')+cinp('secop','Enlace del proceso en SECOP I o II',c.secop,'https://community.secop.gov.co/...','url')+'</div>'+cinp('ent','Entidad contratante',c.ent,'Ej.: Alcaldía de ...')+'<div class="row">'+cinp('ctr','Contratista',c.ctr)+cinp('ctrm','Correo del contratista',c.ctrm,'','email')+'</div><div class="row">'+cinp('aseg','Aseguradora',c.aseg)+cinp('asm','Correo de la aseguradora',c.asm,'','email')+'</div><div class="row">'+cinp('sup','Supervisor (firma los requerimientos)',c.sup)+cinp('ciu','Ciudad',c.ciu,'Ej.: Inírida')+'</div></div>'+
+  '<div class="panel"><h2>Datos del contrato</h2>'+cinp('ref','Contrato No. / objeto',c.ref,'Número y objeto del contrato')+'<div class="row">'+cinp('np','Número del proceso',c.np,'Como aparece en SECOP')+cinp('secop','Enlace del proceso en SECOP I o II',c.secop,'Pegue aquí el enlace','url')+'</div>'+cinp('ent','Entidad contratante',c.ent,'Nombre de la entidad')+'<div class="row">'+cinp('ctr','Contratista',c.ctr)+cinp('ctrm','Correo del contratista',c.ctrm,'','email')+'</div><div class="row">'+cinp('aseg','Aseguradora',c.aseg)+cinp('asm','Correo de la aseguradora',c.asm,'','email')+'</div><div class="row">'+cinp('sup','Supervisor (firma los requerimientos)',c.sup)+cinp('ciu','Ciudad',c.ciu,'Ciudad del contrato')+'</div></div>'+
   '<div id="f-kslot" style="margin-top:16px"></div><div class="panel" style="margin-top:16px"><p class="lbl" style="margin:0">Terminación vigente</p><p class="long" id="f-kend" style="margin:4px 0 0"></p></div>'+
   '<div class="panel" style="margin-top:16px"><h2>Pólizas y amparos <button class="help" type="button" data-guia="g-polizas" aria-label="Ayuda sobre pólizas">?</button></h2><div id="f-pols"></div><div class="btns"><button class="btn sm" type="button" data-padd>+ Amparo</button></div></div>'+
-  '<div class="panel" style="margin-top:16px"><h2>Valor y pagos <button class="help" type="button" data-guia="g-fin" aria-label="Ayuda sobre valor y pagos">?</button></h2>'+cinp('vi','Valor inicial del contrato ($)',c.vi?cop(mny(c.vi)):'','Ej.: 250.000.000','money')+
+  '<div class="panel" style="margin-top:16px"><h2>Valor y pagos <button class="help" type="button" data-guia="g-fin" aria-label="Ayuda sobre valor y pagos">?</button></h2>'+cinp('vi','Valor inicial del contrato ($)',c.vi?cop(mny(c.vi)):'','Solo números','money')+
   '<h3>Adiciones</h3><div id="f-ad"></div><div class="btns" style="margin-top:8px"><button class="btn ghost sm" type="button" data-ladd="ad">+ Adición</button></div>'+
   '<h3>Pagos realizados</h3><div id="f-pg"></div><div class="btns" style="margin-top:8px"><button class="btn ghost sm" type="button" data-ladd="pg">+ Pago</button></div><div id="f-fin" style="margin-top:12px"></div></div>'+
   '<div class="panel" style="margin-top:16px"><h2>Liquidación <button class="help" type="button" data-guia="g-liq" aria-label="Ayuda sobre liquidación">?</button></h2><div class="row">'+cinp('plq','Meses para liquidar de mutuo acuerdo',c.plq,'4 si el contrato no dice otro','number')+cinp('liq','Fecha del acta de liquidación',c.liq,'','date')+'</div>'+
@@ -2127,7 +2127,7 @@ const bfHTML=c=>{const e=BF.e,top='<div class="btns" style="margin:0 0 12px"><bu
     '<div class="edbar"><button class="btn" type="button" data-bsave>Guardar</button><button class="btn ghost" type="button" data-bback>Cancelar</button></div>';
   return top+'<div class="panel"><h2>'+(BF.isNew?'Nueva anotación':'Editar anotación')+'</h2>'+ref+
     '<div class="row"><div><label for="n-f">Fecha</label><input type="date" id="n-f" value="'+esc(e.f||'')+'"></div><div><label for="n-cat">Tipo</label><select id="n-cat">'+opt(BCAT.map(x=>[x,x]),e.cat)+'</select></div></div>'+
-    '<label for="n-a">Asunto</label><input type="text" id="n-a" maxlength="200" value="'+esc(e.a||'')+'" placeholder="Ej.: Visita a la obra; se verificó avance del 40 %">'+
+    '<label for="n-a">Asunto</label><input type="text" id="n-a" maxlength="200" value="'+esc(e.a||'')+'" placeholder="Qué pasó y qué se verificó">'+
     '<label for="n-d">Detalle</label><textarea id="n-d" rows="8" class="txt">'+esc(e.d||'')+'</textarea></div>'+
     '<div class="edbar"><button class="btn" type="button" data-bsave>Guardar</button><button class="btn ghost" type="button" data-bback>Cancelar</button></div>'};
 const qInfo=()=>{if(!BF||BF.k!=='req')return;const c=curC(),e=BF.e,v=reqVence(e.f,e.pz),w=[];
@@ -2230,13 +2230,13 @@ const pFicha=p=>{const N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,ctr=p.ci
   const o=(L,v)=>L.map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('');
   return'<div class="pbar"><a class="btn ghost sm" href="#procesos">‹ Mis procesos</a><span class="psv" id="p-sv" role="status" aria-live="polite"></span></div>'+
   '<div class="panel"><h2>'+esc(pNom(p))+' '+stH(pEst(p))+'</h2>'+
-   '<div class="es-2"><div><label for="pf-num">Número del proceso</label><input type="text" id="pf-num" data-pf="num" value="'+esc(p.num||'')+'" placeholder="Ej.: SA-MC-012-2026" maxlength="60"></div>'+
-   '<div><label for="pf-ent">Entidad</label><input type="text" id="pf-ent" data-pf="ent" value="'+esc(p.ent||'')+'" placeholder="Ej.: Alcaldía de Inírida" maxlength="120"></div></div>'+
+   '<div class="es-2"><div><label for="pf-num">Número del proceso</label><input type="text" id="pf-num" data-pf="num" value="'+esc(p.num||'')+'" placeholder="Como aparece en SECOP" maxlength="60"></div>'+
+   '<div><label for="pf-ent">Entidad</label><input type="text" id="pf-ent" data-pf="ent" value="'+esc(p.ent||'')+'" placeholder="Nombre de la entidad" maxlength="120"></div></div>'+
    '<label for="pf-obj">Objeto</label><textarea id="pf-obj" data-pf="obj" rows="2" maxlength="600">'+esc(p.obj||'')+'</textarea>'+
    '<div class="es-2"><div><label for="pf-mod">Modalidad</label><select id="pf-mod" data-pf="mod"><option value="">Elija la modalidad</option>'+o(PMOD,p.mod)+'</select></div>'+
    '<div><label for="pf-val">Presupuesto oficial</label><input id="pf-val" data-pf="val" data-mon inputmode="numeric" value="'+esc(p.val||'')+'" placeholder="$0"></div></div>'+
    '<div class="es-2"><div><label for="pf-est">Estado</label><select id="pf-est" data-pf="est">'+o(PEST,p.est)+'</select></div>'+
-   '<div><label for="pf-url">Enlace en SECOP</label><input type="url" id="pf-url" data-pf="url" value="'+esc(p.url||'')+'" placeholder="https://community.secop.gov.co/…"></div></div>'+
+   '<div><label for="pf-url">Enlace en SECOP</label><input type="url" id="pf-url" data-pf="url" value="'+esc(p.url||'')+'" placeholder="Pegue aquí el enlace"></div></div>'+
    (url?'<div class="btns"><a class="btn ghost sm" href="'+esc(url)+'" target="_blank" rel="noopener">Abrir el proceso en SECOP</a></div>':'')+'</div>'+
   '<div class="panel"><h2>Cronograma</h2><p class="note" style="margin-top:0">Copie las fechas y horas del cronograma publicado en SECOP. La app le avisa en Inicio y puede enviarlas al calendario del celular. Marque cada etapa cuando se cumpla.</p>'+
    '<div class="phl">'+p.hit.map((H,i)=>pHitRow(p,H,i)).join('')+'</div><div class="btns"><button class="btn ghost sm" type="button" id="p-hadd">+ Otra fecha</button></div></div>'+
@@ -2320,6 +2320,7 @@ pfApply();
 /* ================= NAVEGACIÓN ================= */
 document.querySelectorAll('[data-hoy]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.hoy);i.value=toISO(today());i.dispatchEvent(new Event('input'))}));
 const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info'];
+let LASTH=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 const route=()=>{const h=location.hash.slice(1);
   if(h.startsWith('pagado')){const id=(/[?&]id=([\w-]+)/.exec(location.href)||[])[1]||'';history.replaceState(null,'',location.pathname+'#inicio');
     const a=document.querySelector('#pro-dlg .contact a');if(a)a.href=WA+encodeURIComponent('Hola, ya pagué SIS*P*SEC Pro por Wompi'+(id?' (referencia '+id+')':'')+'. Mi nombre para la licencia es: ');
@@ -2333,6 +2334,7 @@ const route=()=>{const h=location.hash.slice(1);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tm=$('t-mas');if(['contrato','entre','calendario','guia','info'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
+  if(h!==LASTH){LASTH=h;scrollTo(0,0)}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
 $('t-mas').addEventListener('click',()=>{try{mdlg.showModal()}catch(e){mdlg.setAttribute('open','')}});
