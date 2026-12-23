@@ -104,11 +104,14 @@ async function llamarClaude(env, mensaje, sistema = SISTEMA, esquema = ESQUEMA) 
     try { data = JSON.parse(txt); } catch (e) {}
     if (resp.status !== 200) {
       console.error('Claude API ' + resp.status + ': ' + txt.slice(0, 500));
-      return { ok: false, error: resp.status === 429 || resp.status === 529 ? 'ocupado' : 'api' };
+      if (resp.status === 429 || resp.status === 529) return { ok: false, error: 'ocupado' };
+      if (resp.status === 401 || resp.status === 403) return { ok: false, error: 'llave' };
+      if (/credit balance|billing|spend limit|usage limit/i.test(txt)) return { ok: false, error: 'saldo' };
+      return { ok: false, error: 'api', codigo: resp.status };
     }
     if (data.stop_reason === 'schema_enforcement_failed') continue;   // se reintenta una vez
     if (data.stop_reason === 'refusal') return { ok: false, error: 'rechazo' };
-    if (data.stop_reason === 'max_tokens') return { ok: false, error: 'api' };
+    if (data.stop_reason === 'max_tokens') return { ok: false, error: 'api', codigo: 'largo' };
     const texto = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
     try { return { ok: true, json: JSON.parse(texto) }; } catch (e) { continue; }
   }
