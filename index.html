@@ -612,6 +612,122 @@ details.as-legal summary .lnk{font-size:inherit;padding:0}
 #v-asesoria .as-opts select{border-radius:999px;min-height:32px;font-size:13px;padding:2px 28px 2px 10px}
 #v-asesoria.as-on .as-legal:not(.pide){background:none;border:0;padding:0 8px;font-size:12px;text-align:center}
 #v-asesoria.as-on .as-legal:not(.pide):not([open]) summary{-webkit-line-clamp:1;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ================= SISPSEC 2 · sistema de diseño =================
+   Una letra (Inter), superficies tonales sin bordes, un acento institucional,
+   escala de espacio 4-8-12-16-24-32-48 y de texto 12-14-16-20-24-32. */
+:root{--ds-bg:#F2F4F7;--ds-sf:#FFFFFF;--ds-sf2:#F7F8FA;--ds-ln:#E4E7EC;--ds-ln2:#D0D5DD;--ds-tx:#101828;--ds-mt:#475467;--ds-mt2:#636D7D;
+ --ds-ac:#0F4761;--ds-ach:#0B3A50;--ds-ton:#E3EEF4;--ds-tonh:#D3E4EE;--ds-r:16px;--ds-rc:12px}
+html body{background:var(--ds-bg);color:var(--ds-tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body .tm:not(.top .tm),body .big,body .figs b,body .gch h3,body .gch b,body h2.fy,body .res .big,body .stick .big{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.02em}
+body main h2,body main h3,body main h4{font-family:Inter,system-ui,sans-serif;color:var(--ds-tx)}
+body main .gch h3,body main details summary h3,body main summary{font-family:Inter,system-ui,sans-serif!important}
+/* superficies */
+body .panel,body .stick>.res,body .stick>.cals,body .stick>.leg,body .fine,body .seal,body .gch,body .kpi,body .ctab{background:var(--ds-sf);border:0;box-shadow:none;border-radius:var(--ds-r)}
+body .panel{padding:20px}
+body .panel+.panel,body .grid>.panel+.panel{margin-top:12px}
+body .panel h2{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:0 0 8px;line-height:1.3}
+body .panel h3,body h3.sh3{font-size:14px;font-weight:600;letter-spacing:0;color:var(--ds-mt);margin:24px 0 8px}
+body main>section>h2,body .as-bar b,body main section>.pgh,body #v-guia>h2,body #v-info h2[style]{font-size:24px!important;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+body .note,body .panel>p.note,body .panel .note{color:var(--ds-mt);font-size:14px;line-height:1.5}
+/* barra superior */
+body .top{background:var(--ds-sf);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 0 var(--ds-ln);min-height:56px;padding:6px 12px 6px 16px}
+body .top .owl{width:30px}
+body .top h1{font-size:18px}
+body .pill{font-size:10.5px;padding:4px 8px}
+body .pill2{min-width:40px;min-height:40px;border:0;background:var(--ds-sf2);border-radius:999px;font-size:13px}
+body .pill2:hover{background:var(--ds-ton)}
+/* barra inferior tipo Android */
+body .tabs{background:var(--ds-sf);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -1px 0 var(--ds-ln);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));align-items:start}
+body .tabs a,body .tabs button{font:500 12px/1.2 Inter,system-ui,sans-serif;color:var(--ds-mt);min-height:56px;gap:4px}
+body .tabs .pi{width:56px;height:32px;border-radius:999px}
+body .tabs .pi .ico{width:22px;height:22px}
+body .tabs [aria-current=page]{color:var(--ds-tx);font-weight:600}
+body .tabs [aria-current=page] .pi{background:var(--ds-ton);color:var(--ds-ac)}
+/* botones */
+body .btn{min-height:44px;border-radius:var(--ds-rc);background:var(--ds-ac);border:0;color:#fff;font-weight:600;font-size:15px;padding:10px 18px;box-shadow:none}
+body .btn:hover{background:var(--ds-ach)}
+body .btn.ghost{background:var(--ds-ton);color:var(--ds-ac);border:0}
+body .btn.ghost:hover{background:var(--ds-tonh)}
+body .btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+body .btn:active{transform:scale(.98)}
+body .btns{gap:8px}
+body .x2{border-radius:var(--ds-rc)}
+body .help{width:24px;height:24px;border:0;background:var(--ds-sf2);color:var(--ds-mt);font-size:12px;margin-left:8px;vertical-align:2px}
+body .help:hover{background:var(--ds-ton);color:var(--ds-ac)}
+body .hoy{font-weight:600;color:var(--ds-ac)}
+/* campos */
+body input[type=date],body input[type=number],body input[type=text],body input[type=email],body input[type=url],body input[type=search],body input[type=time],body select,body textarea{border:1px solid var(--ds-ln2);border-radius:var(--ds-rc);background:var(--ds-sf);min-height:48px;padding:10px 12px;font-size:16px;color:var(--ds-tx)}
+body input:focus-visible,body select:focus-visible,body textarea:focus-visible{border-color:var(--ds-ac);box-shadow:0 0 0 3px rgba(15,71,97,.16);outline:0}
+body label{font-size:14px;font-weight:500;color:var(--ds-tx)}
+body .seg{background:var(--ds-sf2);border:1px solid var(--ds-ln);border-radius:999px;padding:4px;gap:4px}
+body .seg button{border-radius:999px;min-height:40px;color:var(--ds-mt);font-weight:500}
+body .seg button[aria-pressed=true]{background:var(--ds-ac);color:#fff;box-shadow:none;font-weight:600}
+/* indicadores */
+body .kpis{gap:12px;margin:16px 0}
+body .kpi{padding:16px}
+body .kpi b{font-size:28px;font-weight:600}
+body .kpi b.dt{font-size:22px}
+body .kpi span{font-size:14px;color:var(--ds-mt);line-height:1.35}
+body .kpi small{font-size:12px;color:var(--ds-mt2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body .kpi:hover{box-shadow:none;background:var(--ds-sf2)}
+/* listas de accesos y contratos */
+body .quick a{border-radius:12px;padding:12px 8px}
+body .quick a+a{border-top:1px solid var(--ds-ln)}
+body .quick a .ic{background:var(--ds-ton);color:var(--ds-ac);border-radius:12px}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ds-ln);cursor:pointer}
+.clist li:last-child{border-bottom:0}
+.clist li:hover .cl-tx b{color:var(--ds-ac)}
+.clist .cl-ic{width:40px;height:40px;border-radius:12px;background:var(--ds-ton);color:var(--ds-ac);display:grid;place-items:center}
+.clist .cl-ic .ico{width:20px;height:20px}
+.clist .cl-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.clist .cl-tx b{font-weight:600;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clist .cl-tx small{color:var(--ds-mt);font-size:13px}
+@media(max-width:520px){.clist li{grid-template-columns:40px minmax(0,1fr)}.clist li>.sem{grid-column:2;justify-self:start}}
+/* tablas */
+body .ctab,body table.mini,body table.kv{font-size:14px}
+body th{font-size:12px;font-weight:600;color:var(--ds-mt);text-transform:none;letter-spacing:0}
+body td,body th{border-color:var(--ds-ln)}
+@media(max-width:640px){
+ body table.stack tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 0}
+ body table.stack td{display:block;padding:0;text-align:left}
+ body table.stack td::before{display:none}
+ body table.stack td:nth-child(1){font-weight:600;font-variant-numeric:tabular-nums}
+ body table.stack td:nth-child(2){color:var(--ds-mt);text-transform:capitalize}
+ body table.stack td:nth-child(n+3){grid-column:1/-1;color:var(--ds-tx)}
+}
+/* resultados */
+body .res .big,body .stick .big{color:var(--ds-ac);font-weight:700}
+body .figs div{border-left:0;background:var(--ds-sf2);border-radius:12px;padding:12px}
+body .figs b{font-size:22px;font-weight:600}
+/* alertas */
+body .alerts li{border-color:var(--ds-ln)}
+body .sem{font-weight:600}
+/* guía */
+body .gch{border:0}
+body .toc a{border-radius:999px;background:var(--ds-sf);border:0}
+/* inicio */
+body .hero h2{font-size:24px!important}
+/* escritorio */
+@media(min-width:900px){
+ body .side{background:var(--ds-sf);box-shadow:1px 0 0 var(--ds-ln)}
+ body .side a{border-radius:999px;font-weight:500}
+ body .side a[aria-current=page]{background:var(--ds-ton);color:var(--ds-ac);font-weight:600}
+ body .panel{padding:24px}
+}
+@media(max-width:899px){body main{padding-left:12px;padding-right:12px}body .panel{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){body .btn:active{transform:none}}
+
+body .dock{background:var(--ds-ac)}
+body .dock b{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+body .pcard{border:0;border-radius:var(--ds-r);background:var(--ds-sf)}
+body .gch{border-radius:var(--ds-r);margin-top:8px}
+body .gch>summary{font-family:Inter,system-ui,sans-serif!important;font-size:16px;font-weight:600;letter-spacing:-.01em;padding:14px 16px;line-height:1.35}
+body .gch>summary .n{width:28px;height:28px;font-size:13px;background:var(--ds-ton);color:var(--ds-ac)}
+body .figs.fin{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+body .figs.fin b{font-size:18px;overflow-wrap:anywhere}
+body #y-t{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -682,7 +798,7 @@ details.as-legal summary .lnk{font-size:inherit;padding:0}
   <a href="#inicio"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a>
   <a href="#plazo" class="only-ent"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></span>Plazos</a>
   <a href="#procesos" class="only-ofe"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg></span>Procesos</a>
-  <a href="#supervision" class="owlb"><span class="pi"><svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg></span>Contratos</a>
+  <a href="#supervision"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>Contratos</a>
   <a href="#asesoria"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>Asesoría</a>
   <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></span>Más</button>
 </nav>
@@ -974,7 +1090,7 @@ details.as-legal summary .lnk{font-size:inherit;padding:0}
     <div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <button class="btn ghost sm" type="button" id="y-prev" aria-label="Año anterior">‹</button>
-        <h2 id="y-t" style="font-size:32px"></h2>
+        <h2 id="y-t" style="font-size:20px"></h2>
         <button class="btn ghost sm" type="button" id="y-next" aria-label="Año siguiente">›</button>
       </div>
       <div class="figs" id="y-figs"></div>
@@ -1718,9 +1834,8 @@ const cStat=c=>{const C=cEnd(c),T=today(),rq=(c.bit||[]).filter(reqLate).length;
   const FS=finSt(finC(c));if(FS&&FS[0]==='r')return FS;
   if(d<0){const Q=liqC(c,C);return Q&&Q.sh?Q.sh:['g','Terminado']}if(d<=30)return['a',d===0?'Termina hoy':'Termina en '+pl(d,'día','días')];if(soon)return['a','Póliza vence pronto'];return['v','Al día']};
 /* lista */
-const sList=()=>DB.list.length?'<div class="scroll"><table class="ctab"><thead><tr><th>Contrato</th><th>Terminación</th><th>Estado</th></tr></thead><tbody>'+
-  DB.list.map(c=>{const C=cEnd(c);return'<tr data-sel="'+esc(c.id)+'" tabindex="0" role="link" aria-label="Ver ficha de '+esc(c.ref||'Contrato sin nombre')+'"><td><b>'+esc(c.ref||'Contrato sin nombre')+'</b>'+(c.ctr?'<small>'+esc(c.ctr)+'</small>':'')+'</td><td class="n">'+(C?fmt(C.end):'—')+'</td><td>'+stH(cStat(c))+'</td></tr>'}).join('')+
-  '</tbody></table></div><p class="note">Toque un contrato para ver su ficha completa.</p>'
+const sList=()=>DB.list.length?'<ul class="clist">'+
+  DB.list.map(c=>{const C=cEnd(c);return'<li data-sel="'+esc(c.id)+'" tabindex="0" role="link" aria-label="Ver ficha de '+esc(c.ref||'Contrato sin nombre')+'"><span class="cl-ic" aria-hidden="true"><svg class="ico"><use href="#i-filep"/></svg></span><span class="cl-tx"><b>'+esc(c.ref||'Contrato sin nombre')+'</b><small>'+[c.ctr?esc(c.ctr):'',C?'Termina el '+fmt(C.end):'Sin fechas'].filter(Boolean).join(' · ')+'</small></span>'+stH(cStat(c))+'</li>'}).join('')+'</ul>'
   :'<p class="note">Aún no hay contratos. Use “+ Nuevo contrato”, o calcule uno en <a href="#contrato">Hitos del contrato</a> y pulse “Guardar en Mis contratos”.</p>';
 /* ficha (solo lectura) */
 const secUrl=u=>{u=String(u||'').trim();return /^https:\/\/([\w-]+\.)*(colombiacompra\.gov\.co|secop\.gov\.co)\//i.test(u)?u:''};
@@ -1804,8 +1919,8 @@ $('s-fic').addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.data
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const blankK=()=>({ini:'',ref:'',a:'',m:'',d:'',t:'c',r:false,ev:[]});
 const goSel=id=>{location.hash='#supervision/'+encodeURIComponent(id)};
-$('s-list').addEventListener('click',e=>{const r=e.target.closest('tr[data-sel]');if(r)goSel(r.dataset.sel)});
-$('s-list').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-sel]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goSel(r.dataset.sel)}});
+$('s-list').addEventListener('click',e=>{const r=e.target.closest('[data-sel]');if(r)goSel(r.dataset.sel)});
+$('s-list').addEventListener('keydown',e=>{const r=e.target.closest('[data-sel]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goSel(r.dataset.sel)}});
 $('s-fic').addEventListener('input',e=>{if(!ED)return;const t=e.target;ED.d=true;
   if(t.dataset.cf){ED.c[t.dataset.cf]=t.type==='checkbox'?t.checked:t.dataset.money!==undefined?String(mny(t.value)||''):t.value;if(t.dataset.cf==='vi')finSum();return}
   if(t.dataset.l){const m=(ED.c[t.dataset.l]||[])[+t.dataset.i];if(!m)return;m[t.dataset.f]=t.dataset.money!==undefined?String(mny(t.value)||''):t.value;finSum();return}
