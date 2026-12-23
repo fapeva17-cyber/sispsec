@@ -728,6 +728,112 @@ body .gch>summary .n{width:28px;height:28px;font-size:13px;background:var(--ds-t
 body .figs.fin{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 body .figs.fin b{font-size:18px;overflow-wrap:anywhere}
 body #y-t{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.01em}
+
+/* ================= Estilo Lex =================
+   Misma familia visual de Lex (Manuales GABS): letra del sistema en negrilla,
+   fondo celeste, tarjetas blancas redondeadas con sombra suave, accesos de colores
+   y el búho amarillo al centro de la barra inferior. */
+:root{--lx-navy:#0F4761;--lx-teal:#139A8E;--lx-green:#2BB673;--lx-yel:#F7B733;--lx-ink:#1B2430;--lx-mut:#5B6675;--lx-ln:#E3EAF0;--lx-soft:#EEF2F6;
+ --ds-ac:#0F4761;--ds-tx:#1B2430;--ds-mt:#5B6675;--ds-ln:#E8EDF2;--ds-ton:#EEF2F6;--ds-tonh:#E2E9F0;--ds-sf2:#F4F7FA}
+html{background:linear-gradient(180deg,#DFF3FF 0%,#F6FBFF 40%,#fff 100%) fixed;min-height:100%}
+html body{background:transparent;color:var(--lx-ink)}
+html body,body *:not(svg):not(svg *){font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif!important}
+body textarea:not(.txt){font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif!important}
+/* barra superior */
+body .top{background:rgba(232,246,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none;min-height:60px}
+body .top h1,body .top h1 .tm{font-weight:800;color:var(--lx-navy);letter-spacing:-.01em}
+body .pill2{background:#fff;box-shadow:0 2px 6px #0001;color:var(--lx-navy);font-weight:700;border-radius:999px}
+body .pill{border-radius:999px;font-weight:700}
+/* tarjetas */
+body .panel,body .stick>.res,body .stick>.cals,body .stick>.leg,body .fine,body .seal,body .gch,body .kpi,body .pcard{background:#fff;border:0;border-radius:22px;box-shadow:0 8px 24px #0F476118}
+body .panel{padding:18px}
+body .panel h2{font-size:19px;font-weight:800;color:var(--lx-navy);letter-spacing:-.01em}
+body .panel h3,body h3.sh3{font-size:14px;font-weight:800;color:var(--lx-navy)}
+body main>section>h2,body #v-guia>h2,body .as-bar b{color:var(--lx-navy);font-weight:800!important}
+body h2,body h3{font-weight:800}
+body .note,body .panel .note{color:var(--lx-mut)}
+/* botones */
+body .btn{border-radius:16px;font-weight:800;font-size:14.5px;background:var(--lx-navy);box-shadow:0 4px 12px #0F476130}
+body .btn:hover{background:#0B3A50}
+body .btn.ghost{background:#fff;color:var(--lx-navy);box-shadow:0 2px 6px #0F476118;border:2px solid var(--lx-ln)}
+body .btn.ghost:hover{background:var(--lx-soft)}
+body .btn.sm{border-radius:14px}
+body .lnk{color:var(--lx-teal);font-weight:700}
+body .help{background:#fff;color:var(--lx-navy);box-shadow:0 2px 6px #0001;font-weight:800}
+body .hoy{color:var(--lx-teal);font-weight:800}
+/* campos */
+body input[type=date],body input[type=number],body input[type=text],body input[type=email],body input[type=url],body input[type=search],body input[type=time],body select,body textarea{border:2px solid var(--lx-ln);border-radius:14px;background:#fff;font-size:15px}
+body input:focus-visible,body select:focus-visible,body textarea:focus-visible{border-color:var(--lx-teal);box-shadow:none}
+body label{font-weight:700;color:var(--lx-ink)}
+body .chk input[type=checkbox]{accent-color:var(--lx-teal)}
+body .seg{background:#E8EEF4;border:0;border-radius:14px;padding:4px}
+body .seg button{border-radius:11px;font-weight:700;color:var(--lx-mut)}
+body .seg button[aria-pressed=true]{background:#fff;color:var(--lx-navy);box-shadow:0 2px 6px #0002;font-weight:800}
+/* inicio: búho con globo de diálogo */
+body .hero{display:flex;flex-direction:row-reverse;align-items:flex-end;gap:10px;background:none;box-shadow:none;padding:8px 4px 0;margin:0}
+body .hero .owl{display:block!important;width:96px;flex:none;filter:drop-shadow(0 6px 10px #0F476122)}
+body .hero>div{flex:1;background:#fff;border-radius:20px 20px 20px 4px;padding:12px 14px;box-shadow:0 4px 14px #0F476122;margin-bottom:28px}
+body .hero .hi{margin:0;color:#E07A00;font-weight:800;font-size:14px}
+body .hero h2{font-size:18px!important;line-height:1.3;color:var(--lx-ink);margin:2px 0;font-weight:800}
+body .hero p:not(.hi){font-size:13px;color:var(--lx-mut);margin:0}
+/* indicadores */
+body .kpi b{color:var(--lx-navy);font-weight:800}
+body .kpi span{color:var(--lx-ink);font-weight:600}
+/* accesos rápidos: tarjetas de colores */
+body .qpanel{background:none;box-shadow:none;padding:0}
+body .qpanel h2{padding:0 4px}
+body .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body .quick a{border:0!important;border-radius:22px;padding:12px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 6px 14px #0002;text-decoration:none;transition:transform .15s}
+body .quick a:active{transform:scale(.96)}
+body .quick a::after{display:none!important}
+body .quick a .ic{font-size:30px;background:#ffffff33!important;width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff}
+body .quick a b{font-size:14.5px;line-height:1.2;color:#fff;font-weight:800}
+body .quick a small{color:#ffffffd9;font-size:12px;line-height:1.3}
+body .quick a[hidden],body.pf-ofe .quick a.only-ent,body:not(.pf-ofe) .quick a.only-ofe{display:none}
+body .quick .c1{background:linear-gradient(135deg,#FF8A3D,#FF5E62)}
+body .quick .c2{background:linear-gradient(135deg,#2BB673,#139A8E)}
+body .quick .c3{background:linear-gradient(135deg,#4A7BF7,#2F4FD8)}
+body .quick .c4{background:linear-gradient(135deg,#B05CF0,#7B3FE4)}
+body .quick .c5{background:linear-gradient(135deg,#F7B733,#F08A00)}
+@media(max-width:899px){body .igrid{display:flex;flex-direction:column}body .igrid>.qpanel{order:-1;margin:0 0 12px}}
+/* listas */
+.clist .cl-ic{background:var(--lx-soft);font-size:20px}
+.clist .cl-tx b{font-weight:800}
+body .alerts li{border-color:var(--lx-ln)}
+body th{color:var(--lx-mut);font-weight:700}
+body .toc a{background:#fff;box-shadow:0 2px 6px #0001;font-weight:700;color:var(--lx-navy)}
+body .gch>summary{font-weight:800!important;color:var(--lx-ink)}
+body .gch>summary .n{background:var(--lx-navy);color:#fff}
+body .figs div{background:var(--lx-soft);border-radius:16px}
+body .figs b{color:var(--lx-navy);font-weight:800}
+body .res .big,body .stick .big{color:var(--lx-navy);font-weight:800}
+body .dock{background:var(--lx-navy);border-radius:18px 18px 0 0}
+/* asesoría: globos como Lex */
+#v-asesoria .as-msg.bot{background:#fff;border-radius:20px 20px 20px 4px;padding:14px 16px 14px 56px;max-width:100%;box-shadow:0 4px 14px #0F476122}
+#v-asesoria .as-msg.bot::before{left:14px;top:14px;background-color:var(--lx-yel)}
+#v-asesoria .as-bar{background:none!important}
+#v-asesoria .as-msg.me{background:var(--lx-navy)!important;color:#fff!important;border-radius:20px 20px 4px 20px;box-shadow:0 4px 12px #0F476130}
+#v-asesoria .as-msg.me *{color:#fff!important}
+body .qpanel{margin-inline:0!important}
+body .qpanel .quick{margin:0!important;padding:0!important}
+#v-asesoria .as-log{padding-left:2px;overflow:visible}
+/* barra inferior: emojis y búho amarillo */
+body .tabs{background:#fff;box-shadow:0 -3px 12px #0001;min-height:74px;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));align-items:center}
+body .tabs a,body .tabs button{font-size:11px;font-weight:700;color:#7A8696;min-height:56px;gap:2px;justify-content:center}
+body .tabs .pi{width:auto;height:auto;background:none!important;border-radius:0}
+body .tabs .pi.em{font-size:22px;line-height:1.1;transition:transform .2s;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important}
+body .tabs [aria-current=page]{color:var(--lx-navy);font-weight:800}
+body .tabs [aria-current=page] .pi.em{transform:translateY(-3px) scale(1.15)}
+body .tabs .owlb .pi{width:60px!important;height:60px!important;margin-top:-30px;border-radius:50%;background:var(--lx-yel)!important;box-shadow:0 6px 14px #F7B73388!important;display:grid;place-items:center}
+body .tabs .owlb .pi .owl{width:38px;filter:none}
+body .tabs .owlb .olbl{font-size:11px}
+body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--lx-navy)!important}
+@media(min-width:900px){
+ body .side{background:rgba(255,255,255,.75);box-shadow:none}
+ body .side a{font-weight:700;color:var(--lx-ink)}
+ body .side a[aria-current=page]{background:#fff;color:var(--lx-navy);box-shadow:0 2px 8px #0F476118}
+ body .quick{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -795,12 +901,12 @@ body #y-t{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.01em
   <div class="tools"><button class="pill2" type="button" id="letra" title="Tamaño de la letra" aria-label="Cambiar el tamaño de la letra">A+</button><button class="inst" type="button" id="inst" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Instalar</button></div>
 </header>
 <nav class="tabs" aria-label="Menú principal">
-  <a href="#inicio"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span>Inicio</a>
-  <a href="#plazo" class="only-ent"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></span>Plazos</a>
-  <a href="#procesos" class="only-ofe"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg></span>Procesos</a>
-  <a href="#supervision"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>Contratos</a>
-  <a href="#asesoria"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>Asesoría</a>
-  <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></span>Más</button>
+  <a href="#inicio"><span class="pi em" aria-hidden="true">🏠</span>Inicio</a>
+  <a href="#plazo" class="only-ent"><span class="pi em" aria-hidden="true">⏱️</span>Plazos</a>
+  <a href="#procesos" class="only-ofe"><span class="pi em" aria-hidden="true">💼</span>Procesos</a>
+  <a href="#asesoria" class="owlb" aria-label="Asesoría"><span class="pi"><svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg></span><span class="olbl">Asesoría</span></a>
+  <a href="#supervision"><span class="pi em" aria-hidden="true">📁</span>Contratos</a>
+  <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi em" aria-hidden="true">🧰</span>Más</button>
 </nav>
 <dialog id="mas-dlg" aria-label="Más secciones"><div class="in">
   <h2>Más herramientas</h2>
@@ -844,13 +950,13 @@ body #y-t{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.01em
   <div class="kpis" id="i-kpi"></div>
   <div class="igrid">
     <div class="panel"><h2>Atención ahora</h2><ul class="alerts" id="i-alerts"></ul><div class="btns"><a class="btn ghost sm only-ofe" href="#procesos">Ver mis procesos</a><a class="btn ghost sm" href="#supervision">Ver mis contratos</a></div></div>
-    <div class="panel"><h2>Accesos rápidos</h2>
+    <div class="panel qpanel"><h2>Accesos rápidos</h2>
       <div class="quick">
-        <a href="#plazo"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></span><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
-        <a href="#procesos" id="i-newp" class="only-ofe"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg></span><b>Nuevo proceso</b><small>Cierre, documentos y subsanación</small></a>
-        <a href="#contrato" class="only-ent"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
-        <a href="#supervision" id="i-new"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-filep"/></svg></span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
-        <a href="#asesoria"><span class="ic" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Preguntar al asesor</b><small>Guías, conceptos CCE y normas</small></a>
+        <a href="#plazo" class="c3"><span class="ic" aria-hidden="true">⏱️</span><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
+        <a href="#procesos" id="i-newp" class="only-ofe c1"><span class="ic" aria-hidden="true">💼</span><b>Nuevo proceso</b><small>Cierre, documentos y subsanación</small></a>
+        <a href="#contrato" class="only-ent c4"><span class="ic" aria-hidden="true">🚩</span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
+        <a href="#supervision" id="i-new" class="c2"><span class="ic" aria-hidden="true">📄</span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
+        <a href="#asesoria" class="c5"><span class="ic" aria-hidden="true">🦉</span><b>Preguntar al asesor</b><small>Guías, conceptos CCE y normas</small></a>
       </div>
     </div>
   </div>
