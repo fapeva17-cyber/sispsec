@@ -848,6 +848,11 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
 .fbar,.pbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
 </style>
+<script>
+/* PostHog: medición anónima de uso (sin autocaptura de clics ni grabación de sesiones) */
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id alias set_config startSessionRecording stopSessionRecording captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https://us.i.posthog.com',defaults:'2026-08-30',person_profiles:'identified_only',autocapture:false,disable_session_recording:true,capture_dead_clicks:false,disable_surveys:true});
+</script>
 </head>
 <body>
 <header class="top">
@@ -1500,6 +1505,7 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
           <p><b>2. Datos que quedan solo en su equipo.</b> Contratos, procesos, pólizas, pagos, bitácoras, notas, datos del firmante de los escritos, historial de la Asesoría y perfil de uso se guardan en el almacenamiento de su navegador. El titular no los recibe ni los almacena.</p>
           <p><b>3. Datos que se tratan en línea y para qué.</b> Solo cuando usted usa la Asesoría o pide redactar un escrito, se envían al servidor de SIS*P*SEC: el texto de su pregunta o de su caso, los datos del contrato o proceso que usted decida relacionar, los apartes de las fuentes consultadas, su código de licencia y un identificador aleatorio del equipo. Se usan para generar la respuesta y para controlar el número de consultas diarias. Al activar o liberar una licencia se envía el código de licencia. Los datos de pago los recibe directamente Wompi, no el titular.</p>
           <p><b>4. Encargados y transferencia internacional.</b> El servidor funciona en Cloudflare y las respuestas se generan con la inteligencia artificial de Anthropic (Claude). Ambos proveedores procesan la información en servidores fuera de Colombia, principalmente en Estados Unidos, bajo sus propias condiciones de seguridad y privacidad. Al usar la Asesoría usted autoriza esta transmisión. Las fuentes tipográficas de la app se cargan desde Google Fonts.</p>
+          <p><b>4A. Medición de uso.</b> Para saber cómo se usa y mejorar la app se envían a PostHog (EE. UU.) datos estadísticos anónimos: pantallas que se abren, acciones como crear un contrato, generar un PDF o hacer una consulta, el tipo de equipo y navegador, el país y un identificador aleatorio. No se envían nombres, textos de contratos, procesos ni consultas, y no se graban sesiones.</p>
           <p><b>5. Conservación.</b> El titular no guarda el contenido de las preguntas ni de las respuestas. Los contadores de consultas se borran automáticamente a los 2 días. Los registros técnicos del servidor y los que conservan los proveedores se mantienen por los plazos limitados que fijan sus políticas.</p>
           <p><b>6. Recomendación.</b> No incluya en sus consultas datos sensibles ni datos personales de terceros que no sean necesarios. Para la mayoría de las preguntas basta con describir la situación sin nombres ni números de identificación.</p>
           <p><b>7. Sus derechos.</b> Como titular de los datos puede conocerlos, actualizarlos, rectificarlos y suprimirlos; solicitar prueba de la autorización; ser informado sobre su uso; revocar la autorización; y presentar quejas ante la Superintendencia de Industria y Comercio.</p>
@@ -1510,7 +1516,7 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión 1.9 · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión 1.9.1 · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -1665,7 +1671,7 @@ const svgPNG=(svg,w,h,sc)=>new Promise((ok,no)=>{const im=new Image();im.onload=
 const pdfSave=async(rep,btn)=>{if(!PRO)return proAsk('El informe en PDF es una función Pro.');const say=sayer(btn);
   if(!rep||!window.jspdf)return say('Sin datos para el PDF');
   let blob;try{if(rep.tl){const T=tlSVG(rep.tl,760);const c=await svgPNG(T.svg,T.w,T.h,2);rep.img={data:c.toDataURL('image/png'),w:T.w,h:T.h}}}catch(e){rep.img=null}
-  try{blob=new Blob([mkPDF(rep)],{type:'application/pdf'})}catch(e){return say('No se pudo generar el PDF')}
+  try{blob=new Blob([mkPDF(rep)],{type:'application/pdf'})}catch(e){return say('No se pudo generar el PDF')}ph('pdf_generado',{tipo:rep.t})
   return saveBlob(blob,rep.f+'.pdf',say)};
 /* ================= CALCULAR PLAZO ================= */
 let cTxt='';
@@ -1886,7 +1892,7 @@ const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl
   try{kRun()}catch(e){}try{sRun()}catch(e){}try{if(!$('v-inicio').hidden)iRun()}catch(e){}};
 const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';
   if(API){const a=await apiCall('/activar',r.code);if(!a)return'net';if(!a.ok)return a.razon==='limite'?'lim':'bad'}
-  LIC=r.p;LEXP=null;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();return'ok'};
+  LIC=r.p;LEXP=null;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();ph('licencia_activada');return'ok'};
 const LMSG={ok:'<div class="warn" style="background:#dcfce7;color:#15803d">Licencia activada ✓ Gracias por su compra.</div>',bad:'<div class="err">El código no es válido. Cópielo completo, tal como se lo enviamos.</div>',exp:'<div class="err">Este código ya venció. Elija un plan arriba para renovarlo.</div>',
   lim:'<div class="err">Este código ya está activo en '+MAXEQ+' equipos, el máximo permitido. En uno de ellos vaya a Información › “Quitar licencia de este equipo” y vuelva a intentarlo aquí. Si ya no tiene ese equipo, escríbanos por WhatsApp.</div>',
   net:'<div class="err">Para activar el código por primera vez necesita conexión a internet. Conéctese e inténtelo de nuevo; después la app funciona sin internet.</div>'};
@@ -2061,7 +2067,7 @@ const edStart=(c,isNew)=>{if(!PRO)return proAsk('La supervisión de contratos es
   CALC=K;ED={c:JSON.parse(JSON.stringify(c)),isNew,d:false,h:location.hash||'#supervision'};
   K=Object.assign(blankK(),JSON.parse(JSON.stringify(c.k||{})));K.ref=c.ref||'';document.body.classList.add('ked');sRun();scrollTo(0,0)};
 const edEnd=(save,nav)=>{if(!ED)return;const c=ED.c;
-  if(save){c.k=kCopy(K);c.k.ref=c.ref||'';if(ED.isNew)DB.list.unshift(c);else{const i=DB.list.findIndex(x=>x.id===c.id);if(i>=0)DB.list[i]=c;else DB.list.unshift(c)}dbSave();SEL=c.id}
+  if(save){c.k=kCopy(K);c.k.ref=c.ref||'';if(ED.isNew){DB.list.unshift(c);ph('contrato_creado')}else{const i=DB.list.findIndex(x=>x.id===c.id);if(i>=0)DB.list[i]=c;else DB.list.unshift(c)}dbSave();SEL=c.id}
   else if(ED.isNew)SEL=null;
   kedHome();K=CALC;CALC=null;ED=null;document.body.classList.remove('ked');kForm();kRun();
   if(nav!==false){const h=SEL?'#supervision/'+encodeURIComponent(SEL):'#supervision';if(location.hash!==h)location.hash=h;else sRun();scrollTo(0,0)}};
@@ -2316,7 +2322,7 @@ const pSaved=()=>{const e=$('p-sv');if(!e)return;e.textContent='Guardado ✓';cl
 const pTouch=p=>{p.u=Date.now();pSave();pSaved()};
 const pNew=()=>{if(!PRO)return proAsk('El control de procesos de selección es una función Pro.');
   const p={id:newId(),num:'',ent:'',obj:'',mod:'',val:'',est:'prep',url:'',not:'',hit:PHIT.map(([k,n])=>({k,n,f:'',h:'',ok:false})),docs:pDocs(''),u:Date.now()};
-  PDB.list.push(p);pSave();location.hash='#procesos/'+encodeURIComponent(p.id);setTimeout(()=>{const n=$('pf-num');if(n)n.focus()},60)};
+  PDB.list.push(p);ph('proceso_creado');pSave();location.hash='#procesos/'+encodeURIComponent(p.id);setTimeout(()=>{const n=$('pf-num');if(n)n.focus()},60)};
 $('p-new').addEventListener('click',pNew);
 $('i-newp').addEventListener('click',e=>{e.preventDefault();pNew()});
 $('p-list').addEventListener('click',()=>{});
@@ -2389,9 +2395,11 @@ const route=async()=>{const h=location.hash.slice(1);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tm=$('t-mas');if(['contrato','entre','calendario','guia','info'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
-  if(h!==LASTH){LASTH=h;scrollTo(0,0)}
+  if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:typeof LIC!=='undefined'&&LIC?'pro':'prueba',version:'1.9.1'},o||{}))}catch(_){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:/GPjZig/.test(a.href)?'anual':'mensual'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;
   const fin=v=>{o.onclick=n.onclick=d.oncancel=null;if(d.open)d.close();res(v)};o.onclick=()=>fin(true);n.onclick=()=>fin(false);d.oncancel=e=>{e.preventDefault();fin(false)};
@@ -2456,7 +2464,7 @@ const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;if(!asAc
     try{r=await(await fetch(ASESOR_API+'/asesorar',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
       body:JSON.stringify({pregunta:q,apartes:ap,code:LIC?lic:'',dev:devId(),contexto:asCtx($('as-ctr').value)})})).json()}finally{clearTimeout(tm)}
     if(!r||!r.ok)m={r:'bot',e:1,t:esc((AS_ERR[r&&r.error]||'No pude obtener respuesta. Intente de nuevo.')+(r&&r.codigo?' (código '+r.codigo+')':''))};
-    else{const cs=DB.list.find(x=>x.id===$('as-ctr').value);m={r:'bot',t:r.respuesta,f:r.fuentes||[],q,d:toISO(today()),c:cs?(cs.ref||'Contrato sin nombre'):pSelNom($('as-ctr').value)};if(!r.encontrado)m.n='No encontré una respuesta clara en las fuentes de SIS*P*SEC.'}
+    else{const cs=DB.list.find(x=>x.id===$('as-ctr').value);ph('asesor_pregunta',{relacionada:!!$('as-ctr').value});m={r:'bot',t:r.respuesta,f:r.fuentes||[],q,d:toISO(today()),c:cs?(cs.ref||'Contrato sin nombre'):pSelNom($('as-ctr').value)};if(!r.encontrado)m.n='No encontré una respuesta clara en las fuentes de SIS*P*SEC.'}
     if(r&&r.tope)asCupo(r.usadas,r.tope);if(r&&r.error==='limite')asCupo(r.tope,r.tope);
   }catch(e){m={r:'bot',e:1,t:esc(e&&e.message==='kb'?'No pude cargar la biblioteca de guías y conceptos. Revise su conexión.':AS_ERR.red)}}
   const h2=asHist();h2.push(m);asSaveH(h2);ASBUSY=false;$('as-send').disabled=false;asPintar();
@@ -2536,7 +2544,7 @@ $('es-go').addEventListener('click',async()=>{const caso=$('es-caso').value.trim
     if(!r||!r.ok){msg.className='es-msg err';msg.textContent=AS_ERR[r&&r.error]||'No pude redactar el escrito. Intente de nuevo.';if(r&&r.tope)asCupo(r.error==='limite'?r.tope:r.usadas,r.tope);return}
     if(r.tope)asCupo(r.usadas,r.tope);
     $('es-txt').value=esArmar(r);const F=$('es-faltan'),fl=(r.faltan||[]);F.hidden=!fl.length;F.innerHTML=fl.length?'<b>Complete antes de enviar:</b><ul>'+fl.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
-    ESD.asunto=r.asunto||ES_TIPO[$('es-tipo').value];$('es-p1').hidden=true;$('es-p2').hidden=false;$('es-msg2').textContent='';$('es-txt').focus();$('es-txt').setSelectionRange(0,0);$('es-txt').scrollTop=0;
+    ph('escrito_generado',{tipo:$('es-tipo').value});ESD.asunto=r.asunto||ES_TIPO[$('es-tipo').value];$('es-p1').hidden=true;$('es-p2').hidden=false;$('es-msg2').textContent='';$('es-txt').focus();$('es-txt').setSelectionRange(0,0);$('es-txt').scrollTop=0;
   }catch(e){msg.className='es-msg err';msg.textContent=AS_ERR.red}finally{b.disabled=false}});
 $('es-back').addEventListener('click',()=>{$('es-p2').hidden=true;$('es-p1').hidden=false});
 const esPDF=()=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),W=215.9,M=25,TW=W-2*M;let y=28;
@@ -2568,7 +2576,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.add
 let instEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('inst').hidden=true});
-window.addEventListener('appinstalled',()=>{$('inst').hidden=true});
+window.addEventListener('appinstalled',()=>{$('inst').hidden=true;ph('app_instalada')});
 }
 
 /* ---- letra grande (A+) ---- */
