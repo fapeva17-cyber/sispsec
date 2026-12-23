@@ -847,6 +847,33 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
 
 .fbar,.pbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
+/* ===== Pulido 1.10: jerarquía, lectura y formularios ===== */
+body .alerts li.alg{text-transform:none;letter-spacing:0;font-size:14px;font-weight:800;padding:18px 0 4px}
+body .alerts li.alg small{font-size:12px}
+body .pill{text-transform:none;letter-spacing:0;font-size:12px}
+body table th{text-transform:none!important;letter-spacing:0!important;font-size:13px}
+body .alerts li.ali .alt b{display:block;font-weight:700;color:var(--lx-ink,#1B2A38);line-height:1.4}
+body .alerts li.ali .alt small{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--lx-mut,#5B6B79)}
+@media(max-width:640px){
+ body .alerts li.ali{grid-template-columns:auto minmax(0,1fr);gap:6px 10px;padding:12px 0}
+ body .alerts li.ali>.sem{grid-column:1;grid-row:1;justify-self:start}
+ body .alerts li.ali .ald{grid-column:2;grid-row:1;align-self:center;text-align:right;font-size:13.5px;font-weight:700;color:var(--lx-navy,#0F4761)}
+ body .alerts li.ali .alt{grid-column:1/-1;grid-row:2}
+ body .kpis{gap:10px}
+ body .kpi{min-height:0;padding:14px 16px}
+ body .kpi b{font-size:26px;line-height:1.1}
+ body .kpi b.dt{font-size:20px}
+}
+@media(max-width:520px){
+ body .row:not(:has(input[type=number])){grid-template-columns:minmax(0,1fr)}
+ body .row:has(input[type=number]){grid-template-columns:1fr 1fr}
+}
+body .row>label,body .row>div{display:flex;flex-direction:column;justify-content:flex-end}
+body input,body select,body textarea{font-size:16px}
+body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #139A8E;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){body *{transition:none!important;animation:none!important}}
+@media(min-width:641px){body .alerts li.ali{grid-template-columns:150px minmax(0,1fr) auto}}
+body .pgr{text-transform:none!important;letter-spacing:0!important;font-size:15px;font-weight:800;color:var(--lx-navy,#0F4761)}
 </style>
 <script>
 /* PostHog: medición anónima de uso (sin autocaptura de clics ni grabación de sesiones) */
@@ -1237,7 +1264,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
   <details class="gch" id="g-inicio"><summary><span class="n">1</span>Empezar: instalar y activar</summary><div class="gb">
    <ol class="steps">
     <li><b>Instale la app.</b> En Android abra la dirección en Chrome y toque “Instalar app” arriba (o el menú ⋮ › “Instalar aplicación”). En iPhone abra la dirección en <b>Safari</b>, toque Compartir (el cuadro con la flecha) › “Agregar a pantalla de inicio” › Agregar. Aparece el ícono del escudo con el búho.</li>
-    <li><b>Prueba gratuita.</b> Durante 7 días puede usar todo. Arriba, junto al nombre, la etiqueta dice “PRUEBA · N días”.</li>
+    <li><b>Prueba gratuita.</b> Durante 7 días puede usar todo. Arriba, junto al nombre, la etiqueta dice “Prueba · N días”.</li>
     <li><b>Active su licencia.</b> Después de comprar recibirá un mensaje con un enlace y un código. Toque el enlace desde el equipo donde usa la app y la licencia se activa sola. Si no, vaya a <b>Información › Activar o comprar Pro</b>, pegue el código completo (empieza por <code>SPS1-</code>) y pulse <b>Activar</b>.</li>
     <li><b>En iPhone</b>, la app instalada guarda sus datos aparte de Safari. Active la licencia <b>dentro de la app instalada</b>: ábrala desde el ícono, vaya a Información › Activar y pegue el código. Si toca el enlace, se abre en Safari y la licencia queda solo allí.</li>
     <li>La etiqueta cambia a <b>“LICENCIA ✓”</b>. Desde ese momento no necesita internet para usarla. Cada código sirve en <b>2 equipos</b>.</li>
@@ -1516,7 +1543,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión 1.9.2 · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión 1.10 · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -1879,7 +1906,7 @@ const licCheck=async code=>{try{code=String(code||'').replace(/\s+/g,'');const m
   const p=JSON.parse(new TextDecoder().decode(b64d(m[1])));const x=fromISO(p.x||'');return{p,code,exp:x!==null&&x<today()}}catch(e){return null}};
 const trialLeft=()=>{let t0=null;try{t0=fromISO(localStorage.getItem(KEY+'-t0')||'')}catch(e){}if(t0===null||t0>today()){t0=today();try{localStorage.setItem(KEY+'-t0',toISO(t0))}catch(e){}}return Math.max(0,PRUEBA-(today()-t0))};
 const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl>0);document.body.classList.toggle('pro',PRO);
-  const pill=$('pro-pill');pill.classList.toggle('ok',!!LIC);pill.textContent=LIC?'LICENCIA ✓':pago?(tl>0?'PRUEBA · '+pl(tl,'día','días'):'SIN LICENCIA'):'GRATIS';pill.classList.toggle('on',!!LIC);
+  const pill=$('pro-pill');pill.classList.toggle('ok',!!LIC);pill.textContent=LIC?'LICENCIA ✓':pago?(tl>0?'Prueba · '+pl(tl,'día','días'):'SIN LICENCIA'):'GRATIS';pill.classList.toggle('on',!!LIC);
   $('gate').hidden=!(pago&&!PRO);
   const x=LIC&&fromISO(LIC.x||''),xe=LEXP&&fromISO(LEXP.x||'');
   $('gate-t').textContent=xe?'Su licencia venció el '+fmt(xe)+'. Renuévela para seguir usando la aplicación; sus datos siguen guardados.':'Su prueba gratuita terminó. Para seguir usando la aplicación, active su licencia.';
@@ -1975,8 +2002,9 @@ let ALG=0;
 const alertsHTML=(S,n)=>{if(!S.length)return alEmpty();const T=today(),k=n||3,G=[['r','Urgente',[]],['a','Esta semana',[]],['v','Próximos',[]]];
   S.forEach(a=>{const d=a[0]-T;G[a[2]||d<=2?0:d<=7?1:2][2].push(a)});
   return G.filter(g=>g[2].length).map(g=>{const id='alg'+(++ALG);
-    return'<li class="alg '+g[0]+'"><span>'+g[1]+'</span><small>'+g[2].length+'</small></li>'+g[2].map((a,i)=>'<li class="ali'+(i>=k?' alx':'')+'" data-g="'+id+'"'+(i>=k?' hidden':'')+'>'+(a[2]?'<span class="sem r">Acción</span>':semH(a[0]))+'<span class="alt">'+esc(a[1])+'</span><span class="ald">'+(a[2]?'':fmt(a[0]))+'</span></li>').join('')+
+    return'<li class="alg '+g[0]+'"><span>'+g[1]+'</span><small>'+g[2].length+'</small></li>'+g[2].map((a,i)=>'<li class="ali'+(i>=k?' alx':'')+'" data-g="'+id+'"'+(i>=k?' hidden':'')+'>'+(a[2]?'<span class="sem r">Acción</span>':semH(a[0]))+altH(a[1])+'<span class="ald">'+(a[2]?'':fmt(a[0]))+'</span></li>').join('')+
       (g[2].length>k?'<li class="alm"><button class="lnk" type="button" data-almore="'+id+'">Ver '+(g[2].length-k)+' más</button></li>':'')}).join('')};
+const altH=t=>{t=String(t||'');const i=t.indexOf(' · ');return'<span class="alt">'+(i<0?esc(t):'<b>'+esc(t.slice(0,i))+'</b><small>'+esc(t.slice(i+3))+'</small>')+'</span>'};
 const alEmpty=()=>'<li><span class="note" style="margin:0">'+(DB.list.length||PDB.list.length?'Nada vence en los próximos 45 días.':PF==='ofe'?'Aún no hay procesos ni contratos guardados.':'Aún no hay contratos guardados.')+'</span></li>';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-almore]');if(!b)return;document.querySelectorAll('[data-g="'+b.dataset.almore+'"]').forEach(l=>l.hidden=false);b.parentElement.remove()});
 /* pantalla de Inicio: saludo y resumen */
@@ -2288,7 +2316,7 @@ const pHitRow=(p,H,i)=>{const d=fromISO(H.f),T=today(),md=PMOD.find(m=>m[0]===p.
   return x};
 const pFicha=p=>{const N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,ctr=p.cid&&DB.list.find(c=>c.id===p.cid),url=/^https:\/\//i.test(p.url||'')?p.url:'';
   const o=(L,v)=>L.map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('');
-  return'<div class="pbar"><a class="btn ghost sm" href="#procesos">‹ Mis procesos</a><button class="btn sm" type="button" id="p-pdf">📄 Informe PDF</button><span class="psv" id="p-sv" role="status" aria-live="polite"></span></div>'+
+  return'<div class="pbar"><a class="btn ghost sm" href="#procesos">← Mis procesos</a><button class="btn sm" type="button" id="p-pdf">📄 Informe PDF</button><span class="psv" id="p-sv" role="status" aria-live="polite"></span></div>'+
   '<div class="panel"><h2>'+esc(pNom(p))+' '+stH(pEst(p))+'</h2>'+
    '<div class="es-2"><div><label for="pf-num">Número del proceso</label><input type="text" id="pf-num" data-pf="num" value="'+esc(p.num||'')+'" placeholder="Como aparece en SECOP" maxlength="60"></div>'+
    '<div><label for="pf-ent">Entidad</label><input type="text" id="pf-ent" data-pf="ent" value="'+esc(p.ent||'')+'" placeholder="Nombre de la entidad" maxlength="120"></div></div>'+
@@ -2398,7 +2426,7 @@ const route=async()=>{const h=location.hash.slice(1);
   if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
-const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.9.2'},o||{}))}catch(_){}};
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.10.0'},o||{}))}catch(_){}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:/GPjZig/.test(a.href)?'anual':'mensual'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;
