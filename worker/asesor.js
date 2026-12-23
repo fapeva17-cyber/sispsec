@@ -14,7 +14,7 @@
  *   ORIGEN             (recomendada)  https://fapeva17-cyber.github.io  (solo la app puede usar el Worker)
  *   MODELO             (opcional)  por defecto claude-opus-5-6
  *   ESFUERZO           (opcional)  low | medium | high. Por defecto medium
- *   LIMITE_LICENCIA    (opcional)  preguntas al día por licencia. Por defecto 15
+ *   LIMITE_LICENCIA    (opcional)  preguntas al día por licencia. Por defecto 5
  *   LIMITE_PRUEBA      (opcional)  preguntas al día por equipo en prueba gratuita. Por defecto 3 (0 = sin asesoría en prueba)
  *   LIMITE_TOTAL       (opcional)  tope de preguntas al día para todo SISPSEC. Por defecto 500
  * Enlace KV (Settings > Bindings):  ASESOR_KV  (cuenta las preguntas del día)
@@ -136,7 +136,7 @@ async function autorizar(body, env) {
     const l = await licencia(body.code);
     if (!l) return { ok: false, error: 'licencia' };
     if (l.vencida) return { ok: false, error: 'vencida' };
-    clave = 'l|' + l.id; tope = +(env.LIMITE_LICENCIA || 15);
+    clave = 'l|' + l.id; tope = +(env.LIMITE_LICENCIA || 5);
   } else {
     const dev = String(body.dev || '').replace(/[^\w-]/g, '').slice(0, 64);
     tope = +(env.LIMITE_PRUEBA ?? 3);
