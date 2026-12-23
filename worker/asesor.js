@@ -14,7 +14,8 @@
  *   ORIGEN             (recomendada)  https://fapeva17-cyber.github.io  (solo la app puede usar el Worker)
  *   MODELO             (opcional)  por defecto claude-opus-5-6
  *   ESFUERZO           (opcional)  low | medium | high. Por defecto medium
- *   LIMITE_LICENCIA    (opcional)  preguntas al día por licencia. Por defecto 5
+ *   LIMITE_LICENCIA    (opcional)  preguntas al día por licencia Pro (código con "pl":"p"). Por defecto 5
+ *   LIMITE_BASICO_MES  (opcional)  preguntas al mes por licencia Básico (código sin "pl" o con "pl":"b"). Por defecto 20
  *   LIMITE_PRUEBA      (opcional)  preguntas al día por equipo en prueba gratuita. Por defecto 3 (0 = sin asesoría en prueba)
  *   LIMITE_TOTAL       (opcional)  tope de preguntas al día para todo SISPSEC. Por defecto 500
  * Enlace KV (Settings > Bindings):  ASESOR_KV  (cuenta las preguntas del día)
@@ -67,12 +68,12 @@ async function licencia(code) {
 function hoy() { return new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); } // hora de Colombia
 
 /* ---------- topes diarios ---------- */
-async function contar(env, clave, tope) {
+async function contar(env, clave, tope, mes) {
   if (!env.ASESOR_KV) return { ok: true, usadas: 0 };
-  const k = 'd|' + hoy() + '|' + clave;
+  const k = mes ? 'm|' + hoy().slice(0, 7) + '|' + clave : 'd|' + hoy() + '|' + clave;
   const n = +(await env.ASESOR_KV.get(k) || 0);
   if (n >= tope) return { ok: false, usadas: n };
-  await env.ASESOR_KV.put(k, String(n + 1), { expirationTtl: 172800 });
+  await env.ASESOR_KV.put(k, String(n + 1), { expirationTtl: mes ? 3024000 : 172800 });
   return { ok: true, usadas: n + 1 };
 }
 
@@ -131,12 +132,14 @@ function protegerDatos(s) {
 
 /* Licencia o prueba, y topes del día. Cada consulta o escrito cuenta como una pregunta. */
 async function autorizar(body, env) {
-  let clave, tope;
+  let clave, tope, mes = false;
   if (body.code) {
     const l = await licencia(body.code);
     if (!l) return { ok: false, error: 'licencia' };
     if (l.vencida) return { ok: false, error: 'vencida' };
-    clave = 'l|' + l.id; tope = +(env.LIMITE_LICENCIA || 5);
+    clave = 'l|' + l.id;
+    if (l.p && l.p.pl === 'p') tope = +(env.LIMITE_LICENCIA || 5);
+    else { tope = +(env.LIMITE_BASICO_MES ?? 20); mes = true; if (tope <= 0) return { ok: false, error: 'plan' }; }
   } else {
     const dev = String(body.dev || '').replace(/[^\w-]/g, '').slice(0, 64);
     tope = +(env.LIMITE_PRUEBA ?? 3);
@@ -145,9 +148,10 @@ async function autorizar(body, env) {
   }
   const total = await contar(env, 'total', +(env.LIMITE_TOTAL || 500));
   if (!total.ok) return { ok: false, error: 'ocupado' };
-  const propio = await contar(env, clave, tope);
-  if (!propio.ok) return { ok: false, error: 'limite', tope };
-  return { ok: true, propio, tope };
+  const propio = await contar(env, clave, tope, mes);
+  const periodo = mes ? 'mes' : 'dia';
+  if (!propio.ok) return { ok: false, error: 'limite', tope, periodo };
+  return { ok: true, propio, tope, periodo };
 }
 
 function apartesDe(body) {
@@ -209,7 +213,7 @@ async function redactar(body, env) {
   const r = await llamarClaude(env, mensaje, SISTEMA_ESCRITO, ESQUEMA_ESCRITO);
   if (!r.ok) return r;
   const t = x => (Array.isArray(x) ? x : []).map(v => String(v).replace(/[<>]/g, '').trim()).filter(Boolean);
-  return { ok: true, asunto: String(r.json.asunto || '').replace(/[<>]/g, ''), hechos: t(r.json.hechos), fundamentos: t(r.json.fundamentos), peticiones: t(r.json.peticiones), faltan: t(r.json.faltan), usadas: a.propio.usadas, tope: a.tope };
+  return { ok: true, asunto: String(r.json.asunto || '').replace(/[<>]/g, ''), hechos: t(r.json.hechos), fundamentos: t(r.json.fundamentos), peticiones: t(r.json.peticiones), faltan: t(r.json.faltan), usadas: a.propio.usadas, tope: a.tope, periodo: a.periodo };
 }
 
 async function asesorar(body, env) {
@@ -220,7 +224,7 @@ async function asesorar(body, env) {
   if (!a.ok) return a;
   const { propio, tope } = a;
   const usados = apartesDe(body);
-  if (!usados.length) return { ok: true, encontrado: false, respuesta: 'No encontré información sobre eso en las guías, conceptos y normas de SIS*P*SEC. Pruebe con otras palabras.', fuentes: [], usadas: propio.usadas, tope };
+  if (!usados.length) return { ok: true, encontrado: false, respuesta: 'No encontré información sobre eso en las guías, conceptos y normas de SIS*P*SEC. Pruebe con otras palabras.', fuentes: [], usadas: propio.usadas, tope, periodo: a.periodo };
 
   const bloque = bloqueApartes(usados);
   let contexto = '';
@@ -231,7 +235,7 @@ async function asesorar(body, env) {
   if (!r.ok) return r;
   const ids = new Set(usados.map(a => a.id));
   const fuentes = (r.json.fuentes || []).filter(id => ids.has(id));
-  return { ok: true, encontrado: !!r.json.encontrado && fuentes.length > 0, respuesta: limpiaHtml(r.json.respuesta), fuentes, usadas: propio.usadas, tope };
+  return { ok: true, encontrado: !!r.json.encontrado && fuentes.length > 0, respuesta: limpiaHtml(r.json.respuesta), fuentes, usadas: propio.usadas, tope, periodo: a.periodo };
 }
 
 export default {

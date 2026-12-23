@@ -171,7 +171,8 @@ body:not(.pro) [data-pro]::after{content:" 🔒"}
 foot,footer{display:block;text-align:center;font-size:13px;color:var(--mut);padding:18px 16px 110px;border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
 /* ---- SIS*P*SEC: Pro, supervisión, línea de tiempo ---- */
-.planes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.plan-h{margin:16px 0 0;font-size:15px;color:var(--ink)}.plan-h span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
 .plan{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;text-align:center}
 .plan.top{border:2px solid var(--blue);background:var(--bsoft)}
 .plan>b{color:var(--ink)!important;font-size:16px}.plan.top>b{color:var(--blue)!important}
@@ -1267,7 +1268,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
     <li><b>Prueba gratuita.</b> Durante 7 días puede usar todo. Arriba, junto al nombre, la etiqueta dice “Prueba · N días”.</li>
     <li><b>Active su licencia.</b> Después de comprar recibirá un mensaje con un enlace y un código. Toque el enlace desde el equipo donde usa la app y la licencia se activa sola. Si no, vaya a <b>Información › Activar o comprar Pro</b>, pegue el código completo (empieza por <code>SPS1-</code>) y pulse <b>Activar</b>.</li>
     <li><b>En iPhone</b>, la app instalada guarda sus datos aparte de Safari. Active la licencia <b>dentro de la app instalada</b>: ábrala desde el ícono, vaya a Información › Activar y pegue el código. Si toca el enlace, se abre en Safari y la licencia queda solo allí.</li>
-    <li>La etiqueta cambia a <b>“LICENCIA ✓”</b>. Desde ese momento no necesita internet para usarla. Cada código sirve en <b>2 equipos</b>.</li>
+    <li>La etiqueta cambia a <b>“Básico ✓”</b> o <b>“Pro ✓”</b>, según su plan. Desde ese momento no necesita internet para usarla. Cada código sirve en <b>2 equipos</b>.</li>
     <li><b>Muévase por la app</b>: en el celular use la barra de abajo (<b>Inicio, Plazos, Contratos, Guía</b> y <b>Más</b>, donde están Hitos, Días entre fechas, Calendario e Información). En el computador el menú está a la izquierda.</li>
     <li><b>Inicio</b> le muestra el saludo y el resumen del día: contratos en ejecución, asuntos que requieren acción, requerimientos sin respuesta y el próximo vencimiento.</li>
    </ol>
@@ -1437,7 +1438,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
    <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
    <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
    <p><b>¿Se guarda automáticamente?</b> En Supervisión, no: los cambios de un contrato se guardan al pulsar <b>Guardar cambios</b>. Las calculadoras (Calcular plazo, Hitos, Días entre fechas) sí recuerdan solas lo último que escribió.</p>
-   <p><b>¿Cuánto cuesta?</b> La licencia Pro cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> (ahorra 4 meses), impuestos incluidos, para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
+   <p><b>¿Cuánto cuesta?</b> Hay dos planes, con impuestos incluidos. El <b>Básico</b> cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> e incluye 20 consultas al asesor al mes. El <b>Pro con Asesoría</b> cuesta <b>$39.000 al mes</b> e incluye 5 consultas al día. Cada licencia es para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
    <p><b>¿La app envía el correo por mí?</b> No: abre su propio programa de correo con el mensaje listo; usted lo revisa, adjunta el PDF si quiere y lo envía.</p>
    <p><b>¿Necesito internet?</b> No, salvo para instalarla, activar el código la primera vez y recibir actualizaciones.</p>
    <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no envía sus contratos a ningún servidor; al activar el código solo se registra un número aleatorio del equipo para contar los 2 equipos permitidos.</p>
@@ -1514,7 +1515,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
         <div class="fine">
           <p><b>1. Quién presta el servicio.</b> SIS*P*SEC es ofrecido por <b>CONSULPROY</b> (en adelante, “el titular”). Contacto: correo <b>consultoresyproyectosintegral@gmail.com</b> o WhatsApp <b>311 593 4074</b>.</p>
           <p><b>2. Qué es.</b> Herramienta de apoyo para calcular plazos, hacer seguimiento a contratos y procesos de contratación, generar informes y obtener orientación general mediante inteligencia artificial. No es un servicio de asesoría jurídica ni reemplaza el criterio de un abogado ni la lectura de los documentos del proceso, el contrato o la norma vigente.</p>
-          <p><b>3. Prueba y licencia.</b> La prueba gratuita dura 7 días e incluye las funciones Pro con un número limitado de consultas al asesor. Después, las funciones Pro requieren una licencia mensual o anual al precio publicado en la app. El pago se hace por Wompi y el código de activación se entrega por WhatsApp. Cada código puede usarse en 2 equipos y es personal e intransferible. El precio vigente es de lanzamiento y puede cambiar para renovaciones futuras, con aviso previo en la app.</p>
+          <p><b>3. Prueba y licencia.</b> La prueba gratuita dura 7 días e incluye las funciones Pro con un número limitado de consultas al asesor. Después, las funciones Pro requieren una licencia mensual o anual, en el plan Básico o en el plan Pro con Asesoría, al precio publicado en la app. Cada plan tiene el cupo de consultas al asesor que se informa al comprarlo. El pago se hace por Wompi y el código de activación se entrega por WhatsApp. Cada código puede usarse en 2 equipos y es personal e intransferible. El precio vigente es de lanzamiento y puede cambiar para renovaciones futuras, con aviso previo en la app.</p>
           <p><b>4. Límites de la Asesoría.</b> Para mantener el servicio, las consultas al asesor tienen un tope diario por licencia y por equipo, informado en la pantalla de Asesoría. El asesor puede no estar disponible por fallas de internet o de los proveedores de inteligencia artificial; en ese caso las demás funciones siguen operando sin conexión.</p>
           <p><b>5. Sus datos y sus copias.</b> Los contratos, procesos, bitácoras y demás información que usted registra se guardan solo en su equipo. Usted es responsable de descargar la <b>copia de respaldo</b> con regularidad: si borra los datos del navegador, cambia o pierde el celular, el titular no puede recuperarlos.</p>
           <p><b>6. Uso de los resultados.</b> Los cálculos de plazos, alertas, informes y textos generados son de apoyo. Antes de usarlos en una actuación, verifique las cláusulas del contrato, el pliego o la invitación, los actos que declaren días no hábiles y la norma vigente. Las respuestas y escritos generados con inteligencia artificial pueden contener errores u omisiones y deben revisarse antes de firmarse o radicarse.</p>
@@ -1543,7 +1544,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión 1.10 · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión 1.11 · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -1562,13 +1563,18 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
       <li>Bitácora y requerimientos con plantillas: carta en PDF, correo listo y control del plazo de respuesta.</li>
       <li>Vencimientos al calendario del celular con avisos.</li>
     </ul>
+    <h4 class="plan-h">Básico <span>todo lo anterior y 20 consultas al asesor al mes</span></h4>
     <div class="planes">
-      <div class="plan"><b>Mensual</b><span class="pr">$15.000</span><small>al mes</small><a class="btn ghost sm" data-pay="m" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
-      <div class="plan top"><b>Anual</b><span class="pr">$120.000</span><small>al año · ahorra 4 meses</small><a class="btn sm" data-pay="a" href="#" target="_blank" rel="noopener">Pagar anual</a></div>
+      <div class="plan"><b>Mensual</b><span class="pr">$15.000</span><small>al mes</small><a class="btn ghost sm" data-pay="bm" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
+      <div class="plan"><b>Anual</b><span class="pr">$120.000</span><small>al año · ahorra 4 meses</small><a class="btn ghost sm" data-pay="ba" href="#" target="_blank" rel="noopener">Pagar anual</a></div>
+    </div>
+    <h4 class="plan-h">Pro con Asesoría <span>todo lo del Básico, 5 consultas al día al asesor y redacción de escritos</span></h4>
+    <div class="planes">
+      <div class="plan top"><b>Mensual</b><span class="pr">$39.000</span><small>al mes</small><a class="btn sm" data-pay="pm" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
     </div>
     <p class="note" style="margin-top:8px">Precios con impuestos incluidos. Licencia para una persona, en hasta 2 equipos (por ejemplo, su celular y su computador). Pague con tarjeta, PSE o Nequi y envíenos el comprobante: le enviamos su código de activación. <b>Entidades y grupos de supervisores:</b> solicite cotización.</p>
     <div class="contact">
-      <a class="btn" href="https://wa.me/573115934074?text=Hola%2C%20ya%20pagu%C3%A9%20SIS*P*SEC%20Pro%20(plan%20mensual%20%2F%20anual).%20Adjunto%20el%20comprobante.%20Mi%20nombre%20es%3A%20" target="_blank" rel="noopener">Ya pagué: enviar comprobante</a>
+      <a class="btn" href="https://wa.me/573115934074?text=Hola%2C%20ya%20pagu%C3%A9%20SIS*P*SEC%20(plan%20B%C3%A1sico%20o%20Pro%2C%20mensual%20o%20anual).%20Adjunto%20el%20comprobante.%20Mi%20nombre%20es%3A%20" target="_blank" rel="noopener">Ya pagué: enviar comprobante</a>
       <a class="btn ghost" href="mailto:consultoresyproyectosintegral@gmail.com?subject=Compra%20SIS*P*SEC%20Pro">Por correo</a>
       <a class="btn ghost" href="https://wa.me/573115934074?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20SIS*P*SEC%20para%20mi%20entidad">Cotización para entidades</a>
     </div>
@@ -1886,7 +1892,10 @@ $('x-list').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if
 /* MODO 'pago': toda la app requiere licencia tras PRUEBA días. MODO 'freemium': lo básico gratis y lo marcado 🔒 requiere licencia. */
 const MODO='pago',PRUEBA=7;
 /* ENLACES DE PAGO: pegue aquí los enlaces de Wompi o Mercado Pago. Mientras estén vacíos, los botones abren WhatsApp. */
-const PAGO={m:'https://checkout.wompi.co/l/ImaeVV',a:'https://checkout.wompi.co/l/GPjZig'},AVISO=5;
+/* bm/ba = Básico mensual/anual · pm = Pro con Asesoría mensual */
+const PAGO={bm:'https://checkout.wompi.co/l/ImaeVV',ba:'https://checkout.wompi.co/l/GPjZig',pm:''},AVISO=5;
+const PLAN_N={bm:'Básico mensual',ba:'Básico anual',pm:'Pro con Asesoría mensual'};
+const esProA=l=>!!l&&l.pl==='p';
 /* límite de equipos por código: dirección del servidor de activaciones (Cloudflare Worker). Vacío = sin límite */
 const API='https://sispsec-activaciones.consultoresyproyectosintegral.workers.dev',MAXEQ=2;
 const devId=()=>{let d='';try{d=localStorage.getItem(KEY+'-dev')||''}catch(e){}if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem(KEY+'-dev',d)}catch(e){}}return d};
@@ -1894,8 +1903,8 @@ const devName=()=>{const u=navigator.userAgent;return(/iPhone|iPad/.test(u)?'iPh
 const apiCall=async(path,code)=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
   try{const r=await fetch(API.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,dev:devId(),eq:devName()}),signal:ctl.signal});return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
 const WA='https://wa.me/573115934074?text=';
-document.querySelectorAll('[data-pay]').forEach(a=>{const k=a.dataset.pay,n=k==='m'?'mensual':'anual';
-  if(/^https:\/\//.test(PAGO[k]))a.href=PAGO[k];else{a.href=WA+encodeURIComponent('Hola, quiero comprar SIS*P*SEC Pro, plan '+n+'.');a.textContent='Comprar '+n}});
+document.querySelectorAll('[data-pay]').forEach(a=>{const k=a.dataset.pay,n=PLAN_N[k];
+  if(/^https:\/\//.test(PAGO[k]))a.href=PAGO[k];else{a.href=WA+encodeURIComponent('Hola, quiero comprar SIS*P*SEC, plan '+n+'.');a.textContent='Comprar por WhatsApp'}});
 let LEXP=null;
 const PUB={kty:'EC',crv:'P-256',x:'75yisAbBI6xrNwvqc8At3TJhhhaXIX7D_sRKripijWY',y:'0R1CoWgkDbReTo91v9gaWLWon3ju_8KLAbVlZlVNyNY',ext:true};
 let PRO=false,LIC=null;
@@ -1906,7 +1915,7 @@ const licCheck=async code=>{try{code=String(code||'').replace(/\s+/g,'');const m
   const p=JSON.parse(new TextDecoder().decode(b64d(m[1])));const x=fromISO(p.x||'');return{p,code,exp:x!==null&&x<today()}}catch(e){return null}};
 const trialLeft=()=>{let t0=null;try{t0=fromISO(localStorage.getItem(KEY+'-t0')||'')}catch(e){}if(t0===null||t0>today()){t0=today();try{localStorage.setItem(KEY+'-t0',toISO(t0))}catch(e){}}return Math.max(0,PRUEBA-(today()-t0))};
 const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl>0);document.body.classList.toggle('pro',PRO);
-  const pill=$('pro-pill');pill.classList.toggle('ok',!!LIC);pill.textContent=LIC?'LICENCIA ✓':pago?(tl>0?'Prueba · '+pl(tl,'día','días'):'SIN LICENCIA'):'GRATIS';pill.classList.toggle('on',!!LIC);
+  const pill=$('pro-pill');pill.classList.toggle('ok',!!LIC);pill.textContent=LIC?(esProA(LIC)?'Pro ✓':'Básico ✓'):pago?(tl>0?'Prueba · '+pl(tl,'día','días'):'SIN LICENCIA'):'GRATIS';pill.classList.toggle('on',!!LIC);
   $('gate').hidden=!(pago&&!PRO);
   const x=LIC&&fromISO(LIC.x||''),xe=LEXP&&fromISO(LEXP.x||'');
   $('gate-t').textContent=xe?'Su licencia venció el '+fmt(xe)+'. Renuévela para seguir usando la aplicación; sus datos siguen guardados.':'Su prueba gratuita terminó. Para seguir usando la aplicación, active su licencia.';
@@ -1914,7 +1923,7 @@ const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl
   if(LIC&&fl!==null&&fl<=AVISO)rt='Su licencia vence el <b>'+fmt(x)+'</b> ('+(fl===0?'hoy':'faltan '+pl(fl,'día','días'))+'). Renuévela para no interrumpir su trabajo.';
   else if(!LIC&&pago&&tl>0&&tl<=2)rt='Su prueba gratuita termina en <b>'+pl(tl,'día','días')+'</b>. Elija su plan para seguir usando SIS*P*SEC.';
   rn.innerHTML=rt?'<span>⏰ '+rt+'</span><button class="btn sm" type="button" data-buy>'+(LIC?'Renovar':'Ver planes')+'</button>':'';rn.hidden=!rt;
-  $('lic-st').innerHTML=xe&&!LIC?'Su licencia venció el '+fmt(xe)+'. Renuévela con un código nuevo.':LIC?'Licencia activa a nombre de <b>'+esc(LIC.n||'')+'</b>'+(x?', vigente hasta el '+fmt(x)+'.':', sin vencimiento.'):pago?(tl>0?'Está usando la prueba gratuita: '+(tl===1?'le queda 1 día':'le quedan '+tl+' días')+'. Compre su licencia para seguir usando SIS*P*SEC.':'La prueba gratuita terminó. Active su licencia para seguir usando SIS*P*SEC.'):'Versión gratuita. Las funciones marcadas con 🔒 requieren licencia Pro.';
+  $('lic-st').innerHTML=xe&&!LIC?'Su licencia venció el '+fmt(xe)+'. Renuévela con un código nuevo.':LIC?'Licencia '+(esProA(LIC)?'Pro con Asesoría':'Básico')+' activa a nombre de <b>'+esc(LIC.n||'')+'</b>'+(x?', vigente hasta el '+fmt(x)+'.':', sin vencimiento.'):pago?(tl>0?'Está usando la prueba gratuita: '+(tl===1?'le queda 1 día':'le quedan '+tl+' días')+'. Compre su licencia para seguir usando SIS*P*SEC.':'La prueba gratuita terminó. Active su licencia para seguir usando SIS*P*SEC.'):'Versión gratuita. Las funciones marcadas con 🔒 requieren licencia Pro.';
   $('lic-off').hidden=!LIC;
   try{kRun()}catch(e){}try{sRun()}catch(e){}try{if(!$('v-inicio').hidden)iRun()}catch(e){}};
 const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';
@@ -2426,8 +2435,8 @@ const route=async()=>{const h=location.hash.slice(1);
   if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
-const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.10.0'},o||{}))}catch(_){}};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:/GPjZig/.test(a.href)?'anual':'mensual'})},true);
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.11.0'},o||{}))}catch(_){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:PLAN_N[a.dataset.pay]||'otro'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;
   const fin=v=>{o.onclick=n.onclick=d.oncancel=null;if(d.open)d.close();res(v)};o.onclick=()=>fin(true);n.onclick=()=>fin(false);d.oncancel=e=>{e.preventDefault();fin(false)};
@@ -2474,8 +2483,8 @@ const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'sca
     return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-'+(ico[f[0]]||'doc')+'"/></svg><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
 const asPintar=()=>{const h=asHist(),log=$('as-log'),c=h.length>0;$('as-sug').hidden=c;document.querySelector('#v-asesoria .as-head').hidden=c;$('as-bar').hidden=!c;$('v-asesoria').classList.toggle('as-on',c);
   log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':m.e?'<div class="as-msg bot err"><span>'+m.t+'</span>'+(i===h.length-1&&h[i-1]&&h[i-1].r==='me'?'<button type="button" data-asretry="'+i+'">Reintentar</button>':'')+'</div>':'<div class="as-msg bot">'+m.t+asSrcHtml(m.f)+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad</button></div>':'')+'</div>').join('')};
-const asCupo=(u,t)=>{$('as-cupo').textContent=t?'Hoy: '+u+' de '+t+' preguntas':''};
-const AS_ERR={llave:'La llave de la inteligencia artificial del servidor no es válida. Escríbanos por WhatsApp para corregirlo.',saldo:'El servicio de inteligencia artificial del servidor se quedó sin saldo. Escríbanos por WhatsApp.',api:'El asesor tuvo un problema al responder. Intente de nuevo; si se repite, escríbanos por WhatsApp.',limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
+const asCupo=(u,t,m)=>{$('as-cupo').textContent=t?(m==='mes'?'Este mes: ':'Hoy: ')+u+' de '+t+' preguntas':''};
+const AS_ERR={llave:'La llave de la inteligencia artificial del servidor no es válida. Escríbanos por WhatsApp para corregirlo.',saldo:'El servicio de inteligencia artificial del servidor se quedó sin saldo. Escríbanos por WhatsApp.',api:'El asesor tuvo un problema al responder. Intente de nuevo; si se repite, escríbanos por WhatsApp.',limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',limite_mes:'Ya usó las 20 preguntas del mes de su plan Básico. El próximo mes tendrá su cupo de nuevo, o pase al plan Pro con Asesoría en Información para tener 5 preguntas al día.',plan:'Su plan no incluye la asesoría. Puede pasar al plan Pro con Asesoría en Información.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
   ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};
 const asOpen=()=>{const s=$('as-ctr'),v=s.value;s.innerHTML='<option value="">Ninguno</option>'+(PDB.list.length?'<optgroup label="Procesos">'+PDB.list.map(p=>'<option value="p:'+esc(p.id)+'">'+esc(pNom(p))+'</option>').join('')+'</optgroup>':'')+(DB.list.length?'<optgroup label="Contratos">'+DB.list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.ref||'Contrato sin nombre')+'</option>').join('')+'</optgroup>':'');
   const w=AS_PRE||v;AS_PRE='';s.value=[...s.options].some(o=>o.value===w)?w:'';
@@ -2491,9 +2500,9 @@ const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;if(!asAc
     const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),90000);let r;
     try{r=await(await fetch(ASESOR_API+'/asesorar',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
       body:JSON.stringify({pregunta:q,apartes:ap,code:LIC?lic:'',dev:devId(),contexto:asCtx($('as-ctr').value)})})).json()}finally{clearTimeout(tm)}
-    if(!r||!r.ok)m={r:'bot',e:1,t:esc((AS_ERR[r&&r.error]||'No pude obtener respuesta. Intente de nuevo.')+(r&&r.codigo?' (código '+r.codigo+')':''))};
+    if(!r||!r.ok)m={r:'bot',e:1,t:esc((AS_ERR[r&&(r.error==='limite'&&r.periodo==='mes'?'limite_mes':r.error)]||'No pude obtener respuesta. Intente de nuevo.')+(r&&r.codigo?' (código '+r.codigo+')':''))};
     else{const cs=DB.list.find(x=>x.id===$('as-ctr').value);ph('asesor_pregunta',{relacionada:!!$('as-ctr').value});m={r:'bot',t:r.respuesta,f:r.fuentes||[],q,d:toISO(today()),c:cs?(cs.ref||'Contrato sin nombre'):pSelNom($('as-ctr').value)};if(!r.encontrado)m.n='No encontré una respuesta clara en las fuentes de SIS*P*SEC.'}
-    if(r&&r.tope)asCupo(r.usadas,r.tope);if(r&&r.error==='limite')asCupo(r.tope,r.tope);
+    if(r&&r.tope)asCupo(r.usadas,r.tope,r.periodo);if(r&&r.error==='limite')asCupo(r.tope,r.tope,r.periodo);
   }catch(e){m={r:'bot',e:1,t:esc(e&&e.message==='kb'?'No pude cargar la biblioteca de guías y conceptos. Revise su conexión.':AS_ERR.red)}}
   const h2=asHist();h2.push(m);asSaveH(h2);ASBUSY=false;$('as-send').disabled=false;asPintar();
   const last=$('as-log').lastElementChild;if(last)last.scrollIntoView({block:'start',behavior:'smooth'})};
@@ -2569,8 +2578,8 @@ $('es-go').addEventListener('click',async()=>{const caso=$('es-caso').value.trim
     const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),90000);let r;
     try{r=await(await fetch(ASESOR_API+'/redactar',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
       body:JSON.stringify({tipo:$('es-tipo').value,caso,proceso:$('es-proc').value.trim(),orientacion:ESD.r,apartes:esApartes(idx),code:LIC?lic:'',dev:devId()})})).json()}finally{clearTimeout(tm)}
-    if(!r||!r.ok){msg.className='es-msg err';msg.textContent=AS_ERR[r&&r.error]||'No pude redactar el escrito. Intente de nuevo.';if(r&&r.tope)asCupo(r.error==='limite'?r.tope:r.usadas,r.tope);return}
-    if(r.tope)asCupo(r.usadas,r.tope);
+    if(!r||!r.ok){msg.className='es-msg err';msg.textContent=AS_ERR[r&&(r.error==='limite'&&r.periodo==='mes'?'limite_mes':r.error)]||'No pude redactar el escrito. Intente de nuevo.';if(r&&r.tope)asCupo(r.error==='limite'?r.tope:r.usadas,r.tope,r.periodo);return}
+    if(r.tope)asCupo(r.usadas,r.tope,r.periodo);
     $('es-txt').value=esArmar(r);const F=$('es-faltan'),fl=(r.faltan||[]);F.hidden=!fl.length;F.innerHTML=fl.length?'<b>Complete antes de enviar:</b><ul>'+fl.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
     ph('escrito_generado',{tipo:$('es-tipo').value});ESD.asunto=r.asunto||ES_TIPO[$('es-tipo').value];$('es-p1').hidden=true;$('es-p2').hidden=false;$('es-msg2').textContent='';$('es-txt').focus();$('es-txt').setSelectionRange(0,0);$('es-txt').scrollTop=0;
   }catch(e){msg.className='es-msg err';msg.textContent=AS_ERR.red}finally{b.disabled=false}});
