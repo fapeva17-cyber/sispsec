@@ -844,6 +844,8 @@ body .tabs .owlb[aria-current=page] .pi{box-shadow:0 0 0 3px #fff,0 0 0 5px var(
 .askd .btns{display:flex;gap:10px;justify-content:center;margin:0}
 .askd .btn{flex:1;min-height:46px}
 .askd .btn[hidden]{display:none}
+
+.fbar,.pbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1602,14 +1604,14 @@ try{const sym=document.getElementById('owl'),svg='<svg xmlns="http://www.w3.org/
 const cl=s=>String(s).replace(/[—–]/g,'-').replace(/[“”]/g,'"').replace(/[^\x00-\xFF]/g,'');
 const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),W=215.9,M=18,TW=W-2*M;let y;
   const brk=h=>{if(y+h>256){doc.addPage();y=20}};
-  doc.setFillColor(29,43,216);doc.rect(0,0,W,30,'F');
+  doc.setFillColor(15,71,97);doc.rect(0,0,W,30,'F');
   if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(cl(rep.t),M,15);
   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
   y=42;doc.setTextColor(20,17,15);
   if(rep.ref){doc.setFont('helvetica','bold');doc.setFontSize(12);const L=doc.splitTextToSize(cl(rep.ref),TW);doc.text(L,M,y);y+=L.length*5.5+4}
   doc.setFontSize(10.5);
   rep.items.forEach(([k,v],i)=>{const L=doc.splitTextToSize(cl(v),TW-58);brk(L.length*5+3);doc.setFont('helvetica','bold');doc.setTextColor(91,90,102);doc.text(cl(k),M,y);
-    doc.setTextColor(i?20:29,i?17:43,i?15:216);doc.setFont('helvetica',i?'normal':'bold');doc.text(L,M+58,y);y+=L.length*5+3});
+    doc.setTextColor(i?20:15,i?17:71,i?15:97);doc.setFont('helvetica',i?'normal':'bold');doc.text(L,M+58,y);y+=L.length*5+3});
   if(rep.img){const h=TW*rep.img.h/rep.img.w;y+=2;brk(h+6);try{doc.addImage(rep.img.data,'PNG',M,y,TW,h);y+=h+4}catch(e){}}
   (rep.tables||(rep.rows?[{h:['Hito','Detalle','Fecha'],rows:rep.rows}]:[])).forEach(tb=>{y+=4;brk(16);if(tb.t){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(15,71,97);doc.text(cl(tb.t),M,y);y+=7;doc.setFontSize(10.5)}
     doc.setDrawColor(220,220,227);doc.setFont('helvetica','bold');doc.setTextColor(91,90,102);doc.text(cl(tb.h[0]),M,y);doc.text(cl(tb.h[1]),M+48,y);doc.text(cl(tb.h[2]),W-M,y,{align:'right'});y+=2;doc.line(M,y,W-M,y);y+=5;
@@ -1881,6 +1883,15 @@ const PEST=[['prep','En preparación','a'],['pres','Oferta presentada','v'],['ev
 const PHIT=[['obs','Observaciones al pliego o a la invitación'],['cie','Cierre: entrega de la oferta'],['inf','Publicación del informe de evaluación'],['tra','Fin del traslado: observaciones y subsanación'],['adj','Adjudicación o aceptación de la oferta'],['fir','Firma del contrato y garantías']];
 const pDocs=mod=>['Carta de presentación de la oferta firmada','Poder o documento que acredita la representación (si actúa por apoderado)','Certificado de existencia y representación legal','Registro Único de Proponentes (RUP) vigente y en firme','Garantía de seriedad de la oferta (si la exige el pliego)','RUT','Antecedentes fiscales, disciplinarios, judiciales y de medidas correctivas','Certificado de pago de seguridad social y parafiscales','Documentos de la experiencia exigida','Oferta económica','Documento de conformación del consorcio o unión temporal (si aplica)']
   .filter(n=>!(mod==='mc'&&/RUP/.test(n))).map(n=>({n,ok:false}));
+const pRep=p=>{const T=today(),lab=(L,v)=>(L.find(x=>x[0]===v)||[,v||'-'])[1],N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,notes=[],tables=[];
+  if(p.hit.length)tables.push({t:'Cronograma',h:['Etapa','Estado','Fecha'],rows:p.hit.map(h=>{const d=fromISO(h.f||'');return[h.n,h.ok?'Cumplido':d===null?'Sin fecha':d<T?'Pasó sin marcar':d===T?'Hoy'+(h.h?' a las '+hm(h.h):''):'Pendiente'+(h.h?' · '+hm(h.h):''),d!==null?fmt(d):'-']})});
+  if(N)tables.push({t:'Documentos de la oferta',h:['Estado','Documento',''],rows:p.docs.map(d=>[d.ok?'Listo':'Pendiente',d.n,''])});
+  const nx=pNext(p);if(nx)notes.push('Próxima fecha: '+nx.n+' el '+fmt(nx.d)+(nx.h?' a las '+hm(nx.h):'')+'.');
+  if(N&&nd<N&&p.est==='prep')notes.push('Faltan '+(N-nd)+' de '+N+' documentos de la oferta.');
+  const items=[['Estado',lab(PEST,p.est)],['Entidad',p.ent||'-'],['Número',p.num||'-'],['Modalidad',lab(PMOD,p.mod)],['Presupuesto oficial',p.val||'-'],['Documentos',N?nd+' de '+N+' listos':'Sin lista']];
+  if(/^https:\/\//i.test(p.url||''))items.push(['SECOP',p.url]);
+  if(p.not)items.push(['Notas',p.not]);
+  return{t:'Informe del proceso',ref:pNom(p)+(p.obj&&p.num?' · '+p.obj:''),items,tables,notes,f:'Informe_proceso_'+pNom(p).replace(/[^\w-]+/g,'_')}};
 const pNom=p=>p.num||(p.obj?String(p.obj).slice(0,60):'')||'Proceso sin número';
 const pAct=p=>['prep','pres','eval'].includes(p.est);
 const pEst=p=>{const e=PEST.find(x=>x[0]===p.est)||PEST[0];return[e[2],e[1]]};
@@ -1970,7 +1981,7 @@ const kv=rows=>'<table class="kv"><tbody>'+rows.map(r=>'<tr><th>'+r[0]+'</th><td
 let FC=null;
 const drawF=()=>{const el=$('f-tl');if(el&&FC&&el.clientWidth)el.innerHTML=tlSVG(FC,el.clientWidth-18).svg};
 const fichaHTML=c=>{const C=cEnd(c),T=today();
-  let x='<div class="btns" style="margin:0 0 12px"><button class="btn ghost sm" type="button" data-back>← Mis contratos</button></div><div class="panel"><div class="ftit"><h2>'+esc(c.ref||'Contrato sin nombre')+'</h2>'+stH(cStat(c))+'</div>';
+  let x='<div class="btns fbar" style="margin:0 0 12px"><button class="btn ghost sm" type="button" data-back>← Mis contratos</button><button class="btn sm" type="button" data-pdf>📄 Informe PDF</button></div><div class="panel"><div class="ftit"><h2>'+esc(c.ref||'Contrato sin nombre')+'</h2>'+stH(cStat(c))+'</div>';
   const su=secUrl(c.secop);
   if(su||c.np)x+='<div class="secop">'+(c.np?'<span>Proceso <b>'+esc(c.np)+'</b></span>':'')+(su?'<a class="btn ghost sm" href="'+esc(su)+'" target="_blank" rel="noopener">Abrir en SECOP ↗</a>':'')+'</div>';
   const OP=[['Entidad',c.ent],['Contratista',c.ctr],['Correo del contratista',c.ctrm],['Supervisor',c.sup],['Aseguradora',c.aseg],['Correo de la aseguradora',c.asm],['Ciudad',c.ciu]],OV=OP.filter(r=>r[1]),ON=OP.length-OV.length;
@@ -2239,7 +2250,7 @@ const pHitRow=(p,H,i)=>{const d=fromISO(H.f),T=today(),md=PMOD.find(m=>m[0]===p.
   return x};
 const pFicha=p=>{const N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,ctr=p.cid&&DB.list.find(c=>c.id===p.cid),url=/^https:\/\//i.test(p.url||'')?p.url:'';
   const o=(L,v)=>L.map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('');
-  return'<div class="pbar"><a class="btn ghost sm" href="#procesos">‹ Mis procesos</a><span class="psv" id="p-sv" role="status" aria-live="polite"></span></div>'+
+  return'<div class="pbar"><a class="btn ghost sm" href="#procesos">‹ Mis procesos</a><button class="btn sm" type="button" id="p-pdf">📄 Informe PDF</button><span class="psv" id="p-sv" role="status" aria-live="polite"></span></div>'+
   '<div class="panel"><h2>'+esc(pNom(p))+' '+stH(pEst(p))+'</h2>'+
    '<div class="es-2"><div><label for="pf-num">Número del proceso</label><input type="text" id="pf-num" data-pf="num" value="'+esc(p.num||'')+'" placeholder="Como aparece en SECOP" maxlength="60"></div>'+
    '<div><label for="pf-ent">Entidad</label><input type="text" id="pf-ent" data-pf="ent" value="'+esc(p.ent||'')+'" placeholder="Nombre de la entidad" maxlength="120"></div></div>'+
@@ -2294,6 +2305,7 @@ pf.addEventListener('click',async e=>{const p=pCur();if(!p)return;const b=e.targ
   if(b.dataset.hdel!==undefined){p.hit.splice(+b.dataset.hdel,1);pTouch(p);pRender();return}
   if(b.dataset.ddel!==undefined){p.docs.splice(+b.dataset.ddel,1);p.dEd=1;pTouch(p);pRender();return}
   switch(b.id){
+    case'p-pdf':pdfSave(pRep(p),b);break;
     case'p-hadd':p.hit.push({k:'x',n:'Otra fecha',f:'',h:'',ok:false});pTouch(p);pRender();{const l=pf.querySelectorAll('.phn input');if(l.length){l[l.length-1].focus();l[l.length-1].select()}}break;
     case'p-dadd':{const v=$('p-dn').value.trim();if(!v){$('p-dn').focus();return}p.docs.push({n:v,ok:false});p.dEd=1;pTouch(p);pRender();$('p-dn').focus();break}
     case'p-ase':AS_PRE='p:'+p.id;location.hash='#asesoria';break;
@@ -2430,7 +2442,7 @@ const asMkPDF=D=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   const brk=n=>{if(y+n>256){doc.addPage();y=22}};
   const par=(t,sz,st,col)=>{doc.setFont('helvetica',st);doc.setFontSize(sz);doc.setTextColor(...col);cl(t).split('\n').forEach(p=>{const L=doc.splitTextToSize(p||' ',TW);L.forEach(l=>{brk(sz*.45);doc.text(l,M,y);y+=sz*.45})})};
   const tit=t=>{y+=4;brk(12);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(15,71,97);doc.text(cl(t),M,y);y+=2;doc.setDrawColor(220,220,227);doc.line(M,y,W-M,y);y+=6};
-  doc.setFillColor(29,43,216);doc.rect(0,0,W,30,'F');if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}
+  doc.setFillColor(15,71,97);doc.rect(0,0,W,30,'F');if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(cl('Consulta de asesoría contractual'),M,15);
   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
   y=42;par('Fecha de la consulta: '+D.fe+(D.c?'\nContrato relacionado: '+D.c:''),10.5,'normal',[91,90,102]);
