@@ -203,6 +203,19 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 .alerts{list-style:none;padding:0;margin:8px 0 0}
 .alerts li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
 .alerts li span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.alerts li[hidden]{display:none!important}
+.alerts li.ali>.sem{white-space:nowrap}
+.alerts li.ali{display:grid;grid-template-columns:172px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 0}
+.alerts li.ali>.sem{justify-self:start;margin-top:1px}
+.alerts li.ali .ald{white-space:nowrap;text-align:right}
+.alerts li.alg{border-bottom:0;padding:14px 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;gap:8px}
+.alerts li.alg:first-child{padding-top:4px}
+.alerts li.alg.r{color:#b91c1c}.alerts li.alg.a{color:#a16207}.alerts li.alg.v{color:var(--mut)}
+.alerts li.alg small{font-size:11px;font-weight:700;background:var(--soft);color:var(--mut);border-radius:999px;padding:1px 8px;letter-spacing:0}
+.alerts li.alg>span:last-child,.alerts li.alg span{margin-left:0}
+.alerts li.alm{border-bottom:0;padding:6px 0}
+.lnk{background:none;border:0;padding:6px 0;color:var(--accent);font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.alerts li.ali{grid-template-columns:minmax(0,1fr)}.alerts li.ali .ald{text-align:left;margin-left:0;font-weight:500;color:var(--mut);font-size:14px}.alerts li.ali .ald:empty{display:none}}
 .pol{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
 .pol .row{grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}
 #gate{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bsoft) 70%,var(--bg));overflow:auto;display:grid;place-items:center;padding:24px}#gate[hidden]{display:none}#gate .owl{width:96px}
@@ -284,7 +297,7 @@ footer{border-top:0;padding:18px 16px calc(var(--tabH) + 40px)}
    Mirada: sobria, precisa, institucional. Claro. Un solo color de acción (azul institucional #0F4761).
    Tipos: Inter para todo; Spectral solo en la marca y en la fecha resultado.
    Espacios: 4 8 12 16 24 32 48 64. Radios: 8 controles, 12 tarjetas. Profundidad: borde fino + sombra mínima. */
-:root,:root[data-theme]{color-scheme:light;--navy:#0F4761;--accent:#0F4761;--accent-h:#0B3A50;--asoft:#E8F1F6;--ink:#101828;--mut:#535E6E;--mut2:#7A8494;
+:root,:root[data-theme]{color-scheme:light;--navy:#0F4761;--accent:#0F4761;--accent-h:#0B3A50;--asoft:#E8F1F6;--ink:#101828;--mut:#535E6E;--mut2:#636D7D;
   --blue:#0F4761;--blueink:#fff;--bsoft:#E8F1F6;--page:#F4F6F8;--bg:#fff;--soft:#F7F9FB;--line:#E4E8EE;--line2:#D0D7DF;
   --red:#B42318;--rsoft:#FEF3F2;--amber:#93510A;--asoft2:#FFF7E6;--green:#067647;--gsoft:#ECFDF3;--teal:#0F4761;--yel:#F5B83D;
   --sh:0 1px 2px rgba(16,24,40,.05);--sh2:0 4px 16px rgba(16,24,40,.08);--tabH:68px;--sideW:256px;--r:12px;--rc:8px}
@@ -554,6 +567,18 @@ body.pf-ofe .only-ent,body:not(.pf-ofe) .only-ofe{display:none!important}
  .edbar{margin-inline:-16px;padding:12px 16px 30px;bottom:calc(var(--tabH) + env(safe-area-inset-bottom,0px) - 1px);box-shadow:0 -6px 16px rgba(16,24,40,.06)}
  .edbar .btn{flex:1 1 0;justify-content:center}
 }
+
+.phd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.phd h2{margin:0}
+.sh3{margin-top:22px}
+details.as-legal summary{list-style:none;cursor:pointer}
+details.as-legal summary::-webkit-details-marker{display:none}
+details.as-legal[open] summary .lnk{display:none}
+details.as-legal summary .lnk{font-size:inherit;padding:0}
+#v-asesoria .as-log{padding-bottom:16px}
+.pdel{width:40px;height:40px}
+@media(max-width:899px){.hero .owl{display:none}}
+@media(max-width:640px){.phr{grid-template-columns:24px minmax(0,1.25fr) minmax(0,1fr) 40px}}
 </style>
 </head>
 <body>
@@ -749,7 +774,7 @@ body.pf-ofe .only-ent,body:not(.pf-ofe) .only-ofe{display:none!important}
         <div class="es-bar"><button class="btn ghost" type="button" id="es-back">Volver</button><span class="es-sp"></span><button class="btn ghost" type="button" id="es-copy">Copiar</button><button class="btn ghost" type="button" id="es-pdf">Descargar PDF</button><button class="btn" type="button" id="es-send">Enviar por correo</button></div>
       </div>
     </dialog>
-    <div class="as-legal" id="as-legal"><b>Exclusión de responsabilidad.</b> El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido. No escriba datos personales en la pregunta.<div id="as-acep" hidden><button type="button" class="btn" id="as-acepto">Entiendo y acepto</button></div></div>
+    <details class="as-legal" id="as-legal"><summary><b>Exclusión de responsabilidad.</b> El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. <span class="lnk">Leer completa</span></summary> No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido. No escriba datos personales en la pregunta.<div id="as-acep" hidden><button type="button" class="btn" id="as-acepto">Entiendo y acepto</button></div></details>
   </div>
 </section>
 
@@ -837,16 +862,16 @@ body.pf-ofe .only-ent,body:not(.pf-ofe) .only-ofe{display:none!important}
 <section id="v-supervision" hidden>
   <div id="s-home">
       <div class="panel">
-        <h2>Supervisión <button class="help" type="button" data-guia="g-sup" aria-label="Ayuda sobre supervisión">?</button></h2>
-        <p class="note" style="margin-top:0">Sus contratos guardados, la vigencia de las pólizas y lo que vence pronto. Todo queda guardado en este dispositivo y funciona sin internet.</p>
+        <div class="phd"><h2>Supervisión <button class="help" type="button" data-guia="g-sup" aria-label="Ayuda sobre supervisión">?</button></h2><button class="btn" type="button" id="s-new" data-pro>+ Nuevo contrato</button></div>
+        <p class="note" style="margin-top:0">Contratos, pólizas y lo que vence pronto. Se guarda en este dispositivo y funciona sin internet.</p>
         <div id="s-lock"></div>
-        <h3>Alertas</h3>
+        <h3 class="sh3">Mis contratos</h3>
+        <div id="s-list"></div>
+        <h3 class="sh3">Alertas</h3>
         <ul class="alerts" id="s-alerts"></ul>
-        <div class="btns"><button class="btn" type="button" id="s-new" data-pro>+ Nuevo contrato</button><button class="btn ghost" type="button" id="s-ics" data-pro>Enviar vencimientos al calendario</button></div>
+        <div class="btns"><button class="btn ghost sm" type="button" id="s-ics" data-pro>Enviar vencimientos al calendario</button></div>
         <p class="note" id="s-icsmsg"></p>
       </div>
-      <h2 style="font-size:28px;margin-top:24px">Mis contratos</h2>
-      <div id="s-list"></div>
       <div class="panel" style="margin-top:24px">
         <h2>Copia de respaldo</h2>
         <p class="note" style="margin-top:0">Si pierde o cambia el celular, sus datos se pierden. Descargue la copia y guárdela en Drive o en su correo; con ella los recupera.</p>
@@ -865,12 +890,12 @@ body.pf-ofe .only-ent,body:not(.pf-ofe) .only-ofe{display:none!important}
 <section id="v-procesos" hidden>
   <div id="p-home">
     <div class="panel">
-      <h2>Mis procesos</h2>
-      <p class="note" style="margin-top:0">Los procesos de selección en los que participa: fechas del cronograma, documentos de la oferta y estado. Todo queda guardado en este dispositivo y funciona sin internet.</p>
+      <div class="phd"><h2>Mis procesos</h2><button class="btn" type="button" id="p-new" data-pro>+ Nuevo proceso</button></div>
+      <p class="note" style="margin-top:0">Cronograma, documentos de la oferta y estado de cada proceso. Se guarda en este dispositivo y funciona sin internet.</p>
       <div id="p-lock"></div>
-      <h3>Próximas fechas</h3>
+      <h3 class="sh3">Próximas fechas</h3>
       <ul class="alerts" id="p-alerts"></ul>
-      <div class="btns"><button class="btn" type="button" id="p-new" data-pro>+ Nuevo proceso</button><button class="btn ghost" type="button" id="p-ics" data-pro>Enviar fechas al calendario</button></div>
+      <div class="btns"><button class="btn ghost sm" type="button" id="p-ics" data-pro>Enviar fechas al calendario</button></div>
       <p class="note" id="p-icsmsg"></p>
     </div>
     <div id="p-list"></div>
@@ -1305,7 +1330,7 @@ window.addEventListener('load',pdfOn);
 (async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){DL=null}pdfOn()})();
 let OWL=null;
 try{const sym=document.getElementById('owl'),svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112" width="300" height="336">'+sym.innerHTML+'</svg>',im=new Image();
-  im.onload=()=>{try{const c=document.createElement('canvas');c.width=300;c.height=336;const g=c.getContext('2d');g.fillStyle='#1d2bd8';g.fillRect(0,0,300,336);g.drawImage(im,0,0,300,336);OWL=c.toDataURL('image/jpeg',0.9)}catch(e){OWL=null}};
+  im.onload=()=>{try{const c=document.createElement('canvas');c.width=300;c.height=336;const g=c.getContext('2d');g.fillStyle='#0F4761';g.fillRect(0,0,300,336);g.drawImage(im,0,0,300,336);OWL=c.toDataURL('image/jpeg',0.9)}catch(e){OWL=null}};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}catch(e){OWL=null}
 const cl=s=>String(s).replace(/[—–]/g,'-').replace(/[“”]/g,'"').replace(/[^\x00-\xFF]/g,'');
 const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),W=215.9,M=18,TW=W-2*M;let y;
@@ -1319,13 +1344,13 @@ const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   rep.items.forEach(([k,v],i)=>{const L=doc.splitTextToSize(cl(v),TW-58);brk(L.length*5+3);doc.setFont('helvetica','bold');doc.setTextColor(91,90,102);doc.text(cl(k),M,y);
     doc.setTextColor(i?20:29,i?17:43,i?15:216);doc.setFont('helvetica',i?'normal':'bold');doc.text(L,M+58,y);y+=L.length*5+3});
   if(rep.img){const h=TW*rep.img.h/rep.img.w;y+=2;brk(h+6);try{doc.addImage(rep.img.data,'PNG',M,y,TW,h);y+=h+4}catch(e){}}
-  (rep.tables||(rep.rows?[{h:['Hito','Detalle','Fecha'],rows:rep.rows}]:[])).forEach(tb=>{y+=4;brk(16);if(tb.t){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(29,43,216);doc.text(cl(tb.t),M,y);y+=7;doc.setFontSize(10.5)}
+  (rep.tables||(rep.rows?[{h:['Hito','Detalle','Fecha'],rows:rep.rows}]:[])).forEach(tb=>{y+=4;brk(16);if(tb.t){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(15,71,97);doc.text(cl(tb.t),M,y);y+=7;doc.setFontSize(10.5)}
     doc.setDrawColor(220,220,227);doc.setFont('helvetica','bold');doc.setTextColor(91,90,102);doc.text(cl(tb.h[0]),M,y);doc.text(cl(tb.h[1]),M+48,y);doc.text(cl(tb.h[2]),W-M,y,{align:'right'});y+=2;doc.line(M,y,W-M,y);y+=5;
     doc.setTextColor(20,17,15);tb.rows.forEach(r=>{const A=doc.splitTextToSize(cl(r[0]),45),B=doc.splitTextToSize(cl(r[1]),TW-48-26),h=Math.max(A.length,B.length)*5;brk(h+4);
       doc.setFont('helvetica','bold');doc.text(A,M,y);doc.setFont('helvetica','normal');doc.text(B,M+48,y);doc.text(cl(r[2]),W-M,y,{align:'right'});y+=h;doc.line(M,y-2,W-M,y-2);y+=3})});
   rep.notes.forEach(n=>{const L=doc.splitTextToSize(cl('Nota: '+n),TW);brk(L.length*5+4);y+=2;doc.setTextColor(138,90,0);doc.text(L,M,y);y+=L.length*5});
-  const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setDrawColor(29,43,216);doc.setLineWidth(.4);doc.line(M,264,W-M,264);
-    doc.setFontSize(9.5);doc.setTextColor(29,43,216);doc.setFont('helvetica','bold');doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos'),M,269.5);
+  const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setDrawColor(15,71,97);doc.setLineWidth(.4);doc.line(M,264,W-M,264);
+    doc.setFontSize(9.5);doc.setTextColor(15,71,97);doc.setFont('helvetica','bold');doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos'),M,269.5);
     doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(91,90,102);doc.text(cl('Generado el '+fmt(today())+' · consultoresyproyectosintegral@gmail.com · WhatsApp 311 593 4074'),M,274);doc.text('Pág. '+p+' de '+N,W-M,269.5,{align:'right'})}
   return doc.output('arraybuffer')};
 /* guarda un archivo: en iPhone con Compartir, en lo demás como descarga */
@@ -1429,7 +1454,7 @@ const kCalc=Kx=>{const ini=fromISO(Kx.ini),h=Kx.t==='h';
 
 /* línea de tiempo gráfica (SVG con colores fijos para poder exportarla) */
 const tlSVG=(C,W0)=>{const W=Math.max(320,Math.round(W0||0)),L=12,R=12,lo=C.ini,hi=C.end,sp=hi-lo+1,X=n=>+(L+(n-lo)/sp*(W-L-R)).toFixed(1),T=today();
-  const segs=C.segs.slice().sort((p,q)=>p.a-q.a),RH=42,TOP=40,H=TOP+segs.length*RH+40,col={i:'#1d2bd8',p:'#5b66ee',t:'#aab0f5'};
+  const segs=C.segs.slice().sort((p,q)=>p.a-q.a),RH=42,TOP=40,H=TOP+segs.length*RH+40,col={i:'#0F4761',p:'#3E7A96',t:'#9DC0D1'};
   let g='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="Inter,Arial,sans-serif" role="img" aria-label="Línea de tiempo del contrato"><defs><pattern id="hz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde68a"/><rect width="3" height="6" fill="#d97706"/></pattern></defs><rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
   g+='<line x1="'+L+'" y1="30" x2="'+(W-R)+'" y2="30" stroke="#c9c9d4"/>';
   const A=P(lo),B=P(hi),m0=A.y*12+A.m-1,nM=B.y*12+B.m-1-m0+1,step=Math.max(1,Math.ceil(nM/Math.max(2,Math.floor((W-L-R)/58))));
@@ -1437,9 +1462,9 @@ const tlSVG=(C,W0)=>{const W=Math.max(320,Math.round(W0||0)),L=12,R=12,lo=C.ini,
     g+='<line x1="'+x+'" y1="26" x2="'+x+'" y2="'+(H-34)+'" stroke="#ececf2"/><text x="'+(x+3)+'" y="21" font-size="11" fill="#5b5a66">'+MES[mm-1].slice(0,3)+' '+String(yy).slice(2)+'</text>'}
   segs.forEach((s,i)=>{const y=TOP+i*RH,x1=X(s.a),x2=Math.max(X(s.b+1),x1+3),lab=s.l+' · '+fmt(s.a)+(s.b>s.a?' – '+fmt(s.b):''),est=lab.length*6.1,tx=Math.max(L,Math.min(x1,W-R-est));
     g+='<text x="'+tx.toFixed(1)+'" y="'+(y+11)+'" font-size="11.5" fill="#14110f">'+esc(lab)+'</text><rect x="'+x1+'" y="'+(y+16)+'" width="'+(x2-x1).toFixed(1)+'" height="14" rx="3" fill="'+(s.k==='s'?'url(#hz)':col[s.k])+'"/>'});
-  const xe=X(hi+1);g+='<line x1="'+xe+'" y1="26" x2="'+xe+'" y2="'+(H-30)+'" stroke="#1d2bd8" stroke-dasharray="4 3"/>';
+  const xe=X(hi+1);g+='<line x1="'+xe+'" y1="26" x2="'+xe+'" y2="'+(H-30)+'" stroke="#0F4761" stroke-dasharray="4 3"/>';
   if(T>=lo&&T<=hi){const xt=X(T)+(W-L-R)/sp/2;g+='<line x1="'+xt.toFixed(1)+'" y1="26" x2="'+xt.toFixed(1)+'" y2="'+(H-30)+'" stroke="#c2261d" stroke-width="2"/><text x="'+xt.toFixed(1)+'" y="'+(H-36+0)+'" font-size="11" font-weight="600" fill="#c2261d" text-anchor="'+(xt>W-60?'end':'start')+'" dx="'+(xt>W-60?-4:4)+'">Hoy</text>'}
-  g+='<text x="'+L+'" y="'+(H-12)+'" font-size="12" fill="#5b5a66">Inicio '+fmt(lo)+'</text><text x="'+(W-R)+'" y="'+(H-12)+'" font-size="12.5" font-weight="700" fill="#1d2bd8" text-anchor="end">Terminación '+fmt(hi)+'</text>';
+  g+='<text x="'+L+'" y="'+(H-12)+'" font-size="12" fill="#5b5a66">Inicio '+fmt(lo)+'</text><text x="'+(W-R)+'" y="'+(H-12)+'" font-size="12.5" font-weight="700" fill="#0F4761" text-anchor="end">Terminación '+fmt(hi)+'</text>';
   return{svg:g+'</svg>',w:W,h:H}};
 let kTL=null;
 const drawTL=()=>{const el=$('k-tl');if(el&&kTL&&el.clientWidth)el.innerHTML=tlSVG(kTL,el.clientWidth-18).svg};
@@ -1630,8 +1655,14 @@ const alertsRun=()=>{const T=today(),L=[];
     const C=p.hit.find(H=>H.k==='cie'),dc=C?fromISO(C.f):null,pend=p.docs.filter(d=>!d.ok).length;
     if(p.est==='prep'&&dc!==null&&dc>=T&&dc-T<=7&&pend)L.push([T,(pend===1?'Falta 1 documento':'Faltan '+pend+' documentos')+' para la oferta (cierre el '+fmt(dc)+(C.h?' a las '+hm(C.h):'')+') · '+nm,1])});
   return L.filter(a=>a[2]||(a[0]-T<=45&&a[0]-T>=-30)).sort((a,b)=>(b[2]||0)-(a[2]||0)||a[0]-b[0])};
-const alertsHTML=(S,n)=>S.length?S.slice(0,n||S.length).map(a=>'<li>'+(a[2]?'<span class="sem r">Acción</span>':semH(a[0]))+'<span>'+esc(a[1])+'</span><span>'+(a[2]?'':fmt(a[0]))+'</span></li>').join('')
-    :'<li><span class="note" style="margin:0">'+(DB.list.length||PDB.list.length?'Nada vence en los próximos 45 días.':PF==='ofe'?'Aún no hay procesos ni contratos guardados.':'Aún no hay contratos guardados.')+'</span></li>';
+let ALG=0;
+const alertsHTML=(S,n)=>{if(!S.length)return alEmpty();const T=today(),k=n||3,G=[['r','Urgente',[]],['a','Esta semana',[]],['v','Próximos',[]]];
+  S.forEach(a=>{const d=a[0]-T;G[a[2]||d<=2?0:d<=7?1:2][2].push(a)});
+  return G.filter(g=>g[2].length).map(g=>{const id='alg'+(++ALG);
+    return'<li class="alg '+g[0]+'"><span>'+g[1]+'</span><small>'+g[2].length+'</small></li>'+g[2].map((a,i)=>'<li class="ali'+(i>=k?' alx':'')+'" data-g="'+id+'"'+(i>=k?' hidden':'')+'>'+(a[2]?'<span class="sem r">Acción</span>':semH(a[0]))+'<span class="alt">'+esc(a[1])+'</span><span class="ald">'+(a[2]?'':fmt(a[0]))+'</span></li>').join('')+
+      (g[2].length>k?'<li class="alm"><button class="lnk" type="button" data-almore="'+id+'">Ver '+(g[2].length-k)+' más</button></li>':'')}).join('')};
+const alEmpty=()=>'<li><span class="note" style="margin:0">'+(DB.list.length||PDB.list.length?'Nada vence en los próximos 45 días.':PF==='ofe'?'Aún no hay procesos ni contratos guardados.':'Aún no hay contratos guardados.')+'</span></li>';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-almore]');if(!b)return;document.querySelectorAll('[data-g="'+b.dataset.almore+'"]').forEach(l=>l.hidden=false);b.parentElement.remove()});
 /* pantalla de Inicio: saludo y resumen */
 const iRun=()=>{const T=today(),S=alertsRun(),h=new Date().getHours();
   $('i-hi').textContent=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
@@ -1642,7 +1673,7 @@ const iRun=()=>{const T=today(),S=alertsRun(),h=new Date().getHours();
   const K_=(cl,v,t,s)=>'<a class="kpi '+cl+'" href="#supervision"><b'+(/\//.test(String(v))?' class="dt"':'')+'>'+v+'</b><span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+'</a>';
   $('i-kpi').innerHTML=K_('bl',act,act===1?'Contrato en ejecución':'Contratos en ejecución',pl(DB.list.length,'guardado','guardados'))+K_(ac?'r':'v',ac,'Requieren acción',ac?'Pólizas, liquidación o requerimientos':'Nada urgente')+
     K_(req?'a':'v',req,'Requerimientos sin respuesta','')+K_('bl',nx?fmt(nx[0]):'—','Próximo vencimiento',nx?esc(nx[1]):'');
-  $('i-alerts').innerHTML=alertsHTML(S,6);
+  $('i-alerts').innerHTML=alertsHTML(S,3);
   const st=$('lic-st');$('i-lic').innerHTML=st?st.innerHTML:'';$('i-buy').textContent=LIC?'Renovar o ver planes':'Ver planes';if(PF==='ofe')iOfe(S)};
 const stH=s=>'<span class="sem '+s[0]+'">'+s[1]+'</span>';
 /* estado de una póliza y del contrato (para la tabla y la ficha) */
@@ -1676,9 +1707,10 @@ const fichaHTML=c=>{const C=cEnd(c),T=today();
   let x='<div class="btns" style="margin:0 0 12px"><button class="btn ghost sm" type="button" data-back>← Mis contratos</button></div><div class="panel"><div class="ftit"><h2>'+esc(c.ref||'Contrato sin nombre')+'</h2>'+stH(cStat(c))+'</div>';
   const su=secUrl(c.secop);
   if(su||c.np)x+='<div class="secop">'+(c.np?'<span>Proceso <b>'+esc(c.np)+'</b></span>':'')+(su?'<a class="btn ghost sm" href="'+esc(su)+'" target="_blank" rel="noopener">Abrir en SECOP ↗</a>':'')+'</div>';
-  x+='<h3>Datos del contrato</h3>'+kv([['Entidad',esc(c.ent)||'—'],['Contratista',esc(c.ctr)||'—'],['Correo del contratista',esc(c.ctrm)||'—'],['Supervisor',esc(c.sup)||'—'],['Aseguradora',esc(c.aseg)||'—'],['Correo de la aseguradora',esc(c.asm)||'—'],['Ciudad',esc(c.ciu)||'—'],['Fecha de inicio',C?fmt(C.ini):'—'],
+  const OP=[['Entidad',c.ent],['Contratista',c.ctr],['Correo del contratista',c.ctrm],['Supervisor',c.sup],['Aseguradora',c.aseg],['Correo de la aseguradora',c.asm],['Ciudad',c.ciu]],OV=OP.filter(r=>r[1]),ON=OP.length-OV.length;
+  x+='<h3>Datos del contrato</h3>'+kv([...OV.map(r=>[r[0],esc(r[1])]),['Fecha de inicio',C?fmt(C.ini):'—'],
     ['Plazo inicial',C?esc(qtxt(C.q0))+' (terminaba el '+fmt(C.R0.end)+')':'—'],['Terminación vigente',C?'<b>'+fmt(C.end)+'</b>':'—'],
-    ['Tiempo',C?(T<C.ini?'Inicia en '+pl(C.ini-T,'día','días'):T>C.end?'Terminó hace '+pl(T-C.end,'día','días'):'Faltan '+pl(C.end-T,'día','días')):'—']]);
+    ['Tiempo',C?(T<C.ini?'Inicia en '+pl(C.ini-T,'día','días'):T>C.end?'Terminó hace '+pl(T-C.end,'día','días'):'Faltan '+pl(C.end-T,'día','días')):'—']])+(ON?'<p class="note" style="margin:8px 0 0">'+(ON===1?'Falta 1 dato':'Faltan '+ON+' datos')+' (correos, aseguradora, ciudad…). <button class="lnk" type="button" data-edit>Completar datos</button></p>':'');
   if(C){x+=(PRO?'<h3>Línea de tiempo</h3><div class="tl" id="f-tl"></div>':'')+
     '<h3>Hitos</h3><div class="scroll"><table class="mini"><thead><tr><th>Hito</th><th>Detalle</th><th>Fecha</th></tr></thead><tbody>'+C.rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="n">'+fmt(r[2])+'</td></tr>').join('')+'</tbody></table></div>'}
   else x+='<p class="note">Sin hitos. Pulse <b>Editar</b> y escriba la fecha de inicio y el plazo.</p>';
@@ -1733,7 +1765,7 @@ const sRun=()=>{const home=$('s-home'),fic=$('s-fic');kedHome();
   if(c){home.hidden=true;fic.hidden=false;fic.innerHTML=fichaHTML(c);FC=cEnd(c);drawF();return}
   SEL=null;FC=null;home.hidden=false;fic.hidden=true;fic.innerHTML='';
   $('s-lock').innerHTML=PRO?'':lockHTML('Supervisión de contratos','Guarde varios contratos, controle las pólizas con semáforo, calcule hasta cuándo deben ampliarse y envíe los vencimientos al calendario del celular.');
-  $('s-alerts').innerHTML=alertsHTML(alertsRun());$('s-list').innerHTML=sList()};
+  $('s-alerts').innerHTML=alertsHTML(alertsRun(),2);$('s-list').innerHTML=sList()};
 $('s-fic').addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.money!==undefined){const n=mny(t.value);t.value=n?cop(n):''}});
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const blankK=()=>({ini:'',ref:'',a:'',m:'',d:'',t:'c',r:false,ev:[]});
@@ -1966,7 +1998,7 @@ const pRun=()=>{const p=pCur(),home=$('p-home'),fic=$('p-fic');
   PSEL=null;home.hidden=false;fic.hidden=true;fic.innerHTML='';
   $('p-lock').innerHTML=PRO?'':lockHTML('Procesos de selección','Lleve el control de los procesos en los que participa: cronograma con avisos, documentos de la oferta y paso a contrato si lo gana.');
   const A=alertsRun().filter(a=>PDB.list.some(p=>a[1].endsWith(' · '+pNom(p))));
-  $('p-alerts').innerHTML=A.length?alertsHTML(A,8):'<li><span class="note" style="margin:0">'+(PDB.list.length?'No hay fechas en los próximos 45 días.':'Aún no hay procesos guardados.')+'</span></li>';
+  $('p-alerts').innerHTML=A.length?alertsHTML(A,2):'<li><span class="note" style="margin:0">'+(PDB.list.length?'No hay fechas en los próximos 45 días.':'Aún no hay procesos guardados.')+'</span></li>';
   $('p-list').innerHTML=pList()};
 const pRender=()=>{const y=scrollY,a=document.activeElement,d=a&&a.dataset||{};
   const sel=a&&pf.contains(a)?(a.id?'#'+a.id:d.hf?'[data-h="'+d.h+'"][data-hf="'+d.hf+'"]':d.d!==undefined?'[data-d="'+d.d+'"]':''):'';
@@ -2114,7 +2146,7 @@ const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;if(!asAc
   const last=$('as-log').lastElementChild;if(last)last.scrollIntoView({block:'start',behavior:'smooth'})};
 const AS_EXCL='El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido.';
 const asAcepto=()=>{try{return localStorage.getItem(KEY+'-asok')==='1'}catch(e){return true}};
-const asAcepUI=()=>{$('as-acep').hidden=asAcepto();$('as-legal').classList.toggle('pide',!asAcepto())};
+const asAcepUI=()=>{$('as-acep').hidden=asAcepto();$('as-legal').classList.toggle('pide',!asAcepto());if(!asAcepto())$('as-legal').open=true};
 $('as-acepto').addEventListener('click',()=>{try{localStorage.setItem(KEY+'-asok','1')}catch(e){}asAcepUI()});
 /* ---- PDF y envío de una consulta ---- */
 const asTxt=h=>{const d=document.createElement('div');d.innerHTML=String(h).replace(/<br\s*\/?>/gi,'\n').replace(/<li>/gi,'\n- ').replace(/<\/(p|ul|ol)>/gi,'\n');return d.textContent.replace(/\n{3,}/g,'\n\n').trim()};
@@ -2125,7 +2157,7 @@ const asDatos=async i=>{const h=asHist(),m=h[i];if(!m||m.r!=='bot')return null;l
 const asMkPDF=D=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),W=215.9,M=20,TW=W-2*M;let y;
   const brk=n=>{if(y+n>256){doc.addPage();y=22}};
   const par=(t,sz,st,col)=>{doc.setFont('helvetica',st);doc.setFontSize(sz);doc.setTextColor(...col);cl(t).split('\n').forEach(p=>{const L=doc.splitTextToSize(p||' ',TW);L.forEach(l=>{brk(sz*.45);doc.text(l,M,y);y+=sz*.45})})};
-  const tit=t=>{y+=4;brk(12);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(29,43,216);doc.text(cl(t),M,y);y+=2;doc.setDrawColor(220,220,227);doc.line(M,y,W-M,y);y+=6};
+  const tit=t=>{y+=4;brk(12);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(15,71,97);doc.text(cl(t),M,y);y+=2;doc.setDrawColor(220,220,227);doc.line(M,y,W-M,y);y+=6};
   doc.setFillColor(29,43,216);doc.rect(0,0,W,30,'F');if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(cl('Consulta de asesoría contractual'),M,15);
   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
@@ -2133,13 +2165,13 @@ const asMkPDF=D=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   tit('Pregunta');par(D.q,11,'bold',[20,17,15]);
   tit('Respuesta');par(D.r,11,'normal',[20,17,15]);
   if(D.src.length){tit('Fuentes consultadas');D.src.forEach((s,k)=>{doc.setFont('helvetica','normal');doc.setFontSize(10.5);const L=doc.splitTextToSize(cl((k+1)+'. '+s.n),TW);brk(L.length*4.8+5);doc.setTextColor(20,17,15);doc.text(L,M,y);y+=L.length*4.8;
-    doc.setFontSize(8.5);doc.setTextColor(29,43,216);const U=doc.splitTextToSize(s.u,TW-5);U.forEach(u=>{doc.textWithLink(u,M+5,y,{url:s.u});y+=3.8});y+=1.5})}
+    doc.setFontSize(8.5);doc.setTextColor(15,71,97);const U=doc.splitTextToSize(s.u,TW-5);U.forEach(u=>{doc.textWithLink(u,M+5,y,{url:s.u});y+=3.8});y+=1.5})}
   {doc.setFont('helvetica','normal');doc.setFontSize(8.5);const L=doc.splitTextToSize(cl(AS_EXCL),TW-8),hh=L.length*3.7+11;y+=6;brk(hh);
     doc.setFillColor(255,249,230);doc.setDrawColor(247,183,51);doc.setLineWidth(.5);doc.roundedRect(M,y,TW,hh,2,2,'FD');
     doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(107,78,0);doc.text(cl('EXCLUSIÓN DE RESPONSABILIDAD'),M+4,y+6);
     doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(L,M+4,y+10.5);y+=hh}
-  const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setDrawColor(29,43,216);doc.setLineWidth(.4);doc.line(M,264,W-M,264);
-    doc.setFontSize(9.5);doc.setTextColor(29,43,216);doc.setFont('helvetica','bold');doc.text(cl('SIS*P*SEC · Asesoría'),M,269.5);
+  const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setDrawColor(15,71,97);doc.setLineWidth(.4);doc.line(M,264,W-M,264);
+    doc.setFontSize(9.5);doc.setTextColor(15,71,97);doc.setFont('helvetica','bold');doc.text(cl('SIS*P*SEC · Asesoría'),M,269.5);
     doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(91,90,102);doc.text(cl('Generado el '+fmt(today())+' · consultoresyproyectosintegral@gmail.com · WhatsApp 311 593 4074'),M,274);doc.text('Pág. '+p+' de '+N,W-M,269.5,{align:'right'})}
   return new Blob([doc.output('arraybuffer')],{type:'application/pdf'})};
 const asAccion=async(btn,enviar)=>{const say=sayer(btn);if(!window.jspdf)return say('Sin generador de PDF');
