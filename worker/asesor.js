@@ -11,7 +11,7 @@
  *
  * Variables del Worker (Settings > Variables and Secrets):
  *   ANTHROPIC_API_KEY  (secreto, obligatoria)  llave de la API de Claude. Nunca va en el código.
- *   ORIGEN             (recomendada)  https://fapeva17-cyber.github.io  (solo la app puede usar el Worker)
+ *   ORIGEN             (recomendada)  https://fapeva17-cyber.github.io  (solo la app puede usar el Worker; https://sispsec.pages.dev también se acepta)
  *   MODELO             (opcional)  por defecto claude-opus-5-6
  *   ESFUERZO           (opcional)  low | medium | high. Por defecto medium
  *   LIMITE_LICENCIA    (opcional)  preguntas al día por licencia Pro (código con "pl":"p"). Por defecto 5
@@ -241,8 +241,9 @@ async function asesorar(body, env) {
 export default {
   async fetch(req, env) {
     const origen = req.headers.get('Origin') || '';
-    const permitido = !env.ORIGEN || origen === env.ORIGEN;
-    const cors = { 'Access-Control-Allow-Origin': env.ORIGEN || '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
+    const origenes = env.ORIGEN ? [env.ORIGEN, 'https://sispsec.pages.dev'] : [];
+    const permitido = !origenes.length || origenes.includes(origen);
+    const cors = { 'Access-Control-Allow-Origin': origenes.length ? (permitido ? origen : origenes[0]) : '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
     const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '');
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });

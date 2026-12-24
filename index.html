@@ -881,6 +881,35 @@ body .pgr{text-transform:none!important;letter-spacing:0!important;font-size:15p
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id alias set_config startSessionRecording stopSessionRecording captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https://us.i.posthog.com',defaults:'2026-08-30',person_profiles:'identified_only',autocapture:false,disable_session_recording:true,capture_dead_clicks:false,disable_surveys:true});
 </script>
+<script>
+/* Mudanza: la app pasó de fapeva17-cyber.github.io/sispsec a sispsec.pages.dev. Los datos viajan en el enlace (#migrar=), nunca a un servidor. */
+(function(){var NUEVO='https://sispsec.pages.dev/',VIEJO='fapeva17-cyber.github.io';
+var b64=function(u){var s='';for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+var unb64=function(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+var pipe=async function(u,T){if(!window[T])return null;return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new window[T]('gzip'))).arrayBuffer())};
+if(location.hostname===VIEJO){
+  var keys=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('sps1')===0)keys.push(k)}}catch(e){}
+  var h=location.hash.slice(1);
+  if(!keys.length){location.replace(NUEVO+(h?'#'+h:''));return}
+  window.SPS_MUDANZA=async function(){var o={h:h,d:{}};keys.forEach(function(k){o.d[k]=localStorage.getItem(k)});
+    var raw=new TextEncoder().encode(JSON.stringify(o)),z=await pipe(raw,'CompressionStream');
+    location.href=NUEVO+'#migrar='+(z?'z':'p')+b64(z||raw)};
+  document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='mudanza';
+    d.innerHTML='<div><b>SIS*P*SEC tiene nueva dirección</b><p>Ahora está en <b>sispsec.pages.dev</b>. Toque el botón para pasar sus contratos, procesos y su licencia. Sus datos viajan directamente de este equipo a la nueva dirección.</p><button type="button" id="mud-go">Pasar mis datos y abrir la nueva dirección</button><p class="s">Si tiene la app instalada, después instálela de nuevo desde la nueva dirección y borre el ícono anterior.</p></div>';
+    document.body.appendChild(d);document.getElementById('mud-go').onclick=function(){this.disabled=true;this.textContent='Pasando sus datos…';window.SPS_MUDANZA()}});
+  return}
+var m=/^#migrar=([zp])([\w-]+)/.exec(location.hash);
+if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]==='z')u=await pipe(u,'DecompressionStream');
+  var o=JSON.parse(new TextDecoder().decode(u));Object.keys(o.d||{}).forEach(function(k){if(k.indexOf('sps1')===0&&o.d[k]!=null)localStorage.setItem(k,o.d[k])});
+  try{localStorage.setItem('sps1-mudado','1')}catch(e){}
+  location.replace(location.pathname+'#'+(o.h&&!/^migrar=/.test(o.h)?o.h:'inicio'));location.reload()}
+  catch(e){alert('No se pudieron pasar los datos. Descargue la copia de respaldo en la dirección anterior y restáurela aquí.');location.replace(location.pathname+'#inicio');location.reload()}})()}
+})();
+</script>
+<style>#mudanza{position:fixed;inset:0;z-index:99999;background:#0F4761e6;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif}
+#mudanza>div{background:#fff;border-radius:22px;padding:26px 24px;max-width:440px;color:#13283A;box-shadow:0 30px 60px #0006}
+#mudanza b{font-size:20px;color:#0F4761}#mudanza p{margin:10px 0 0;line-height:1.5}#mudanza p.s{font-size:13.5px;color:#5B6B79}
+#mudanza button{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:14px;background:#0F4761;color:#fff;font-weight:700;font-size:16px;cursor:pointer}</style>
 </head>
 <body>
 <header class="top">
@@ -1545,7 +1574,7 @@ posthog.init('phc_yJ74HKbXkm3Sa68rAHA3wWefozawqGAbV9mvxaSRf7ic',{api_host:'https
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión 1.11.2 · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión 1.12 · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -2436,7 +2465,7 @@ const route=async()=>{const h=location.hash.slice(1);
   if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
-const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.11.2'},o||{}))}catch(_){}};
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.12.0'},o||{}))}catch(_){}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-manual]'))ph('manual_descargado');const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:PLAN_N[a.dataset.pay]||'otro'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;
