@@ -1923,7 +1923,7 @@ $('x-list').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if
 const MODO='pago',PRUEBA=7;
 /* ENLACES DE PAGO: pegue aquí los enlaces de Wompi o Mercado Pago. Mientras estén vacíos, los botones abren WhatsApp. */
 /* bm/ba = Básico mensual/anual · pm = Pro con Asesoría mensual */
-const PAGO={bm:'https://checkout.wompi.co/l/ImaeVV',ba:'https://checkout.wompi.co/l/GPjZig',pm:'https://checkout.wompi.co/l/4iwVHw'},AVISO=5;
+const PAGO={bm:'https://checkout.wompi.co/l/RQ4GEo',ba:'https://checkout.wompi.co/l/Sj6fXq',pm:'https://checkout.wompi.co/l/iTBumg'},AVISO=5;
 const PLAN_N={bm:'Básico mensual',ba:'Básico anual',pm:'Pro con Asesoría mensual'};
 const esProA=l=>!!l&&l.pl==='p';
 /* límite de equipos por código: dirección del servidor de activaciones (Cloudflare Worker). Vacío = sin límite */
@@ -2465,7 +2465,7 @@ const route=async()=>{const h=location.hash.slice(1);
   if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
-const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.12.0'},o||{}))}catch(_){}};
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.12.1'},o||{}))}catch(_){}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-manual]'))ph('manual_descargado');const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:PLAN_N[a.dataset.pay]||'otro'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;
