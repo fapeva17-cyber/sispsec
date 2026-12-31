@@ -930,12 +930,36 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
 .mv-wm{position:absolute;inset:-20%;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-28deg);pointer-events:none;opacity:.10;font:600 15px/1.2 Inter,system-ui,sans-serif;color:#1b1f4a;white-space:nowrap;gap:70px 40px}
 .mv-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#555;font-size:15px}
 @media(max-width:620px){.mv-bar select{flex:1 1 60%}#mv-prev{order:2}.mv-bar .mv-pos{order:3;flex:1 1 0;min-width:0;font-size:13px}#mv-next{order:4}.mv-bar{margin:0 -4px}}
+#mv-view.mv-fs{position:fixed;inset:0;z-index:60;background:#20232b;display:flex!important;flex-direction:column;padding:0 0 env(safe-area-inset-bottom,0)}
+#mv-view.mv-fs .mv-bar{position:static;background:#fff;padding:8px 10px calc(8px);margin:0;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+#mv-view.mv-fs .mv-page{flex:1;width:100%;max-width:none;aspect-ratio:auto;border-radius:0;background:#20232b;box-shadow:none;min-height:0}
+.mv-page.mv-z{overflow:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.mv-page.mv-z img{width:200%;height:auto;max-width:none}
+#mv-view.mv-fs .mv-page.mv-z img{width:auto;height:200%}
+body.mv-lock-scroll{overflow:hidden}
+#mv-view.mv-fs .mv-msg{color:#e5e7eb}
+@media(max-width:620px){#mv-zoom,#mv-full{order:5;flex:1 1 40%}}
 @media print{#v-manual{display:none!important}}
 </style>
 <style>
 /* ===== Consulta SECOP (datos abiertos de Colombia Compra Eficiente) ===== */
 #v-secop [hidden]{display:none!important}
 #v-secop .sc-intro{color:var(--mut);margin:4px 0 14px;max-width:70ch}
+.sc-ql{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.sc-qrow{display:flex;gap:8px}
+.sc-qrow input{flex:1;min-width:0;font-size:17px;padding:12px 14px;min-height:50px}
+.sc-qrow .btn{flex:none;min-height:50px;padding:0 18px;font-size:16px}
+.sc-hint{margin:8px 0 0;color:var(--mut);font-size:13.5px}
+.sc-ej{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;margin:2px 2px;min-height:32px}
+.sc-mf{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.sc-mf>summary{cursor:pointer;font-weight:600;color:var(--blue);padding:8px 0;min-height:40px;display:flex;align-items:center;gap:6px}
+.sc-mf>summary #sc-mfn{background:var(--blue);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.sc-mf>summary #sc-mfn:empty{display:none}
+.sc-rbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 6px;box-shadow:var(--sh)}
+.sc-rq{flex:1;min-width:140px;font-size:14px;color:var(--mut)}.sc-rq b{color:var(--ink)}
+.sc-load{display:flex;align-items:center;gap:10px}.sc-load::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:scsp 0.8s linear infinite}
+@keyframes scsp{to{transform:rotate(360deg)}}
+@media(max-width:620px){.sc-qrow .btn{padding:0 14px}.sc-rq{order:3;flex-basis:100%}}
 .sc-form .row{margin-top:2px}
 .sc-src{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
 .sc-src label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500}
@@ -987,6 +1011,7 @@ body .quick .c2{background:linear-gradient(135deg,#15803D,#0F766E)}
 body .quick .c3{background:linear-gradient(135deg,#2F55D4,#1E3FB8)}
 body .quick .c4{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
 body .quick .c5{background:linear-gradient(135deg,#B45309,#92400E)}
+body .quick .c6{background:linear-gradient(135deg,#0E7490,#155E75)}
 .quick a small{color:#fff}
 button.help,button.hoy,.hoy{position:relative}
 button.help::after,button.hoy::after,.hoy::after{content:"";position:absolute;inset:-10px -8px}
@@ -1122,6 +1147,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <div class="panel qpanel"><h2>Accesos rápidos</h2>
       <div class="quick">
         <a href="#plazo" class="c3"><span class="ic" aria-hidden="true">⏱️</span><b>Calcular un plazo</b><small>Días hábiles o calendario</small></a>
+        <a href="#manual" class="c6"><span class="ic" aria-hidden="true">📘</span><b>Manual visual</b><small>179 páginas ilustradas</small></a>
         <a href="#procesos" id="i-newp" class="only-ofe c1"><span class="ic" aria-hidden="true">💼</span><b>Nuevo proceso</b><small>Cierre, documentos y subsanación</small></a>
         <a href="#contrato" class="only-ent c4"><span class="ic" aria-hidden="true">🚩</span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
         <a href="#supervision" id="i-new" class="c2"><span class="ic" aria-hidden="true">📄</span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
@@ -1209,12 +1235,15 @@ h2[tabindex="-1"]:focus{outline:none}
   <h2>Consulta SECOP</h2>
   <p class="sc-intro">Busque contratos de cualquier entidad del país en los datos abiertos de Colombia Compra Eficiente: SECOP I, SECOP II y Tienda Virtual del Estado. Necesita internet.</p>
   <form class="panel sc-form" id="sc-f" autocomplete="off">
+    <label for="sc-q" class="sc-ql">¿Qué contratos busca?</label>
+    <div class="sc-qrow"><input id="sc-q" type="search" enterkeyhint="search" placeholder="Nombre, cédula u objeto"><button class="btn" type="submit" id="sc-go">🔎 Buscar</button></div>
+    <p class="sc-hint">Ejemplos: <button type="button" class="sc-ej">interventoría acueducto</button> <button type="button" class="sc-ej">Alcaldía de Inírida</button> o una cédula.</p>
+    <details class="sc-mf" id="sc-mf"><summary>Más filtros <span id="sc-mfn"></span></summary>
     <div class="row">
-      <div style="grid-column:span 2"><label for="sc-q">Contratista, objeto o entidad</label><input id="sc-q" type="search" placeholder="Ej.: interventoría acueducto, o un nombre"></div>
       <div><label for="sc-en">Buscar las palabras en</label><select id="sc-en"><option value="">Todo el contrato</option><option value="ctr">Nombre del contratista</option><option value="obj">Objeto</option><option value="ent">Entidad</option></select></div>
+      <div><label for="sc-doc">Cédula o NIT del contratista</label><input id="sc-doc" type="text" inputmode="numeric" placeholder="Solo números"></div>
     </div>
     <div class="row">
-      <div><label for="sc-doc">Cédula o NIT del contratista</label><input id="sc-doc" type="text" inputmode="numeric" placeholder="Solo números"></div>
       <div><label for="sc-dep">Departamento de la entidad</label><select id="sc-dep"><option value="">Todos</option><option>Amazonas</option><option>Antioquia</option><option>Arauca</option><option>Atlántico</option><option>Bogotá D.C.</option><option>Bolívar</option><option>Boyacá</option><option>Caldas</option><option>Caquetá</option><option>Casanare</option><option>Cauca</option><option>Cesar</option><option>Chocó</option><option>Córdoba</option><option>Cundinamarca</option><option>Guainía</option><option>Guaviare</option><option>Huila</option><option>La Guajira</option><option>Magdalena</option><option>Meta</option><option>Nariño</option><option>Norte de Santander</option><option>Putumayo</option><option>Quindío</option><option>Risaralda</option><option>San Andrés y Providencia</option><option>Santander</option><option>Sucre</option><option>Tolima</option><option>Valle del Cauca</option><option>Vaupés</option><option>Vichada</option></select></div>
       <div><label for="sc-mun">Municipio</label><input id="sc-mun" type="text" placeholder="Ej.: Inírida"></div>
     </div>
@@ -1223,8 +1252,10 @@ h2[tabindex="-1"]:focus{outline:none}
       <div><label for="sc-y2">Hasta el año</label><select id="sc-y2"></select></div>
     </div>
     <div class="sc-src" role="group" aria-label="Fuentes"><label><input type="checkbox" id="sc-s2" checked> SECOP II</label><label><input type="checkbox" id="sc-s1" checked> SECOP I</label><label><input type="checkbox" id="sc-tv" checked> Tienda Virtual</label></div>
-    <div class="btns"><button class="btn" type="submit" id="sc-go">Buscar contratos</button><button class="btn ghost" type="button" id="sc-clr">Limpiar</button></div>
+    <div class="btns"><button class="btn" type="submit">🔎 Buscar con estos filtros</button><button class="btn ghost" type="button" id="sc-clr">Limpiar</button></div>
+    </details>
   </form>
+  <div class="sc-rbar" id="sc-rbar" hidden><button class="btn ghost sm" type="button" id="sc-back">‹ Nueva búsqueda</button><div class="sc-rq" id="sc-rq"></div><button class="btn ghost sm" type="button" id="sc-edit">Cambiar filtros</button></div>
   <p class="sc-st" id="sc-st" aria-live="polite"></p>
   <div id="sc-res" hidden>
     <div id="sc-prof"></div>
@@ -1251,9 +1282,10 @@ h2[tabindex="-1"]:focus{outline:none}
       <p id="mv-lock-t">El manual completo está disponible para quienes tienen la licencia Pro con Asesoría.</p>
       <div class="btns"><button class="btn" type="button" data-buy>Ver planes</button><a class="btn ghost" href="#info">Activar mi código</a></div></div>
   </div></div>
+  <div id="mv-cont" class="btns" hidden style="margin:0 0 12px"><button class="btn" type="button" id="mv-cont-b"></button></div>
   <div id="mv-idx" class="mv-grid" hidden></div>
   <div id="mv-view" hidden>
-    <div class="mv-bar"><button class="btn ghost sm" type="button" id="mv-back">‹ Índice</button><select id="mv-sel" aria-label="Módulo"></select><span class="mv-pos" id="mv-pos" aria-live="polite"></span><button class="btn ghost sm" type="button" id="mv-prev" aria-label="Página anterior">‹ Anterior</button><button class="btn sm" type="button" id="mv-next" aria-label="Página siguiente">Siguiente ›</button></div>
+    <div class="mv-bar"><button class="btn ghost sm" type="button" id="mv-back">☰ Índice</button><select id="mv-sel" aria-label="Módulo"></select><span class="mv-pos" id="mv-pos" aria-live="polite"></span><button class="btn ghost sm" type="button" id="mv-prev" aria-label="Página anterior">‹ Anterior</button><button class="btn sm" type="button" id="mv-next" aria-label="Página siguiente">Siguiente ›</button><button class="btn ghost sm" type="button" id="mv-zoom" aria-pressed="false" aria-label="Ampliar la página">🔍 Ampliar</button><button class="btn ghost sm" type="button" id="mv-full" aria-pressed="false">⛶ Pantalla completa</button></div>
     <div class="mv-page" id="mv-page"><img id="mv-img" alt="" draggable="false"><div class="mv-msg" id="mv-msg" hidden></div></div>
   </div>
 </section>
@@ -1626,8 +1658,9 @@ h2[tabindex="-1"]:focus{outline:none}
   <details class="gch" id="g-secop"><summary><span class="n">11</span>Consulta SECOP</summary><div class="gb">
    <p>Busca contratos de cualquier entidad del país en los datos abiertos de Colombia Compra Eficiente: SECOP II, SECOP I y Tienda Virtual del Estado.</p>
    <ol class="steps">
-    <li>Escriba el nombre del contratista, una palabra del objeto o la entidad, y elija en <b>Buscar las palabras en</b> dónde buscarlas. También puede buscar por <b>cédula o NIT</b> del contratista.</li>
-    <li>Acote con el departamento, el municipio y los años de firma, y elija las fuentes. Toque <b>Buscar contratos</b>.</li>
+    <li>En la caja de arriba escriba el nombre del contratista, su <b>cédula o NIT</b>, una palabra del objeto o la entidad, y toque <b>🔎 Buscar</b>.</li>
+    <li>Si quiere acotar, abra <b>Más filtros</b>: dónde buscar las palabras, departamento, municipio, años de firma y fuentes. El número junto a "Más filtros" indica cuántos tiene activos.</li>
+    <li>Los resultados se abren en su propia pantalla. Para volver al buscador toque <b>‹ Nueva búsqueda</b> o el botón Atrás del celular; con <b>Cambiar filtros</b> ajusta la misma búsqueda.</li>
     <li>Filtre los resultados por modalidad, tipo o entidad y ordénelos por fecha o por valor. Toque un contrato para ver su ficha y el enlace al SECOP.</li>
     <li>Con el plan Pro con Asesoría tiene además el <b>tablero</b> (valor por año, modalidades, principales contratistas y entidades), el <b>perfil del contratista</b>, la exportación a Excel y el botón <b>Hacerle seguimiento</b>, que crea el contrato en Supervisión con los datos del SECOP.</li>
    </ol>
@@ -1637,8 +1670,9 @@ h2[tabindex="-1"]:focus{outline:none}
   <details class="gch" id="g-mv"><summary><span class="n">12</span>Manual visual de contratación</summary><div class="gb">
    <p>179 páginas ilustradas en 8 módulos, de la planeación a las responsabilidades, con casos prácticos. Viene incluido en el plan Pro con Asesoría.</p>
    <ol class="steps">
-    <li>Vaya a <b>Manual</b> y elija un módulo del índice.</li>
-    <li>Pase las páginas con <b>Anterior</b> y <b>Siguiente</b>, deslizando el dedo o con las flechas del teclado. La app recuerda la última página que vio.</li>
+    <li>Toque <b>Manual visual</b> en los accesos rápidos de Inicio (o en <b>Más › Manual</b>). Se abre directo en la última página que leyó.</li>
+    <li>Pase las páginas con <b>Anterior</b> y <b>Siguiente</b>, deslizando el dedo o con las flechas del teclado. Para ir a otro módulo use la lista de módulos o <b>☰ Índice</b>.</li>
+    <li>Toque <b>⛶ Pantalla completa</b> para leer sin distracciones, y <b>🔍 Ampliar</b> (o toque dos veces la página) para ver la letra pequeña; mueva la página con el dedo.</li>
     <li>La primera vez que abre cada página necesita internet; después la puede ver sin conexión en ese equipo.</li>
    </ol>
    <div class="tip"><b>Uso personal</b>Cada página lleva el nombre de su licencia y la fecha. El manual es para su uso; no se puede reproducir ni compartir.</div>
@@ -1768,7 +1802,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.14</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.15</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -2677,7 +2711,7 @@ const mvBlob=async n=>{if(MVC.has(n))return MVC.get(n);const pr=(async()=>{const
   MVC.set(n,pr);pr.catch(()=>MVC.delete(n));if(MVC.size>8){const[f]=MVC.keys();if(f!==n){MVC.get(f).then(u=>URL.revokeObjectURL(u)).catch(()=>{});MVC.delete(f)}}return pr};
 const mvModDe=n=>{let m=0;MV_INI.forEach((a,i)=>{if(n>=a)m=i});return m};
 const MV_ERR={plan:'Su licencia no es Pro con Asesoría. El manual viene incluido en ese plan.',vencida:'Su licencia venció. Renuévela para seguir viendo el manual.',licencia:'No encontramos una licencia válida en este equipo.',red:'Sin conexión. Conéctese a internet una vez para abrir el manual en este equipo.','sin-clave':'El manual se está activando. Intente de nuevo en unos minutos.',ruta:'El manual se está activando. Intente de nuevo en unos minutos.',servidor:'El servidor del manual no respondió bien. Intente de nuevo en unos minutos.',origen:'El manual solo se abre desde la aplicación oficial.'};
-const mvShow=async n=>{n=Math.max(1,Math.min(MV_TOT,n));MVP=n;try{localStorage.setItem(KEY+'-mvp',String(n))}catch(e){}const m=mvModDe(n);$('mv-sel').value=String(m);
+const mvShow=async n=>{n=Math.max(1,Math.min(MV_TOT,n));if(n!==MVP)mvZoom(false);MVP=n;try{localStorage.setItem(KEY+'-mvp',String(n))}catch(e){}const m=mvModDe(n);$('mv-sel').value=String(m);
   $('mv-pos').textContent='Página '+(n-MV_INI[m]+1)+' de '+MV_MOD[m][1];$('mv-prev').disabled=n<=1;$('mv-next').disabled=n>=MV_TOT;
   const img=$('mv-img'),msg=$('mv-msg');msg.hidden=true;try{const u=await mvBlob(n);if(MVP!==n)return;img.src=u;img.alt='Manual, '+MV_MOD[m][0]+', página '+(n-MV_INI[m]+1);img.hidden=false;
     if(n<MV_TOT)mvBlob(n+1).catch(()=>{})}
@@ -2687,14 +2721,25 @@ const mvOpen=()=>{const pro=esProA(LIC);$('mv-lock').hidden=pro;$('mv-idx').hidd
     $('mv-lock-t').textContent=LIC?'Su licencia actual es Básica. El manual completo viene incluido en la licencia Pro con Asesoría, junto con el asesor.':'El manual completo viene incluido en la licencia Pro con Asesoría, junto con el asesor de contratación.';return}
   if(!$('mv-idx').childElementCount){$('mv-idx').innerHTML=MV_MOD.map((m,i)=>'<button type="button" class="mv-mod" data-mvm="'+i+'"><span class="n">'+(i||'★')+'</span><span><b>'+esc(m[0])+'</b><small>'+m[1]+' páginas</small></span></button>').join('');
     $('mv-sel').innerHTML=MV_MOD.map((m,i)=>'<option value="'+i+'">'+(i?'Módulo '+i+' · ':'')+esc(m[0])+'</option>').join('')}
-  mvWm()};
+  mvWm();
+  /* Al entrar, el manual abre directo en la última página que leyó (o en la portada). */
+  if(!MVSTART){MVSTART=true;let g=1;try{g=+localStorage.getItem(KEY+'-mvp')||1}catch(e){}$('mv-idx').hidden=true;$('mv-cont').hidden=true;$('mv-view').hidden=false;mvShow(g);ph('manual_abierto',{pagina:g})}};
+let MVSTART=false;
+const mvZoom=on=>{const pg=$('mv-page');pg.classList.toggle('mv-z',on);$('mv-zoom').setAttribute('aria-pressed',on);$('mv-zoom').textContent=on?'🔍 Ver completa':'🔍 Ampliar';if(!on)pg.scrollTo(0,0)};
+const mvFull=on=>{const v=$('mv-view');v.classList.toggle('mv-fs',on);document.body.classList.toggle('mv-lock-scroll',on);$('mv-full').setAttribute('aria-pressed',on);$('mv-full').textContent=on?'✕ Salir':'⛶ Pantalla completa';
+  try{if(on&&v.requestFullscreen&&!document.fullscreenElement)v.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
+$('mv-zoom').addEventListener('click',()=>mvZoom(!$('mv-page').classList.contains('mv-z')));
+$('mv-full').addEventListener('click',()=>mvFull(!$('mv-view').classList.contains('mv-fs')));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('mv-view').classList.contains('mv-fs'))mvFull(false)});
+$('mv-cont-b').addEventListener('click',()=>{$('mv-idx').hidden=true;$('mv-cont').hidden=true;$('mv-view').hidden=false;mvShow(MVP);scrollTo(0,0)});
+{let t0=0;$('mv-page').addEventListener('click',()=>{const t=Date.now();if(t-t0<320){mvZoom(!$('mv-page').classList.contains('mv-z'));t0=0}else t0=t})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mvm]');if(!b)return;$('mv-idx').hidden=true;$('mv-view').hidden=false;mvShow(MV_INI[+b.dataset.mvm]);scrollTo(0,0);ph('manual_abierto',{modulo:+b.dataset.mvm})});
-$('mv-back').addEventListener('click',()=>{$('mv-view').hidden=true;$('mv-idx').hidden=false});
+$('mv-back').addEventListener('click',()=>{mvFull(false);mvZoom(false);$('mv-view').hidden=true;$('mv-idx').hidden=false;const m=mvModDe(MVP);$('mv-cont-b').textContent='Seguir leyendo: '+(m?'Módulo '+m+', ':'')+'página '+(MVP-MV_INI[m]+1);$('mv-cont').hidden=false;scrollTo(0,0)});
 $('mv-prev').addEventListener('click',()=>mvShow(MVP-1));$('mv-next').addEventListener('click',()=>mvShow(MVP+1));
 $('mv-sel').addEventListener('change',e=>mvShow(MV_INI[+e.target.value]));
 $('mv-page').addEventListener('contextmenu',e=>e.preventDefault());
-{let x0=null;$('mv-page').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});$('mv-page').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)mvShow(MVP+(dx<0?1:-1))},{passive:true})}
-document.addEventListener('keydown',e=>{if($('v-manual').hidden||$('mv-view').hidden||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')mvShow(MVP+1);if(e.key==='ArrowLeft')mvShow(MVP-1)});
+{let x0=null;$('mv-page').addEventListener('touchstart',e=>{x0=e.touches.length===1&&!$('mv-page').classList.contains('mv-z')?e.touches[0].clientX:null},{passive:true});$('mv-page').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)mvShow(MVP+(dx<0?1:-1))},{passive:true})}
+document.addEventListener('keydown',e=>{if($('v-manual').hidden||$('mv-view').hidden||e.target.closest('input,textarea,select'))return;if(e.key==='Escape'&&$('mv-view').classList.contains('mv-fs'))mvFull(false);if(e.key==='ArrowRight')mvShow(MVP+1);if(e.key==='ArrowLeft')mvShow(MVP-1)});
 /* ===== Consulta SECOP: datos abiertos de Colombia Compra Eficiente (SODA de datos.gov.co, sin clave) ===== */
 const SC_API='https://www.datos.gov.co/resource/',SC_MAX=1000;
 /* Los enlaces de datos.gov.co solo se aceptan si son https (nunca javascript: ni otros esquemas). */
@@ -2729,14 +2774,21 @@ const scPlan=F=>{const out=[],docs=scDocs(F.doc),y1=+F.y1||2005,y2=+F.y2||new Da
   if(F.tv)add('tv','rgxm-mmea','nit_proveedor','departamento','fecha','fecha');
   return out};
 let SC={F:null,all:[],view:[],shown:0,cut:false,busy:false};
+/* Si en la caja principal escriben solo números (cédula o NIT), se buscan como documento. */
+const scMfN=()=>{const n=[$('sc-en').value,$('sc-doc').value.trim(),$('sc-dep').value,$('sc-mun').value.trim(),$('sc-y1').value,$('sc-y2').value].filter(Boolean).length+(['sc-s2','sc-s1','sc-tv'].some(id=>!$(id).checked)?1:0);$('sc-mfn').textContent=n?String(n):''};
+const scMode=m=>{const r=m==='res';$('sc-f').hidden=r;$('v-secop').querySelector('.sc-intro').hidden=r;$('sc-rbar').hidden=!r;if(!r){$('sc-res').hidden=true}else if(SC.all.length&&!SC.busy)$('sc-res').hidden=false};
+const scResumen=F=>{const p=[];if(F.q)p.push('<b>“'+esc(F.q)+'”</b>');if(F.doc)p.push('documento <b>'+esc(F.doc)+'</b>');if(F.dep)p.push(esc(F.dep));if(F.mun)p.push(esc(F.mun));if(F.y1||F.y2)p.push((F.y1||'…')+'–'+(F.y2||'…'));return 'Resultados para '+(p.join(' · ')||'su búsqueda')};
 const scForm=()=>({q:$('sc-q').value.trim(),en:$('sc-en').value,doc:$('sc-doc').value.replace(/\D/g,''),dep:$('sc-dep').value,mun:$('sc-mun').value.trim(),y1:$('sc-y1').value,y2:$('sc-y2').value,s2:$('sc-s2').checked,s1:$('sc-s1').checked,tv:$('sc-tv').checked});
 const scFetch=async(url,ms)=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||45000);try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}};
-const scBuscar=async()=>{if(SC.busy)return;const F=scForm();
+const scBuscar=async()=>{if(SC.busy)return;scMfN();const F=scForm();if(/^[\d.\s-]{5,16}$/.test(F.q)&&F.q.replace(/\D/g,'').length>=5){F.doc=F.q.replace(/\D/g,'');F.q=''}
   if(!F.s2&&!F.s1&&!F.tv){$('sc-st').textContent='Marque al menos una fuente: SECOP II, SECOP I o Tienda Virtual.';return}
   if(F.q.length<3&&!F.doc&&!F.dep&&F.mun.length<3){$('sc-st').textContent='Escriba al menos una palabra (3 letras o más), una cédula o NIT, o elija un departamento.';$('sc-q').focus();return}
   if(+F.y1&&+F.y2&&+F.y1>+F.y2){$('sc-st').textContent='El año inicial no puede ser mayor que el año final.';return}
   if(!navigator.onLine){$('sc-st').textContent='Sin conexión. Conéctese a internet para consultar el SECOP; el resto de la app sigue funcionando.';return}
-  SC.busy=true;$('sc-go').disabled=true;$('sc-st').textContent='Buscando en '+[F.s2&&'SECOP II',F.s1&&'SECOP I',F.tv&&'Tienda Virtual'].filter(Boolean).join(', ')+'…';
+  SC.busy=true;$('sc-go').disabled=true;$('sc-res').hidden=true;$('sc-rq').innerHTML=scResumen(F);
+  /* Los resultados se muestran en su propia pantalla (con Atrás del celular se vuelve al buscador). */
+  if(location.hash!=='#secop/resultados')location.hash='secop/resultados';else scMode('res');scrollTo(0,0);if(document.activeElement)document.activeElement.blur();
+  $('sc-st').className='sc-st sc-load';$('sc-st').textContent='Buscando en '+[F.s2&&'SECOP II',F.s1&&'SECOP I',F.tv&&'Tienda Virtual'].filter(Boolean).join(', ')+'… puede tardar unos segundos.';
   const plan=scPlan(F),res=await Promise.allSettled(plan.map(x=>scFetch(x.url)));let rows=[],fallas=[],cut=false;
   res.forEach((r,i)=>{const src=plan[i].src;if(r.status!=='fulfilled'||!Array.isArray(r.value)){fallas.push(scSI[src]);return}if(r.value.length>=SC_MAX)cut=true;rows=rows.concat(r.value.map(scNorm[src]))});
   const seen=new Set(),ws=scN(F.q).split(' ').filter(w=>w.length>1),wm=scN(F.mun);
@@ -2747,7 +2799,7 @@ const scBuscar=async()=>{if(SC.busy)return;const F=scForm();
   let st=rows.length?pl(rows.length,'contrato encontrado','contratos encontrados')+'.':'No encontramos contratos con esos datos. Pruebe con menos palabras, otro año o sin el municipio.';
   if(cut)st+=' Hay más resultados de los que se muestran: afine la búsqueda (año, departamento o palabras) para verlos todos.';
   if(fallas.length)st+=' No respondió: '+fallas.join(', ')+'. Intente de nuevo en un momento.';
-  $('sc-st').textContent=st;ph('secop_busqueda',{n:rows.length,doc:!!F.doc});scFac();scApply()};
+  $('sc-st').className='sc-st';$('sc-st').textContent=st;ph('secop_busqueda',{n:rows.length,doc:!!F.doc});scFac();scApply()};
 const scOpts=(id,lbl,vals)=>{const cur=$(id).value,c={};vals.forEach(v=>{if(v)c[v]=(c[v]||0)+1});
   $(id).innerHTML='<option value="">'+lbl+'</option>'+Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>'<option value="'+esc(k)+'"'+(k===cur?' selected':'')+'>'+esc(k)+' ('+c[k]+')</option>').join('')};
 const scFac=()=>{$('sc-fm').value='';$('sc-ft').value='';$('sc-fe').value='';scOpts('sc-fm','Todas las modalidades',SC.all.map(r=>scMod(r.mod)));scOpts('sc-ft','Todos los tipos',SC.all.map(r=>r.tipo||'Sin dato'));scOpts('sc-fe','Todos los estados',SC.all.map(r=>r.est||'Sin dato'))};
@@ -2799,7 +2851,12 @@ const scXls=()=>{if(!scPro())return proAsk('Exportar a Excel es una función Pro
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='SISPSEC_consulta_SECOP_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);ph('secop_exportar',{n:R.length})};
 {const y=new Date().getFullYear();let o='<option value="">Cualquiera</option>';for(let i=y;i>=2005;i--)o+='<option>'+i+'</option>';$('sc-y1').innerHTML=o;$('sc-y2').innerHTML=o}
 $('sc-f').addEventListener('submit',e=>{e.preventDefault();scBuscar()});
-$('sc-clr').addEventListener('click',()=>{$('sc-f').reset();SC.all=[];SC.view=[];SC.F=null;$('sc-res').hidden=true;$('sc-st').textContent='';$('sc-q').focus()});
+$('sc-clr').addEventListener('click',()=>{$('sc-f').reset();SC.all=[];SC.view=[];SC.F=null;$('sc-res').hidden=true;$('sc-st').textContent='';scMfN();$('sc-q').focus()});
+$('sc-f').addEventListener('change',scMfN);$('sc-f').addEventListener('input',e=>{if(e.target.id!=='sc-q')scMfN()});
+document.addEventListener('click',e=>{const b=e.target.closest('.sc-ej');if(!b)return;$('sc-q').value=b.textContent;$('sc-doc').value='';scBuscar()});
+$('sc-back').addEventListener('click',()=>{location.hash='secop';setTimeout(()=>$('sc-q').focus(),50)});
+$('sc-edit').addEventListener('click',()=>{location.hash='secop';$('sc-mf').open=true;setTimeout(()=>$('sc-mf').scrollIntoView({block:'start'}),50)});
+if(matchMedia('(min-width:900px)').matches)$('sc-mf').open=true;
 ['sc-fm','sc-ft','sc-fe','sc-or'].forEach(id=>$(id).addEventListener('change',scApply));
 $('sc-more').addEventListener('click',scMore);$('sc-xls').addEventListener('click',scXls);
 $('sc-list').addEventListener('click',e=>{const b=e.target.closest('[data-sci]');if(b)scFicha(+b.dataset.sci)});
@@ -2816,17 +2873,19 @@ const route=async()=>{const h=location.hash.slice(1);
   if(BF&&location.hash!==BF.h){if(BF.d&&!await ask('Tiene un texto sin guardar en la bitácora. ¿Descartarlo?')){history.replaceState(null,'',BF.h);return}BF=null}
   let hv=h;if(h.startsWith('supervision/')){SEL=decodeURIComponent(h.slice(12));hv='supervision'}else if(h==='supervision')SEL=null;
   if(h.startsWith('procesos/')){PSEL=decodeURIComponent(h.slice(9));hv='procesos'}else if(h==='procesos')PSEL=null;
+  if(h==='secop/resultados'){if(!SC.F&&!SC.busy){history.replaceState(null,'','#secop');hv='secop'}else hv='secop'}
   const v=V.includes(hv)?hv:'inicio';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tm=$('t-mas');if(['contrato','entre','calendario','guia','info','manual','secop'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
+  if(v!=='manual'&&$('mv-view').classList.contains('mv-fs'))mvFull(false);
   if(h!==LASTH){const first=LASTH===undefined||LASTH===null;LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v});
     document.title=(VTIT[v]?VTIT[v]+' · ':'')+'SIS*P*SEC';
     /* Para lectores de pantalla: al cambiar de pantalla el foco va al título de la sección. */
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
-  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun()};
+  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP'};
-const APPV='1.14.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.15.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};

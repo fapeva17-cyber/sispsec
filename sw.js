@@ -1,6 +1,6 @@
 /* SIS*P*SEC — funcionamiento sin internet.
    Al publicar una versión nueva, cambie VERSION para que los equipos la descarguen. */
-const VERSION = 'sps-1.14.1';
+const VERSION = 'sps-1.15.0';
 /* Páginas cifradas del Manual visual: caché aparte para no volver a descargarlas en cada versión. */
 const MANUAL = 'spsmv-1';
 const APP = ['./', './manifest.webmanifest', './lib/jspdf.umd.min.js',
