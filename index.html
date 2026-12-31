@@ -910,6 +910,28 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
 #mudanza>div{background:#fff;border-radius:22px;padding:26px 24px;max-width:440px;color:#13283A;box-shadow:0 30px 60px #0006}
 #mudanza b{font-size:20px;color:#0F4761}#mudanza p{margin:10px 0 0;line-height:1.5}#mudanza p.s{font-size:13.5px;color:#5B6B79}
 #mudanza button{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:14px;background:#0F4761;color:#fff;font-weight:700;font-size:16px;cursor:pointer}</style>
+<style>
+/* ===== Manual visual (solo Pro) ===== */
+#v-manual [hidden]{display:none!important}
+#v-manual .mv-intro{color:var(--mut);margin:4px 0 16px;max-width:62ch}
+.mv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mv-mod{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--sh)}
+.mv-mod:hover,.mv-mod:focus-visible{border-color:var(--blue)}
+.mv-mod .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);font:700 17px/1 Inter,system-ui,sans-serif;color:var(--blue)}
+.mv-mod b{display:block;font-size:15.5px;line-height:1.25}.mv-mod small{color:var(--mut);font-size:13px}
+.mv-lock{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:22px;align-items:center}
+.mv-lock img{width:100%;border-radius:12px;box-shadow:var(--sh)}
+@media(max-width:620px){.mv-lock{grid-template-columns:1fr}.mv-lock img{max-width:220px}}
+.mv-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--page,var(--bg));padding:8px 0 10px}
+.mv-bar .mv-pos{flex:1;min-width:150px;font-size:14px;color:var(--mut);text-align:center}
+.mv-bar select{flex:0 1 340px;min-width:0;font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;max-width:100%}
+.mv-page{position:relative;max-width:900px;margin:0 auto;aspect-ratio:3/4;background:#f6f3ec;border-radius:10px;overflow:hidden;box-shadow:var(--sh);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.mv-page img{display:block;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:none;pointer-events:none}
+.mv-wm{position:absolute;inset:-20%;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-28deg);pointer-events:none;opacity:.10;font:600 15px/1.2 Inter,system-ui,sans-serif;color:#1b1f4a;white-space:nowrap;gap:70px 40px}
+.mv-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#555;font-size:15px}
+@media(max-width:620px){.mv-bar select{flex:1 1 60%}#mv-prev{order:2}.mv-bar .mv-pos{order:3;flex:1 1 0;min-width:0;font-size:13px}#mv-next{order:4}.mv-bar{margin:0 -4px}}
+@media print{#v-manual{display:none!important}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -949,6 +971,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M8 13.5h8"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15l-3.5-3.5M20 15.5H5l3.5 3.5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-manual" viewBox="0 0 24 24"><path d="M12 6.5c-2-1.6-4.8-2-8-1.5v13c3.2-.5 6 0 8 1.5 2-1.5 4.8-2 8-1.5V5c-3.2-.5-6-.1-8 1.5Zm0 0v13"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5a2 2 0 0 1 2-2h12V18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1.5h12"/><path d="M9 8h6"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
@@ -970,6 +993,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
     <a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-range"/></svg>Días entre fechas</a>
     <a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a>
     <a href="#asesoria"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Asesoría</a>
+    <a href="#manual"><svg class="ico" aria-hidden="true"><use href="#i-manual"/></svg>Manual</a>
     <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía</a>
     <a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información</a>
   </nav>
@@ -991,6 +1015,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
     <li><a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a></li>
     <li><a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-range"/></svg>Días entre fechas</a></li>
     <li><a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a></li>
+    <li><a href="#manual"><svg class="ico" aria-hidden="true"><use href="#i-manual"/></svg>Manual visual de contratación</a></li>
     <li><a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía de uso</a></li>
     <li><a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información, planes y licencia</a></li>
   </ul>
@@ -1107,6 +1132,23 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
       </div>
     </dialog>
     <details class="as-legal" id="as-legal"><summary><b>Exclusión de responsabilidad.</b> El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. <span class="lnk">Leer completa</span></summary> No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido. No escriba datos personales en la pregunta.<div id="as-acep" hidden><button type="button" class="btn" id="as-acepto">Entiendo y acepto</button></div><p class="note" style="margin:8px 0 0">Lea también los <a href="#info" data-legal="terminos">Términos de uso</a> y la <a href="#info" data-legal="privacidad">Política de tratamiento de datos</a>.</p></details>
+  </div>
+</section>
+
+<!-- ============ MANUAL VISUAL (solo Pro) ============ -->
+<section id="v-manual" hidden>
+  <h2>Manual visual de contratación estatal</h2>
+  <p class="mv-intro">179 páginas ilustradas, en 8 módulos: de la planeación a las responsabilidades, con casos prácticos, normas y conceptos vigentes.</p>
+  <div class="panel" id="mv-lock" hidden><div class="mv-lock">
+    <img src="manual/mv/portada.jpg" alt="Portada del Manual visual de contratación estatal" width="480" height="640" loading="lazy">
+    <div><h2 style="margin-top:0">Incluido en la licencia Pro con Asesoría</h2>
+      <p id="mv-lock-t">El manual completo está disponible para quienes tienen la licencia Pro con Asesoría.</p>
+      <div class="btns"><button class="btn" type="button" data-buy>Ver planes</button><a class="btn ghost" href="#info">Activar mi código</a></div></div>
+  </div></div>
+  <div id="mv-idx" class="mv-grid" hidden></div>
+  <div id="mv-view" hidden>
+    <div class="mv-bar"><button class="btn ghost sm" type="button" id="mv-back">‹ Índice</button><select id="mv-sel" aria-label="Módulo"></select><span class="mv-pos" id="mv-pos" aria-live="polite"></span><button class="btn ghost sm" type="button" id="mv-prev" aria-label="Página anterior">‹ Anterior</button><button class="btn sm" type="button" id="mv-next" aria-label="Página siguiente">Siguiente ›</button></div>
+    <div class="mv-page" id="mv-page"><img id="mv-img" alt="" draggable="false"><div class="mv-wm" id="mv-wm" aria-hidden="true"></div><div class="mv-msg" id="mv-msg" hidden></div></div>
   </div>
 </section>
 
@@ -1467,7 +1509,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
    <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
    <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
    <p><b>¿Se guarda automáticamente?</b> En Supervisión, no: los cambios de un contrato se guardan al pulsar <b>Guardar cambios</b>. Las calculadoras (Calcular plazo, Hitos, Días entre fechas) sí recuerdan solas lo último que escribió.</p>
-   <p><b>¿Cuánto cuesta?</b> Hay dos planes, con impuestos incluidos. El <b>Básico</b> cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> e incluye 20 consultas al asesor al mes. El <b>Pro con Asesoría</b> cuesta <b>$39.000 al mes</b> e incluye 5 consultas al día. Cada licencia es para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
+   <p><b>¿Cuánto cuesta?</b> Hay dos planes, con impuestos incluidos. El <b>Básico</b> cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> e incluye 20 consultas al asesor al mes. El <b>Pro con Asesoría</b> cuesta <b>$39.000 al mes</b> e incluye 5 consultas al día y el <b>Manual visual de contratación</b>. Cada licencia es para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
    <p><b>¿La app envía el correo por mí?</b> No: abre su propio programa de correo con el mensaje listo; usted lo revisa, adjunta el PDF si quiere y lo envía.</p>
    <p><b>¿Necesito internet?</b> No, salvo para instalarla, activar el código la primera vez y recibir actualizaciones.</p>
    <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no envía sus contratos a ningún servidor; al activar el código solo se registra un número aleatorio del equipo para contar los 2 equipos permitidos.</p>
@@ -1598,7 +1640,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
       <div class="plan"><b>Mensual</b><span class="pr">$15.000</span><small>al mes</small><a class="btn ghost sm" data-pay="bm" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
       <div class="plan"><b>Anual</b><span class="pr">$120.000</span><small>al año · ahorra 4 meses</small><a class="btn ghost sm" data-pay="ba" href="#" target="_blank" rel="noopener">Pagar anual</a></div>
     </div>
-    <h4 class="plan-h">Pro con Asesoría <span>todo lo del Básico, 5 consultas al día al asesor y redacción de escritos</span></h4>
+    <h4 class="plan-h">Pro con Asesoría <span>todo lo del Básico, 5 consultas al día al asesor, redacción de escritos y el Manual visual de contratación (179 páginas)</span></h4>
     <div class="planes">
       <div class="plan top"><b>Mensual</b><span class="pr">$39.000</span><small>al mes</small><a class="btn sm" data-pay="pm" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
     </div>
@@ -1956,7 +1998,7 @@ const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl
   rn.innerHTML=rt?'<span>⏰ '+rt+'</span><button class="btn sm" type="button" data-buy>'+(LIC?'Renovar':'Ver planes')+'</button>':'';rn.hidden=!rt;
   $('lic-st').innerHTML=xe&&!LIC?'Su licencia venció el '+fmt(xe)+'. Renuévela con un código nuevo.':LIC?'Licencia '+(esProA(LIC)?'Pro con Asesoría':'Básico')+' activa a nombre de <b>'+esc(LIC.n||'')+'</b>'+(x?', vigente hasta el '+fmt(x)+'.':', sin vencimiento.'):pago?(tl>0?'Está usando la prueba gratuita: '+(tl===1?'le queda 1 día':'le quedan '+tl+' días')+'. Compre su licencia para seguir usando SIS*P*SEC.':'La prueba gratuita terminó. Active su licencia para seguir usando SIS*P*SEC.'):'Versión gratuita. Las funciones marcadas con 🔒 requieren licencia Pro.';
   $('lic-off').hidden=!LIC;
-  try{kRun()}catch(e){}try{sRun()}catch(e){}try{if(!$('v-inicio').hidden)iRun()}catch(e){}};
+  try{kRun()}catch(e){}try{sRun()}catch(e){}try{if(!$('v-manual').hidden)mvOpen()}catch(e){}try{if(!$('v-inicio').hidden)iRun()}catch(e){}};
 const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';
   if(API){const a=await apiCall('/activar',r.code);if(!a)return'net';if(!a.ok)return a.razon==='limite'?'lim':'bad'}
   LIC=r.p;LEXP=null;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();ph('licencia_activada');return'ok'};
@@ -2448,7 +2490,41 @@ seg('pf-seg',()=>pfSet(getSeg('pf-seg')));
 pfApply();
 /* ================= NAVEGACIÓN ================= */
 document.querySelectorAll('[data-hoy]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.hoy);i.value=toISO(today());i.dispatchEvent(new Event('input'))}));
-const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info'];
+/* ===== Manual visual: páginas cifradas, la clave la entrega el asesor solo a licencias Pro ===== */
+const MV_MOD=[['Presentación',3],['Planeación',17],['Modalidades de selección',26],['El proceso de contratación',29],['Garantías y riesgos',27],['Supervisión e interventoría',27],['Incumplimiento',16],['Modificaciones',17],['Responsabilidades',17]];
+const MV_INI=MV_MOD.reduce((a,m,i)=>{a.push(i?a[i-1]+MV_MOD[i-1][1]:1);return a},[]),MV_TOT=MV_MOD.reduce((a,m)=>a+m[1],0);
+let MVK=null,MVP=1;const MVC=new Map();
+const mvCode=()=>{try{return localStorage.getItem(KEY+'-lic')||''}catch(e){return''}};
+const mvKey=async()=>{const c=mvCode(),c16=c.slice(-16);if(MVK&&MVK.c===c)return MVK.k;let g=null;try{g=JSON.parse(localStorage.getItem(KEY+'-mvk')||'null')}catch(e){}
+  let raw=null,j=null;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);const r=await fetch(ASESOR_API+'/manual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c}),signal:ctl.signal});clearTimeout(t);j=await r.json()}catch(e){j=null}
+  if(j&&j.ok&&j.k){raw=j.k;try{localStorage.setItem(KEY+'-mvk',JSON.stringify({c:c16,k:raw}))}catch(e){}}
+  else if(j&&j.error){try{localStorage.removeItem(KEY+'-mvk')}catch(e){}throw new Error(j.error)}
+  else if(g&&g.c===c16&&g.k)raw=g.k;else throw new Error('red');
+  const k=await crypto.subtle.importKey('raw',b64d(raw),'AES-GCM',false,['decrypt']);MVK={c,k};return k};
+const mvBlob=async n=>{if(MVC.has(n))return MVC.get(n);const pr=(async()=>{const k=await mvKey();const r=await fetch('manual/mv/'+String(n).padStart(3,'0')+'.bin');if(!r.ok)throw new Error('pagina');const b=new Uint8Array(await r.arrayBuffer());
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode('sispsec-mv1')},k,b.slice(12));return URL.createObjectURL(new Blob([d],{type:'image/jpeg'}))})();
+  MVC.set(n,pr);pr.catch(()=>MVC.delete(n));if(MVC.size>8){const[f]=MVC.keys();if(f!==n){MVC.get(f).then(u=>URL.revokeObjectURL(u)).catch(()=>{});MVC.delete(f)}}return pr};
+const mvModDe=n=>{let m=0;MV_INI.forEach((a,i)=>{if(n>=a)m=i});return m};
+const MV_ERR={plan:'Su licencia no es Pro con Asesoría. El manual viene incluido en ese plan.',vencida:'Su licencia venció. Renuévela para seguir viendo el manual.',licencia:'No encontramos una licencia válida en este equipo.',red:'Sin conexión. Conéctese a internet una vez para abrir el manual en este equipo.','sin-clave':'El manual se está activando. Intente de nuevo en unos minutos.'};
+const mvShow=async n=>{n=Math.max(1,Math.min(MV_TOT,n));MVP=n;try{localStorage.setItem(KEY+'-mvp',String(n))}catch(e){}const m=mvModDe(n);$('mv-sel').value=String(m);
+  $('mv-pos').textContent='Página '+(n-MV_INI[m]+1)+' de '+MV_MOD[m][1];$('mv-prev').disabled=n<=1;$('mv-next').disabled=n>=MV_TOT;
+  const img=$('mv-img'),msg=$('mv-msg');msg.hidden=true;try{const u=await mvBlob(n);if(MVP!==n)return;img.src=u;img.alt='Manual, '+MV_MOD[m][0]+', página '+(n-MV_INI[m]+1);img.hidden=false;
+    if(n<MV_TOT)mvBlob(n+1).catch(()=>{})}
+  catch(e){if(MVP!==n)return;img.hidden=true;msg.textContent=MV_ERR[e.message]||'No se pudo abrir la página. Intente de nuevo.';msg.hidden=false}};
+const mvWm=()=>{const t='SIS*P*SEC · '+(LIC&&LIC.n?LIC.n:'Licencia Pro')+' · '+mvCode().slice(-8);$('mv-wm').innerHTML=Array(40).fill('<span>'+esc(t)+'</span>').join('')};
+const mvOpen=()=>{const pro=esProA(LIC);$('mv-lock').hidden=pro;$('mv-idx').hidden=!pro||!$('mv-view').hidden;if(!pro){$('mv-view').hidden=true;
+    $('mv-lock-t').textContent=LIC?'Su licencia actual es Básica. El manual completo viene incluido en la licencia Pro con Asesoría, junto con el asesor.':'El manual completo viene incluido en la licencia Pro con Asesoría, junto con el asesor de contratación.';return}
+  if(!$('mv-idx').childElementCount){$('mv-idx').innerHTML=MV_MOD.map((m,i)=>'<button type="button" class="mv-mod" data-mvm="'+i+'"><span class="n">'+(i||'★')+'</span><span><b>'+esc(m[0])+'</b><small>'+m[1]+' páginas</small></span></button>').join('');
+    $('mv-sel').innerHTML=MV_MOD.map((m,i)=>'<option value="'+i+'">'+(i?'Módulo '+i+' · ':'')+esc(m[0])+'</option>').join('')}
+  mvWm()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mvm]');if(!b)return;$('mv-idx').hidden=true;$('mv-view').hidden=false;mvShow(MV_INI[+b.dataset.mvm]);scrollTo(0,0);ph('manual_abierto',{modulo:+b.dataset.mvm})});
+$('mv-back').addEventListener('click',()=>{$('mv-view').hidden=true;$('mv-idx').hidden=false});
+$('mv-prev').addEventListener('click',()=>mvShow(MVP-1));$('mv-next').addEventListener('click',()=>mvShow(MVP+1));
+$('mv-sel').addEventListener('change',e=>mvShow(MV_INI[+e.target.value]));
+$('mv-page').addEventListener('contextmenu',e=>e.preventDefault());
+{let x0=null;$('mv-page').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});$('mv-page').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)mvShow(MVP+(dx<0?1:-1))},{passive:true})}
+document.addEventListener('keydown',e=>{if($('v-manual').hidden||$('mv-view').hidden||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')mvShow(MVP+1);if(e.key==='ArrowLeft')mvShow(MVP-1)});
+const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info','manual'];
 let LASTH=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 const route=async()=>{const h=location.hash.slice(1);
   if(h.startsWith('pagado')){const id=(/[?&]id=([\w-]+)/.exec(location.href)||[])[1]||'',plp=h.startsWith('pagado-pro')?' plan Pro con Asesoría':h.startsWith('pagado-basico')?' plan Básico':'';history.replaceState(null,'',location.pathname+'#inicio');
@@ -2461,12 +2537,12 @@ const route=async()=>{const h=location.hash.slice(1);
   if(h.startsWith('procesos/')){PSEL=decodeURIComponent(h.slice(9));hv='procesos'}else if(h==='procesos')PSEL=null;
   const v=V.includes(hv)?hv:'inicio';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const tm=$('t-mas');if(['contrato','entre','calendario','guia','info'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
+  const tm=$('t-mas');if(['contrato','entre','calendario','guia','info','manual'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
   if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
-  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='procesos')pRun()};
+  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun()};
 const mdlg=$('mas-dlg');
-const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.12.3'},o||{}))}catch(_){}};
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.13.0'},o||{}))}catch(_){}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-manual]'))ph('manual_descargado');const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:PLAN_N[a.dataset.pay]||'otro'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;

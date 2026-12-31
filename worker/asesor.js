@@ -18,7 +18,10 @@
  *   LIMITE_BASICO_MES  (opcional)  preguntas al mes por licencia Básico (código sin "pl" o con "pl":"b"). Por defecto 20
  *   LIMITE_PRUEBA      (opcional)  preguntas al día por equipo en prueba gratuita. Por defecto 3 (0 = sin asesoría en prueba)
  *   LIMITE_TOTAL       (opcional)  tope de preguntas al día para todo SISPSEC. Por defecto 500
- * Enlace KV (Settings > Bindings):  ASESOR_KV  (cuenta las preguntas del día)
+ * Enlace KV (Settings > Bindings):  ASESOR_KV  (cuenta las preguntas del día y guarda la clave del Manual visual)
+ *
+ * /manual entrega la clave del Manual visual solo a licencias Pro vigentes.
+ * /manual-clave guarda esa clave en ASESOR_KV una sola vez; solo acepta la clave cuyo SHA-256 es MANUAL_HASH.
  */
 const API_URL = 'https://api.anthropic.com/v1/messages';
 
@@ -26,6 +29,9 @@ const API_URL = 'https://api.anthropic.com/v1/messages';
 const PUB = { kty: 'EC', crv: 'P-256', x: '75yisAbBI6xrNwvqc8At3TJhhhaXIX7D_sRKripijWY', y: '0R1CoWgkDbReTo91v9gaWLWon3ju_8KLAbVlZlVNyNY', ext: true };
 
 const MAX_APARTES = 10, MAX_CHARS = 32000;
+
+/* Huella (SHA-256) de la clave del Manual visual. La clave no está en el código: vive en ASESOR_KV. */
+const MANUAL_HASH = 'c21cc88c24b12d1ccae58c00bef54ddd277f1596cedb366ea7e04124bc915d7b';
 
 const SISTEMA = [
   'Eres el asesor de SIS*P*SEC, una herramienta de contratación estatal en Colombia. Quien pregunta puede ser servidor público, supervisor, interventor, abogado, contratista u oferente.',
@@ -216,6 +222,26 @@ async function redactar(body, env) {
   return { ok: true, asunto: String(r.json.asunto || '').replace(/[<>]/g, ''), hechos: t(r.json.hechos), fundamentos: t(r.json.fundamentos), peticiones: t(r.json.peticiones), faltan: t(r.json.faltan), usadas: a.propio.usadas, tope: a.tope, periodo: a.periodo };
 }
 
+/* ---------- Manual visual (solo Pro) ---------- */
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function manualClave(body, env) {
+  if (!env.ASESOR_KV) return { ok: false, error: 'kv' };
+  const k = String(body.k || '');
+  if (!/^[A-Za-z0-9_-]{43}$/.test(k)) return { ok: false, error: 'clave' };
+  if (hex(await crypto.subtle.digest('SHA-256', b64d(k))) !== MANUAL_HASH) return { ok: false, error: 'clave' };
+  await env.ASESOR_KV.put('manual-clave', k);
+  return { ok: true };
+}
+async function manual(body, env) {
+  const l = await licencia(body.code);
+  if (!l) return { ok: false, error: 'licencia' };
+  if (l.vencida) return { ok: false, error: 'vencida' };
+  if (!l.p || l.p.pl !== 'p') return { ok: false, error: 'plan' };
+  const k = env.ASESOR_KV && await env.ASESOR_KV.get('manual-clave');
+  if (!k) return { ok: false, error: 'sin-clave' };
+  return { ok: true, k, v: 1 };
+}
+
 async function asesorar(body, env) {
   const pregunta = protegerDatos(String(body.pregunta || '').trim().slice(0, 800));
   if (pregunta.length < 4) return { ok: false, error: 'vacia' };
@@ -247,12 +273,13 @@ export default {
     const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '');
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, modelo: env.MODELO || 'claude-opus-5-6' });
-    if (!permitido) return json({ ok: false, error: 'origen' }, 403);
-    if (req.method !== 'POST' || (ruta !== '/asesorar' && ruta !== '/redactar')) return json({ ok: false, error: 'ruta' }, 404);
+    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, manual: 1, modelo: env.MODELO || 'claude-opus-5-6' });
+    const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave'];
+    if (!permitido && ruta !== '/manual-clave') return json({ ok: false, error: 'origen' }, 403);
+    if (req.method !== 'POST' || !rutas.includes(ruta)) return json({ ok: false, error: 'ruta' }, 404);
     let body = {};
     try { body = await req.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400); }
-    try { return json(ruta === '/redactar' ? await redactar(body, env) : await asesorar(body, env)); }
+    try { return json(ruta === '/redactar' ? await redactar(body, env) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : await asesorar(body, env)); }
     catch (e) { console.error(e && e.stack || e); return json({ ok: false, error: 'interno' }, 500); }
   }
 };

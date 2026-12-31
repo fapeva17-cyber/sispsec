@@ -1,6 +1,8 @@
 /* SIS*P*SEC — funcionamiento sin internet.
    Al publicar una versión nueva, cambie VERSION para que los equipos la descarguen. */
-const VERSION = 'sps-1.12.3';
+const VERSION = 'sps-1.13.0';
+/* Páginas cifradas del Manual visual: caché aparte para no volver a descargarlas en cada versión. */
+const MANUAL = 'spsmv-1';
 const APP = ['./', './index.html', './manifest.webmanifest', './lib/jspdf.umd.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
   './guia/g01-licencia.jpg', './guia/g02-dialogo.jpg', './guia/g03-plazo-datos.jpg', './guia/g04-plazo-resultado.jpg', './guia/g05-hitos-contrato.jpg', './guia/g06-hitos-modif.jpg', './guia/g07-hitos-resultado.jpg', './guia/g08-sup-alertas.jpg', './guia/g09-sup-poliza.jpg', './guia/g10-sup-lista.jpg', './guia/g11-entre.jpg', './guia/g12-calendario.jpg', './guia/g13-respaldo.jpg', './guia/g14-sup-ficha.jpg', './guia/g15-bitacora.jpg', './guia/g16-requerimiento.jpg', './guia/g17-inicio.jpg', './guia/g18-valor.jpg'];
@@ -28,6 +30,11 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  if (/\/manual\/mv\/\d{3}\.bin$/.test(url.pathname)) {
+    e.respondWith(caches.open(MANUAL).then(c => c.match(req).then(hit => hit ||
+      fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    return;
+  }
   // La página principal se pide primero a internet, para que las versiones nuevas lleguen de inmediato.
   if (req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname)) {
     e.respondWith(caches.open(VERSION).then(c => fetch(req, { cache: 'no-cache' }).then(r => {
