@@ -1237,7 +1237,7 @@ dialog.sc-dlg .in{padding:20px}
   <div id="mv-idx" class="mv-grid" hidden></div>
   <div id="mv-view" hidden>
     <div class="mv-bar"><button class="btn ghost sm" type="button" id="mv-back">‹ Índice</button><select id="mv-sel" aria-label="Módulo"></select><span class="mv-pos" id="mv-pos" aria-live="polite"></span><button class="btn ghost sm" type="button" id="mv-prev" aria-label="Página anterior">‹ Anterior</button><button class="btn sm" type="button" id="mv-next" aria-label="Página siguiente">Siguiente ›</button></div>
-    <div class="mv-page" id="mv-page"><img id="mv-img" alt="" draggable="false"><div class="mv-wm" id="mv-wm" aria-hidden="true"></div><div class="mv-msg" id="mv-msg" hidden></div></div>
+    <div class="mv-page" id="mv-page"><img id="mv-img" alt="" draggable="false"><div class="mv-msg" id="mv-msg" hidden></div></div>
   </div>
 </section>
 
@@ -2590,8 +2590,16 @@ const mvKey=async()=>{const c=mvCode(),c16=c.slice(-16);if(MVK&&MVK.c===c)return
   else if(j&&j.error){try{localStorage.removeItem(KEY+'-mvk')}catch(e){}throw new Error(j.error)}
   else if(g&&g.c===c16&&g.k)raw=g.k;else throw new Error('red');
   const k=await crypto.subtle.importKey('raw',b64d(raw),'AES-GCM',false,['decrypt']);MVK={c,k};return k};
+/* La página se dibuja junto con la marca de agua en un solo lienzo: la imagen limpia nunca llega a la pantalla ni a una dirección que se pueda guardar. */
+const mvTxt=()=>{const h=new Date(),f=String(h.getDate()).padStart(2,'0')+'/'+String(h.getMonth()+1).padStart(2,'0')+'/'+h.getFullYear();return{a:'SIS*P*SEC · '+(LIC&&LIC.n?LIC.n:'Licencia Pro')+' · '+mvCode().slice(-8),b:'Licencia de uso personal de '+(LIC&&LIC.n?LIC.n:'licencia Pro')+' · código …'+mvCode().slice(-8)+' · consultado el '+f+' · prohibida su reproducción'}};
+const mvPaint=async d=>{const bmp=await createImageBitmap(new Blob([d],{type:'image/jpeg'}));const W=bmp.width,H=bmp.height,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.drawImage(bmp,0,0);if(bmp.close)bmp.close();const t=mvTxt(),fs=Math.round(W/46);
+  g.save();g.translate(W/2,H/2);g.rotate(-28*Math.PI/180);g.font='600 '+fs+'px Inter,system-ui,sans-serif';g.fillStyle='rgba(27,31,74,.13)';g.textAlign='center';g.textBaseline='middle';
+  const tw=g.measureText(t.a).width+fs*3,lh=fs*5.2,R=Math.hypot(W,H);for(let y=-R/2,i=0;y<R/2;y+=lh,i++)for(let x=-R/2+(i%2?tw/2:0);x<R/2;x+=tw)g.fillText(t.a,x,y);g.restore();
+  const bh=Math.round(W/38);g.fillStyle='rgba(255,255,255,.82)';g.fillRect(0,H-bh,W,bh);g.font='500 '+Math.round(bh*.46)+'px Inter,system-ui,sans-serif';g.fillStyle='rgba(27,31,74,.78)';g.textAlign='center';g.textBaseline='middle';g.fillText(t.b,W/2,H-bh/2,W-fs*2);
+  const bl=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.86));cv.width=cv.height=0;return URL.createObjectURL(bl)};
 const mvBlob=async n=>{if(MVC.has(n))return MVC.get(n);const pr=(async()=>{const k=await mvKey();const r=await fetch('manual/mv/'+String(n).padStart(3,'0')+'.bin');if(!r.ok)throw new Error('pagina');const b=new Uint8Array(await r.arrayBuffer());
-  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode('sispsec-mv1')},k,b.slice(12));return URL.createObjectURL(new Blob([d],{type:'image/jpeg'}))})();
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode('sispsec-mv1')},k,b.slice(12));return await mvPaint(d)})();
   MVC.set(n,pr);pr.catch(()=>MVC.delete(n));if(MVC.size>8){const[f]=MVC.keys();if(f!==n){MVC.get(f).then(u=>URL.revokeObjectURL(u)).catch(()=>{});MVC.delete(f)}}return pr};
 const mvModDe=n=>{let m=0;MV_INI.forEach((a,i)=>{if(n>=a)m=i});return m};
 const MV_ERR={plan:'Su licencia no es Pro con Asesoría. El manual viene incluido en ese plan.',vencida:'Su licencia venció. Renuévela para seguir viendo el manual.',licencia:'No encontramos una licencia válida en este equipo.',red:'Sin conexión. Conéctese a internet una vez para abrir el manual en este equipo.','sin-clave':'El manual se está activando. Intente de nuevo en unos minutos.',ruta:'El manual se está activando. Intente de nuevo en unos minutos.'};
@@ -2600,7 +2608,7 @@ const mvShow=async n=>{n=Math.max(1,Math.min(MV_TOT,n));MVP=n;try{localStorage.s
   const img=$('mv-img'),msg=$('mv-msg');msg.hidden=true;try{const u=await mvBlob(n);if(MVP!==n)return;img.src=u;img.alt='Manual, '+MV_MOD[m][0]+', página '+(n-MV_INI[m]+1);img.hidden=false;
     if(n<MV_TOT)mvBlob(n+1).catch(()=>{})}
   catch(e){if(MVP!==n)return;img.hidden=true;msg.textContent=MV_ERR[e.message]||'No se pudo abrir la página. Intente de nuevo.';msg.hidden=false}};
-const mvWm=()=>{const t='SIS*P*SEC · '+(LIC&&LIC.n?LIC.n:'Licencia Pro')+' · '+mvCode().slice(-8);$('mv-wm').innerHTML=Array(40).fill('<span>'+esc(t)+'</span>').join('')};
+const mvWm=()=>{const c=mvCode();if(MVC.wc!==c){MVC.forEach(p=>p.then(u=>URL.revokeObjectURL(u)).catch(()=>{}));MVC.clear();MVC.wc=c}};
 const mvOpen=()=>{const pro=esProA(LIC);$('mv-lock').hidden=pro;$('mv-idx').hidden=!pro||!$('mv-view').hidden;if(!pro){$('mv-view').hidden=true;
     $('mv-lock-t').textContent=LIC?'Su licencia actual es Básica. El manual completo viene incluido en la licencia Pro con Asesoría, junto con el asesor.':'El manual completo viene incluido en la licencia Pro con Asesoría, junto con el asesor de contratación.';return}
   if(!$('mv-idx').childElementCount){$('mv-idx').innerHTML=MV_MOD.map((m,i)=>'<button type="button" class="mv-mod" data-mvm="'+i+'"><span class="n">'+(i||'★')+'</span><span><b>'+esc(m[0])+'</b><small>'+m[1]+' páginas</small></span></button>').join('');
