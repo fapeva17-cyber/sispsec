@@ -932,6 +932,54 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
 @media(max-width:620px){.mv-bar select{flex:1 1 60%}#mv-prev{order:2}.mv-bar .mv-pos{order:3;flex:1 1 0;min-width:0;font-size:13px}#mv-next{order:4}.mv-bar{margin:0 -4px}}
 @media print{#v-manual{display:none!important}}
 </style>
+<style>
+/* ===== Consulta SECOP (datos abiertos de Colombia Compra Eficiente) ===== */
+#v-secop [hidden]{display:none!important}
+#v-secop .sc-intro{color:var(--mut);margin:4px 0 14px;max-width:70ch}
+.sc-form .row{margin-top:2px}
+.sc-src{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.sc-src label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500}
+.sc-st{margin:14px 2px 6px;color:var(--mut);font-size:14.5px}
+.sc-fac{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sc-fac select{flex:1 1 180px;min-width:0;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit}
+.sc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 12px}
+.sc-kpi{background:var(--bg);border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}
+.sc-kpi b{display:block;font:700 22px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.sc-kpi span{font-size:13.5px;color:var(--mut)}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px}
+.sc-card{background:var(--bg);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.sc-card h3{margin:0 0 10px;font-size:15.5px}
+.sc-hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:13.5px;margin:0 0 8px}
+.sc-hb .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.sc-hb .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.sc-hb .t{grid-column:1/-1;height:10px;background:var(--soft);border-radius:4px;overflow:hidden}
+.sc-hb .t i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.sc-hb.lk{cursor:pointer}.sc-hb.lk:hover .l{text-decoration:underline}
+.sc-cols{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:6px;border-bottom:1px solid var(--line)}
+.sc-cols div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.sc-cols div i{display:block;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px}
+.sc-cols div:hover i{opacity:.75}
+.sc-cx{display:flex;gap:3px;font-size:11px;color:var(--mut);margin-top:4px}.sc-cx span{flex:1;min-width:0;text-align:center;overflow:hidden}
+.sc-pay{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;margin:8px 0}
+.sc-pay i{display:block;background:var(--blue)}.sc-pay i+i{background:var(--line)}
+.sc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.sc-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--blue);vertical-align:-1px}
+.sc-leg span+span::before{background:var(--line)}
+.sc-list{display:grid;gap:10px}
+.sc-it{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.sc-it:hover,.sc-it:focus-visible{border-color:var(--blue)}
+.sc-it .o{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;margin:2px 0 6px}
+.sc-it .m{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}
+.sc-it .h{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.sc-it .h b{font-variant-numeric:tabular-nums}
+.sc-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--blue)}
+.sc-dl dl{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:6px 12px;margin:10px 0;font-size:14.5px}
+.sc-dl dt{color:var(--mut)}.sc-dl dd{margin:0;word-break:break-word}
+.sc-prof{background:var(--bg);border-radius:16px;padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.sc-prof h3{margin:0 0 4px}
+dialog.sc-dlg{max-width:640px;width:calc(100% - 24px);border:0;border-radius:18px;padding:0}
+dialog.sc-dlg .in{padding:20px}
+</style>
 </head>
 <body>
 <header class="top">
@@ -972,6 +1020,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15l-3.5-3.5M20 15.5H5l3.5 3.5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-manual" viewBox="0 0 24 24"><path d="M12 6.5c-2-1.6-4.8-2-8-1.5v13c3.2-.5 6 0 8 1.5 2-1.5 4.8-2 8-1.5V5c-3.2-.5-6-.1-8 1.5Zm0 0v13"/></symbol>
+  <symbol id="i-secop" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8 12.5v-2M10.5 12.5v-4M13 12.5v-3"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5a2 2 0 0 1 2-2h12V18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1.5h12"/><path d="M9 8h6"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
@@ -993,6 +1042,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
     <a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-range"/></svg>Días entre fechas</a>
     <a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a>
     <a href="#asesoria"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Asesoría</a>
+    <a href="#secop"><svg class="ico" aria-hidden="true"><use href="#i-secop"/></svg>Consulta SECOP</a>
     <a href="#manual"><svg class="ico" aria-hidden="true"><use href="#i-manual"/></svg>Manual</a>
     <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía</a>
     <a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información</a>
@@ -1015,6 +1065,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
     <li><a href="#contrato"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>Hitos del contrato</a></li>
     <li><a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-range"/></svg>Días entre fechas</a></li>
     <li><a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a></li>
+    <li><a href="#secop"><svg class="ico" aria-hidden="true"><use href="#i-secop"/></svg>Consulta SECOP: contratos de todo el país</a></li>
     <li><a href="#manual"><svg class="ico" aria-hidden="true"><use href="#i-manual"/></svg>Manual visual de contratación</a></li>
     <li><a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía de uso</a></li>
     <li><a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información, planes y licencia</a></li>
@@ -1057,6 +1108,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
         <a href="#procesos" id="i-newp" class="only-ofe c1"><span class="ic" aria-hidden="true">💼</span><b>Nuevo proceso</b><small>Cierre, documentos y subsanación</small></a>
         <a href="#contrato" class="only-ent c4"><span class="ic" aria-hidden="true">🚩</span><b>Hitos del contrato</b><small>Prórrogas y suspensiones</small></a>
         <a href="#supervision" id="i-new" class="c2"><span class="ic" aria-hidden="true">📄</span><b>Nuevo contrato</b><small>Pólizas, pagos y bitácora</small></a>
+        <a href="#secop" class="c1"><span class="ic" aria-hidden="true">🔎</span><b>Consulta SECOP</b><small>Contratos por contratista u objeto</small></a>
         <a href="#asesoria" class="c5"><span class="ic" aria-hidden="true">🦉</span><b>Preguntar al asesor</b><small>Guías, conceptos CCE y normas</small></a>
       </div>
     </div>
@@ -1134,6 +1186,43 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
     <details class="as-legal" id="as-legal"><summary><b>Exclusión de responsabilidad.</b> El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. <span class="lnk">Leer completa</span></summary> No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido. No escriba datos personales en la pregunta.<div id="as-acep" hidden><button type="button" class="btn" id="as-acepto">Entiendo y acepto</button></div><p class="note" style="margin:8px 0 0">Lea también los <a href="#info" data-legal="terminos">Términos de uso</a> y la <a href="#info" data-legal="privacidad">Política de tratamiento de datos</a>.</p></details>
   </div>
 </section>
+
+<!-- ============ CONSULTA SECOP ============ -->
+<section id="v-secop" hidden>
+  <h2>Consulta SECOP</h2>
+  <p class="sc-intro">Busque contratos de cualquier entidad del país en los datos abiertos de Colombia Compra Eficiente: SECOP I, SECOP II y Tienda Virtual del Estado. Necesita internet.</p>
+  <form class="panel sc-form" id="sc-f" autocomplete="off">
+    <div class="row">
+      <div style="grid-column:span 2"><label for="sc-q">Contratista, objeto o entidad</label><input id="sc-q" type="search" placeholder="Ej.: interventoría acueducto, o un nombre"></div>
+      <div><label for="sc-en">Buscar las palabras en</label><select id="sc-en"><option value="">Todo el contrato</option><option value="ctr">Nombre del contratista</option><option value="obj">Objeto</option><option value="ent">Entidad</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="sc-doc">Cédula o NIT del contratista</label><input id="sc-doc" type="text" inputmode="numeric" placeholder="Solo números"></div>
+      <div><label for="sc-dep">Departamento de la entidad</label><select id="sc-dep"><option value="">Todos</option><option>Amazonas</option><option>Antioquia</option><option>Arauca</option><option>Atlántico</option><option>Bogotá D.C.</option><option>Bolívar</option><option>Boyacá</option><option>Caldas</option><option>Caquetá</option><option>Casanare</option><option>Cauca</option><option>Cesar</option><option>Chocó</option><option>Córdoba</option><option>Cundinamarca</option><option>Guainía</option><option>Guaviare</option><option>Huila</option><option>La Guajira</option><option>Magdalena</option><option>Meta</option><option>Nariño</option><option>Norte de Santander</option><option>Putumayo</option><option>Quindío</option><option>Risaralda</option><option>San Andrés y Providencia</option><option>Santander</option><option>Sucre</option><option>Tolima</option><option>Valle del Cauca</option><option>Vaupés</option><option>Vichada</option></select></div>
+      <div><label for="sc-mun">Municipio</label><input id="sc-mun" type="text" placeholder="Ej.: Inírida"></div>
+    </div>
+    <div class="row">
+      <div><label for="sc-y1">Firmado desde el año</label><select id="sc-y1"></select></div>
+      <div><label for="sc-y2">Hasta el año</label><select id="sc-y2"></select></div>
+    </div>
+    <div class="sc-src" role="group" aria-label="Fuentes"><label><input type="checkbox" id="sc-s2" checked> SECOP II</label><label><input type="checkbox" id="sc-s1" checked> SECOP I</label><label><input type="checkbox" id="sc-tv" checked> Tienda Virtual</label></div>
+    <div class="btns"><button class="btn" type="submit" id="sc-go">Buscar contratos</button><button class="btn ghost" type="button" id="sc-clr">Limpiar</button></div>
+  </form>
+  <p class="sc-st" id="sc-st" aria-live="polite"></p>
+  <div id="sc-res" hidden>
+    <div id="sc-prof"></div>
+    <div class="sc-fac" id="sc-fac" aria-label="Filtrar los resultados">
+      <select id="sc-fm" aria-label="Modalidad"></select><select id="sc-ft" aria-label="Tipo de contrato"></select><select id="sc-fe" aria-label="Estado"></select>
+      <select id="sc-or" aria-label="Ordenar"><option value="f">Más recientes primero</option><option value="v">Mayor valor primero</option></select>
+    </div>
+    <div id="sc-dash"></div>
+    <div class="btns" style="margin:0 0 10px"><button class="btn ghost sm" type="button" id="sc-xls">Exportar a Excel</button></div>
+    <div class="sc-list" id="sc-list"></div>
+    <div class="btns" id="sc-more-w" hidden><button class="btn ghost" type="button" id="sc-more">Ver más contratos</button></div>
+  </div>
+  <p class="note" style="margin-top:18px">Fuente: datos abiertos de Colombia Compra Eficiente en datos.gov.co (SECOP I, SECOP II y Tienda Virtual del Estado Colombiano). La información es la que reportan las entidades; verifique el documento original en el SECOP antes de usarla. SIS*P*SEC no guarda copia de estos datos.</p>
+</section>
+<dialog class="sc-dlg" id="sc-dlg" aria-labelledby="sc-dt"><div class="in sc-dl"><h2 id="sc-dt" style="margin:0 0 4px;font-size:19px"></h2><div id="sc-db"></div><div class="btns" id="sc-dbt"></div></div></dialog>
 
 <!-- ============ MANUAL VISUAL (solo Pro) ============ -->
 <section id="v-manual" hidden>
@@ -1509,7 +1598,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
    <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
    <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
    <p><b>¿Se guarda automáticamente?</b> En Supervisión, no: los cambios de un contrato se guardan al pulsar <b>Guardar cambios</b>. Las calculadoras (Calcular plazo, Hitos, Días entre fechas) sí recuerdan solas lo último que escribió.</p>
-   <p><b>¿Cuánto cuesta?</b> Hay dos planes, con impuestos incluidos. El <b>Básico</b> cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> e incluye 20 consultas al asesor al mes. El <b>Pro con Asesoría</b> cuesta <b>$39.000 al mes</b> e incluye 5 consultas al día y el <b>Manual visual de contratación</b>. Cada licencia es para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
+   <p><b>¿Cuánto cuesta?</b> Hay dos planes, con impuestos incluidos. El <b>Básico</b> cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> e incluye 20 consultas al asesor al mes. El <b>Pro con Asesoría</b> cuesta <b>$39.000 al mes</b> e incluye 5 consultas al día, el <b>Manual visual de contratación</b> y el tablero completo de la <b>Consulta SECOP</b>. Todos los planes pueden buscar contratos en la Consulta SECOP. Cada licencia es para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
    <p><b>¿La app envía el correo por mí?</b> No: abre su propio programa de correo con el mensaje listo; usted lo revisa, adjunta el PDF si quiere y lo envía.</p>
    <p><b>¿Necesito internet?</b> No, salvo para instalarla, activar el código la primera vez y recibir actualizaciones.</p>
    <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no envía sus contratos a ningún servidor; al activar el código solo se registra un número aleatorio del equipo para contar los 2 equipos permitidos.</p>
@@ -1640,7 +1729,7 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
       <div class="plan"><b>Mensual</b><span class="pr">$15.000</span><small>al mes</small><a class="btn ghost sm" data-pay="bm" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
       <div class="plan"><b>Anual</b><span class="pr">$120.000</span><small>al año · ahorra 4 meses</small><a class="btn ghost sm" data-pay="ba" href="#" target="_blank" rel="noopener">Pagar anual</a></div>
     </div>
-    <h4 class="plan-h">Pro con Asesoría <span>todo lo del Básico, 5 consultas al día al asesor, redacción de escritos y el Manual visual de contratación (179 páginas)</span></h4>
+    <h4 class="plan-h">Pro con Asesoría <span>todo lo del Básico, 5 consultas al día al asesor, redacción de escritos, el Manual visual de contratación (179 páginas) y el tablero de la Consulta SECOP</span></h4>
     <div class="planes">
       <div class="plan top"><b>Mensual</b><span class="pr">$39.000</span><small>al mes</small><a class="btn sm" data-pay="pm" href="#" target="_blank" rel="noopener">Pagar mensual</a></div>
     </div>
@@ -1998,7 +2087,7 @@ const applyLic=()=>{const tl=trialLeft(),pago=MODO==='pago';PRO=!!LIC||(pago&&tl
   rn.innerHTML=rt?'<span>⏰ '+rt+'</span><button class="btn sm" type="button" data-buy>'+(LIC?'Renovar':'Ver planes')+'</button>':'';rn.hidden=!rt;
   $('lic-st').innerHTML=xe&&!LIC?'Su licencia venció el '+fmt(xe)+'. Renuévela con un código nuevo.':LIC?'Licencia '+(esProA(LIC)?'Pro con Asesoría':'Básico')+' activa a nombre de <b>'+esc(LIC.n||'')+'</b>'+(x?', vigente hasta el '+fmt(x)+'.':', sin vencimiento.'):pago?(tl>0?'Está usando la prueba gratuita: '+(tl===1?'le queda 1 día':'le quedan '+tl+' días')+'. Compre su licencia para seguir usando SIS*P*SEC.':'La prueba gratuita terminó. Active su licencia para seguir usando SIS*P*SEC.'):'Versión gratuita. Las funciones marcadas con 🔒 requieren licencia Pro.';
   $('lic-off').hidden=!LIC;
-  try{kRun()}catch(e){}try{sRun()}catch(e){}try{if(!$('v-manual').hidden)mvOpen()}catch(e){}try{if(!$('v-inicio').hidden)iRun()}catch(e){}};
+  try{kRun()}catch(e){}try{sRun()}catch(e){}try{if(!$('v-manual').hidden)mvOpen()}catch(e){}try{if(SC.all.length){scDash();scProf()}}catch(e){}try{if(!$('v-inicio').hidden)iRun()}catch(e){}};
 const licSet=async code=>{const r=await licCheck(code);if(!r)return'bad';if(r.exp)return'exp';
   if(API){const a=await apiCall('/activar',r.code);if(!a)return'net';if(!a.ok)return a.razon==='limite'?'lim':'bad'}
   LIC=r.p;LEXP=null;try{localStorage.setItem(KEY+'-lic',r.code)}catch(e){}applyLic();ph('licencia_activada');return'ok'};
@@ -2524,7 +2613,115 @@ $('mv-sel').addEventListener('change',e=>mvShow(MV_INI[+e.target.value]));
 $('mv-page').addEventListener('contextmenu',e=>e.preventDefault());
 {let x0=null;$('mv-page').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});$('mv-page').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)mvShow(MVP+(dx<0?1:-1))},{passive:true})}
 document.addEventListener('keydown',e=>{if($('v-manual').hidden||$('mv-view').hidden||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')mvShow(MVP+1);if(e.key==='ArrowLeft')mvShow(MVP-1)});
-const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info','manual'];
+/* ===== Consulta SECOP: datos abiertos de Colombia Compra Eficiente (SODA de datos.gov.co, sin clave) ===== */
+const SC_API='https://www.datos.gov.co/resource/',SC_MAX=1000;
+const scPro=()=>esProA(LIC)||(!LIC&&PRO);
+const scN=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const scNum=v=>{const n=parseFloat(String(v||'').replace(/[^\d.\-]/g,''));return isFinite(n)?n:0};
+const scD=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v||'');return m?m[1]+'-'+m[2]+'-'+m[3]:''};
+const scDF=v=>{const d=scD(v);return d?d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4):''};
+const scQ=s=>"'"+String(s).replace(/'/g,"''")+"'";
+const scMod=m=>{const x=scN(m);if(!x||x==='no definido')return'Sin dato';if(/minima/.test(x))return'Mínima cuantía';if(/licitaci/.test(x))return'Licitación pública';if(/subasta/.test(x))return'Selección abreviada (subasta)';if(/abreviada|menor cuantia/.test(x)&&!/directa/.test(x))return'Selección abreviada';if(/concurso/.test(x))return'Concurso de méritos';if(/directa/.test(x))return'Contratación directa';if(/regimen especial|especial/.test(x))return'Régimen especial';if(/tienda|acuerdo marco|grandes superficies|agregacion/.test(x))return'Tienda Virtual';return String(m).trim()};
+const scSI={s2:'SECOP II',s1:'SECOP I',tv:'Tienda Virtual'};
+const SC_SEL={
+ s2:'nombre_entidad,nit_entidad,departamento,ciudad,id_contrato,referencia_del_contrato,proceso_de_compra,estado_contrato,objeto_del_contrato,descripcion_del_proceso,tipo_de_contrato,modalidad_de_contratacion,fecha_de_firma,fecha_de_inicio_del_contrato,fecha_de_fin_del_contrato,documento_proveedor,proveedor_adjudicado,valor_del_contrato,valor_pagado,valor_pendiente_de_pago,dias_adicionados,urlproceso',
+ s1:'uid,nombre_entidad,nit_de_la_entidad,departamento_entidad,municipio_entidad,numero_de_constancia,numero_de_contrato,numero_de_proceso,estado_del_proceso,objeto_del_contrato_a_la,detalle_del_objeto_a_contratar,tipo_de_contrato,modalidad_de_contratacion,fecha_de_firma_del_contrato,fecha_ini_ejec_contrato,fecha_fin_ejec_contrato,identificacion_del_contratista,nom_razon_social_contratista,cuantia_contrato,valor_total_de_adiciones,valor_contrato_con_adiciones,ruta_proceso_en_secop_i',
+ tv:'identificador_de_la_orden,entidad,nit_entidad,departamento,ciudad,estado,fecha,fecha_vence,proveedor,nit_proveedor,total,agregacion,items,a_o'};
+const scNorm={
+ s2:r=>({src:'s2',id:'s2:'+(r.id_contrato||r.referencia_del_contrato),num:r.referencia_del_contrato||r.id_contrato||'',proc:r.proceso_de_compra||'',ent:r.nombre_entidad||'',nitE:r.nit_entidad||'',dep:r.departamento||'',mun:r.ciudad||'',ctr:r.proveedor_adjudicado||'',doc:r.documento_proveedor||'',obj:r.objeto_del_contrato||r.descripcion_del_proceso||'',mod:r.modalidad_de_contratacion||'',tipo:r.tipo_de_contrato||'',est:r.estado_contrato||'',firma:scD(r.fecha_de_firma),ini:scD(r.fecha_de_inicio_del_contrato),fin:scD(r.fecha_de_fin_del_contrato),val:scNum(r.valor_del_contrato),pag:r.valor_pagado!=null?scNum(r.valor_pagado):null,pen:r.valor_pendiente_de_pago!=null?scNum(r.valor_pendiente_de_pago):null,url:r.urlproceso&&r.urlproceso.url||''}),
+ s1:r=>({src:'s1',id:'s1:'+(r.uid||r.numero_de_constancia+'-'+r.numero_de_contrato),num:r.numero_de_contrato||'',proc:r.numero_de_proceso||'',cons:r.numero_de_constancia||'',ent:r.nombre_entidad||'',nitE:r.nit_de_la_entidad||'',dep:r.departamento_entidad||'',mun:r.municipio_entidad||'',ctr:r.nom_razon_social_contratista||'',doc:r.identificacion_del_contratista||'',obj:r.objeto_del_contrato_a_la||r.detalle_del_objeto_a_contratar||'',mod:r.modalidad_de_contratacion||'',tipo:r.tipo_de_contrato||'',est:r.estado_del_proceso||'',firma:scD(r.fecha_de_firma_del_contrato),ini:scD(r.fecha_ini_ejec_contrato),fin:scD(r.fecha_fin_ejec_contrato),val:scNum(r.valor_contrato_con_adiciones)||scNum(r.cuantia_contrato),ad:scNum(r.valor_total_de_adiciones),pag:null,pen:null,url:r.ruta_proceso_en_secop_i&&r.ruta_proceso_en_secop_i.url||''}),
+ tv:r=>({src:'tv',id:'tv:'+r.identificador_de_la_orden,num:'Orden '+(r.identificador_de_la_orden||''),proc:'',ent:r.entidad||'',nitE:r.nit_entidad||'',dep:r.departamento||'',mun:r.ciudad||'',ctr:r.proveedor||'',doc:/^\d/.test(r.nit_proveedor||'')?r.nit_proveedor:'',obj:[r.agregacion,r.items].filter(Boolean).join(': '),mod:'Tienda Virtual',tipo:'Orden de compra',est:r.estado||'',firma:scD(r.fecha),ini:scD(r.fecha),fin:scD(r.fecha_vence),val:scNum(r.total),pag:null,pen:null,url:'https://www.datos.gov.co/d/rgxm-mmea'})};
+const scDepAlt=d=>{const b=d==='Bogotá D.C.'?['Bogotá D.C.','Distrito Capital de Bogotá','Bogotá, D.C.','Bogotá']:d==='San Andrés y Providencia'?['San Andrés, Providencia y Santa Catalina','San Andres','San Andrés']:[d];const o=new Set();b.forEach(x=>{const n=x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');[x,n,x.toUpperCase(),n.toUpperCase(),x.toLowerCase(),x.replace(/ de /g,' De '),x.replace(/ del ([a-z])/g,' del $1')].forEach(v=>o.add(v))});return[...o]};
+const scIn=(f,a)=>f+' in('+a.map(scQ).join(',')+')';
+const scDocs=d=>{d=String(d||'').replace(/\D/g,'');if(!d)return[];const a=[d];if(d.length===10&&/^[89]/.test(d))a.push(d.slice(0,9));return a};
+const scPlan=F=>{const out=[],docs=scDocs(F.doc),y1=+F.y1||2005,y2=+F.y2||new Date().getFullYear();
+  let q=[F.q,F.mun].filter(Boolean).join(' ').trim();
+  const add=(src,ds,fDoc,fDep,fFecha,order)=>{const w=[];if(docs.length)w.push(scIn(fDoc,docs));if(F.dep&&fDep)w.push(scIn(fDep,scDepAlt(F.dep)));
+    if(F.y1)w.push(fFecha+">='"+y1+"-01-01T00:00:00'");if(F.y2)w.push(fFecha+"<='"+y2+"-12-31T23:59:59'");
+    const u=new URLSearchParams({'$select':SC_SEL[src],'$limit':String(SC_MAX),'$order':order+' DESC'});if(w.length)u.set('$where',w.join(' and '));if(q)u.set('$q',q);
+    out.push({src,url:SC_API+ds+'.json?'+u.toString()})};
+  if(F.s2)add('s2','jbjy-vk9h','documento_proveedor','departamento','fecha_de_firma','fecha_de_firma');
+  if(F.s1){if(y2>=2018)add('s1','f789-7hwg','identificacion_del_contratista','departamento_entidad','fecha_de_firma_del_contrato','fecha_de_firma_del_contrato');if(y1<=2017)add('s1','qddk-cgux','identificacion_del_contratista','departamento_entidad','fecha_de_firma_del_contrato','fecha_de_firma_del_contrato')}
+  if(F.tv)add('tv','rgxm-mmea','nit_proveedor','departamento','fecha','fecha');
+  return out};
+let SC={F:null,all:[],view:[],shown:0,cut:false,busy:false};
+const scForm=()=>({q:$('sc-q').value.trim(),en:$('sc-en').value,doc:$('sc-doc').value.replace(/\D/g,''),dep:$('sc-dep').value,mun:$('sc-mun').value.trim(),y1:$('sc-y1').value,y2:$('sc-y2').value,s2:$('sc-s2').checked,s1:$('sc-s1').checked,tv:$('sc-tv').checked});
+const scFetch=async(url,ms)=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||45000);try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}};
+const scBuscar=async()=>{if(SC.busy)return;const F=scForm();
+  if(!F.s2&&!F.s1&&!F.tv){$('sc-st').textContent='Marque al menos una fuente: SECOP II, SECOP I o Tienda Virtual.';return}
+  if(F.q.length<3&&!F.doc&&!F.dep&&F.mun.length<3){$('sc-st').textContent='Escriba al menos una palabra (3 letras o más), una cédula o NIT, o elija un departamento.';$('sc-q').focus();return}
+  if(+F.y1&&+F.y2&&+F.y1>+F.y2){$('sc-st').textContent='El año inicial no puede ser mayor que el año final.';return}
+  if(!navigator.onLine){$('sc-st').textContent='Sin conexión. Conéctese a internet para consultar el SECOP; el resto de la app sigue funcionando.';return}
+  SC.busy=true;$('sc-go').disabled=true;$('sc-st').textContent='Buscando en '+[F.s2&&'SECOP II',F.s1&&'SECOP I',F.tv&&'Tienda Virtual'].filter(Boolean).join(', ')+'…';
+  const plan=scPlan(F),res=await Promise.allSettled(plan.map(x=>scFetch(x.url)));let rows=[],fallas=[],cut=false;
+  res.forEach((r,i)=>{const src=plan[i].src;if(r.status!=='fulfilled'||!Array.isArray(r.value)){fallas.push(scSI[src]);return}if(r.value.length>=SC_MAX)cut=true;rows=rows.concat(r.value.map(scNorm[src]))});
+  const seen=new Set(),ws=scN(F.q).split(' ').filter(w=>w.length>1),wm=scN(F.mun);
+  rows=rows.filter(r=>{if(seen.has(r.id))return false;seen.add(r.id);
+    if(ws.length&&F.en){const t=scN(F.en==='ctr'?r.ctr:F.en==='obj'?r.obj:r.ent);if(!ws.every(w=>t.includes(w)))return false}
+    if(wm&&!scN(r.mun).includes(wm)&&!scN(r.ent).includes(wm))return false;return true});
+  SC.F=F;SC.all=rows;SC.cut=cut;SC.busy=false;$('sc-go').disabled=false;
+  let st=rows.length?pl(rows.length,'contrato encontrado','contratos encontrados')+'.':'No encontramos contratos con esos datos. Pruebe con menos palabras, otro año o sin el municipio.';
+  if(cut)st+=' Hay más resultados de los que se muestran: afine la búsqueda (año, departamento o palabras) para verlos todos.';
+  if(fallas.length)st+=' No respondió: '+fallas.join(', ')+'. Intente de nuevo en un momento.';
+  $('sc-st').textContent=st;ph('secop_busqueda',{n:rows.length,doc:!!F.doc});scFac();scApply()};
+const scOpts=(id,lbl,vals)=>{const cur=$(id).value,c={};vals.forEach(v=>{if(v)c[v]=(c[v]||0)+1});
+  $(id).innerHTML='<option value="">'+lbl+'</option>'+Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>'<option value="'+esc(k)+'"'+(k===cur?' selected':'')+'>'+esc(k)+' ('+c[k]+')</option>').join('')};
+const scFac=()=>{$('sc-fm').value='';$('sc-ft').value='';$('sc-fe').value='';scOpts('sc-fm','Todas las modalidades',SC.all.map(r=>scMod(r.mod)));scOpts('sc-ft','Todos los tipos',SC.all.map(r=>r.tipo||'Sin dato'));scOpts('sc-fe','Todos los estados',SC.all.map(r=>r.est||'Sin dato'))};
+const scApply=()=>{const fm=$('sc-fm').value,ft=$('sc-ft').value,fe=$('sc-fe').value,o=$('sc-or').value;
+  SC.view=SC.all.filter(r=>(!fm||scMod(r.mod)===fm)&&(!ft||(r.tipo||'Sin dato')===ft)&&(!fe||(r.est||'Sin dato')===fe));
+  SC.view.sort(o==='v'?(a,b)=>b.val-a.val:(a,b)=>(b.firma||'').localeCompare(a.firma||''));
+  $('sc-res').hidden=!SC.all.length;SC.shown=0;$('sc-list').innerHTML='';scMore();scDash();scProf()};
+const scItem=(r,i)=>'<button type="button" class="sc-it" data-sci="'+i+'"><div class="h"><span><span class="sc-tag">'+scSI[r.src]+'</span> '+esc(r.num||'')+'</span><b>'+(r.val?cop(r.val):'')+'</b></div><div class="o">'+esc(r.obj||'Sin objeto registrado')+'</div><div class="m"><span>👤 '+esc(r.ctr||'Sin contratista')+'</span><span>🏛️ '+esc(r.ent)+'</span>'+(r.firma?'<span>📅 '+scDF(r.firma)+'</span>':'')+'<span>'+esc(scMod(r.mod))+'</span></div></button>';
+const scMore=()=>{const n=Math.min(SC.view.length,SC.shown+30);$('sc-list').insertAdjacentHTML('beforeend',SC.view.slice(SC.shown,n).map((r,k)=>scItem(r,SC.shown+k)).join(''));SC.shown=n;$('sc-more-w').hidden=SC.shown>=SC.view.length;
+  if(!SC.view.length)$('sc-list').innerHTML='<p class="note">Ningún contrato cumple esos filtros.</p>'};
+const scM=n=>{const a=Math.abs(n);return a>=1e12?'$'+(n/1e12).toLocaleString('es-CO',{maximumFractionDigits:1})+' billones':a>=1e9?'$'+(n/1e9).toLocaleString('es-CO',{maximumFractionDigits:1})+' mil M':a>=1e6?'$'+(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M':cop(n)};
+const scTop=(rows,key,by,n)=>{const m=new Map();rows.forEach(r=>{const k=key(r);if(!k)return;const e=m.get(k)||{k,n:0,v:0,r};e.n++;e.v+=r.val||0;m.set(k,e)});return[...m.values()].sort((a,b)=>b[by]-a[by]).slice(0,n)};
+const scBars=(arr,by,lk)=>{const mx=Math.max(1,...arr.map(e=>e[by]));return arr.map(e=>'<div class="sc-hb'+(lk?' lk':'')+'"'+(lk?' role="button" tabindex="0" data-scdoc="'+esc(e.r.doc||'')+'" data-scctr="'+esc(e.k)+'"':'')+' title="'+esc(e.k)+': '+pl(e.n,'contrato','contratos')+', '+cop(e.v)+'"><span class="l">'+esc(e.k)+'</span><span class="v">'+(by==='v'?scM(e.v):e.n)+'</span><span class="t"><i style="width:'+Math.max(1,e[by]/mx*100).toFixed(1)+'%"></i></span></div>').join('')||'<p class="note">Sin datos.</p>'};
+const scDash=()=>{const el=$('sc-dash'),R=SC.view;if(!R.length){el.innerHTML='';return}
+  if(!scPro()){el.innerHTML=lockHTML('Tablero de la búsqueda','Vea el valor total, los contratos por año y por modalidad, los principales contratistas y entidades, el perfil de cada contratista, exporte a Excel y pase cualquier contrato a Supervisión.');return}
+  const tot=R.reduce((s,r)=>s+(r.val||0),0),ctrs=new Set(R.map(r=>scN(r.doc||r.ctr))).size,ents=new Set(R.map(r=>scN(r.ent))).size;
+  const pg=R.filter(r=>r.pag!=null&&r.val>0),pv=pg.reduce((s,r)=>s+r.val,0),pp=pg.reduce((s,r)=>s+Math.min(r.pag,r.val),0);
+  const yrs={};R.forEach(r=>{const y=(r.firma||'').slice(0,4);if(y){yrs[y]=yrs[y]||{n:0,v:0};yrs[y].n++;yrs[y].v+=r.val||0}});const yk=Object.keys(yrs).sort().slice(-12),ymx=Math.max(1,...yk.map(y=>yrs[y].v));
+  el.innerHTML='<div class="sc-kpis"><div class="sc-kpi"><b>'+R.length.toLocaleString('es-CO')+'</b><span>contratos</span></div><div class="sc-kpi"><b>'+scM(tot)+'</b><span>valor total</span></div><div class="sc-kpi"><b>'+(R.length?scM(tot/R.length):'')+'</b><span>valor promedio</span></div><div class="sc-kpi"><b>'+ctrs.toLocaleString('es-CO')+'</b><span>'+(ctrs===1?'contratista':'contratistas')+' · '+ents+' '+(ents===1?'entidad':'entidades')+'</span></div></div>'+
+  '<div class="sc-grid">'+
+  '<div class="sc-card"><h3>Valor por año de firma</h3>'+(yk.length?'<div class="sc-cols">'+yk.map(y=>'<div title="'+y+': '+pl(yrs[y].n,'contrato','contratos')+', '+cop(yrs[y].v)+'"><i style="height:'+Math.max(1.5,yrs[y].v/ymx*100).toFixed(1)+'%"></i></div>').join('')+'</div><div class="sc-cx">'+yk.map(y=>'<span>'+(yk.length>8?"'"+y.slice(2):y)+'</span>').join('')+'</div>':'<p class="note">Sin fechas.</p>')+'</div>'+
+  '<div class="sc-card"><h3>Por modalidad (valor)</h3>'+scBars(scTop(R,r=>scMod(r.mod),'v',6),'v')+'</div>'+
+  '<div class="sc-card"><h3>Principales contratistas</h3>'+scBars(scTop(R,r=>r.ctr,'v',6),'v',true)+'<p class="note" style="margin:4px 0 0">Toque un nombre para ver su perfil.</p></div>'+
+  '<div class="sc-card"><h3>Principales entidades</h3>'+scBars(scTop(R,r=>r.ent,'v',6),'v')+'</div>'+
+  '<div class="sc-card"><h3>Por tipo de contrato (cantidad)</h3>'+scBars(scTop(R,r=>r.tipo||'Sin dato','n',6),'n')+'</div>'+
+  (pg.length>=3?'<div class="sc-card"><h3>Avance de pagos (SECOP II)</h3><b style="font-size:22px">'+Math.round(pp/pv*100)+'% pagado</b><div class="sc-pay" title="Pagado '+cop(pp)+' de '+cop(pv)+'"><i style="width:'+(pp/pv*100).toFixed(1)+'%"></i><i style="flex:1"></i></div><div class="sc-leg"><span>Pagado '+scM(pp)+'</span><span>Pendiente '+scM(pv-pp)+'</span></div><p class="note" style="margin:8px 0 0">Sobre '+pl(pg.length,'contrato','contratos')+' de SECOP II que reportan pagos.</p></div>':'')+
+  '</div>'};
+const scProf=()=>{const el=$('sc-prof'),F=SC.F,R=SC.all;el.innerHTML='';if(!F||!F.doc||!R.length||!scPro())return;
+  const tot=R.reduce((s,r)=>s+(r.val||0),0),hoy=new Date().toISOString().slice(0,10),act=R.filter(r=>r.fin&&r.fin>=hoy),nom=scTop(R,r=>r.ctr,'n',1)[0];
+  const fs=R.map(r=>r.firma).filter(Boolean).sort();
+  el.innerHTML='<div class="sc-prof"><h3>👤 '+esc(nom?nom.k:'Contratista')+'</h3><p class="note" style="margin:0 0 10px">Documento '+esc(F.doc)+(fs.length?' · contratos firmados entre '+fs[0].slice(0,4)+' y '+fs[fs.length-1].slice(0,4):'')+'</p>'+
+  '<div class="sc-kpis" style="margin:0"><div class="sc-kpi"><b>'+R.length+'</b><span>contratos en total</span></div><div class="sc-kpi"><b>'+scM(tot)+'</b><span>valor sumado</span></div><div class="sc-kpi"><b>'+act.length+'</b><span>con fecha fin vigente</span></div><div class="sc-kpi"><b>'+new Set(R.map(r=>scN(r.ent))).size+'</b><span>entidades contratantes</span></div></div></div>'};
+const scFicha=i=>{const r=SC.view[i];if(!r)return;const row=(k,v)=>v?'<dt>'+k+'</dt><dd>'+v+'</dd>':'';
+  $('sc-dt').textContent=(r.num||'Contrato')+' · '+scSI[r.src];
+  $('sc-db').innerHTML='<dl>'+row('Objeto',esc(r.obj))+row('Entidad',esc(r.ent)+(/^\d/.test(r.nitE)?' (NIT '+esc(r.nitE)+')':''))+row('Ubicación',esc([r.mun,r.dep].filter(x=>x&&!/no defin/i.test(x)).join(', ')))+row('Contratista',esc(r.ctr))+row('Cédula o NIT',esc(r.doc))+row('Modalidad',esc(r.mod))+row('Tipo de contrato',esc(r.tipo))+row('Estado',esc(r.est))+row('Proceso',esc(r.proc))+row('Constancia SECOP I',esc(r.cons||''))+row('Fecha de firma',scDF(r.firma))+row('Inicio',scDF(r.ini))+row(r.src==='tv'?'Vence':'Terminación',scDF(r.fin))+row(r.src==='s1'?'Valor con adiciones':'Valor',r.val?cop(r.val):'')+row('Adiciones',r.ad?cop(r.ad):'')+row('Pagado',r.pag!=null?cop(r.pag):'')+row('Pendiente de pago',r.pen!=null?cop(r.pen):'')+'</dl>';
+  $('sc-dbt').innerHTML=(r.url?'<a class="btn" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.src==='tv'?'Ver en datos abiertos':'Ver en el SECOP')+'</a>':'')+(r.src!=='tv'?'<button class="btn ghost" type="button" data-scseg="'+i+'">Hacerle seguimiento</button>':'')+(r.doc?'<button class="btn ghost" type="button" data-scdoc="'+esc(r.doc)+'">Perfil del contratista</button>':'')+'<button class="btn ghost" type="button" id="sc-dx">Cerrar</button>';
+  $('sc-dlg').showModal()};
+const scSeg=i=>{const r=SC.view[i];if(!r)return;if(!scPro())return proAsk('Pasar contratos del SECOP a Supervisión es una función Pro.');
+  const c={id:newId(),ref:[r.num,r.obj?String(r.obj).slice(0,90):''].filter(Boolean).join(' · ')||'Contrato',np:r.proc||'',secop:r.url||'',ent:r.ent||'',ctr:r.ctr||'',ciu:r.mun&&!/no defin/i.test(r.mun)?r.mun:'',sup:'',aseg:'',vi:r.val?cop(r.val):'',k:blankK(),pol:[],bit:[]};
+  c.k.ref=c.ref;if(r.ini)c.k.ini=r.ini;if(r.ini&&r.fin&&r.fin>r.ini){const d=Math.round((Date.parse(r.fin)-Date.parse(r.ini))/864e5);if(d>0&&d<36600)c.k.d=String(d)}
+  $('sc-dlg').close();ph('secop_seguimiento');history.pushState(null,'','#supervision');route();edStart(c,true)};
+const scPerfil=(doc,nom)=>{$('sc-dlg').open&&$('sc-dlg').close();if(!scPro())return proAsk('El perfil del contratista es una función Pro.');
+  if(doc){$('sc-doc').value=doc;$('sc-q').value=''}else{$('sc-doc').value='';$('sc-q').value=nom||'';$('sc-en').value='ctr'}
+  $('sc-y1').value='';$('sc-y2').value='';$('sc-dep').value='';$('sc-mun').value='';scrollTo({top:0});scBuscar()};
+const scXls=()=>{if(!scPro())return proAsk('Exportar a Excel es una función Pro.');const R=SC.view;if(!R.length)return;
+  const H=['Fuente','Número','Proceso','Entidad','NIT entidad','Departamento','Municipio','Contratista','Cédula o NIT','Objeto','Modalidad','Tipo','Estado','Firma','Inicio','Terminación','Valor','Pagado','Pendiente','Enlace'];
+  const c=v=>{v=v==null?'':String(v);return/[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=[H.join(';')].concat(R.map(r=>[scSI[r.src],r.num,r.proc,r.ent,r.nitE,r.dep,r.mun,r.ctr,r.doc,r.obj,r.mod,r.tipo,r.est,r.firma,r.ini,r.fin,Math.round(r.val||0),r.pag==null?'':Math.round(r.pag),r.pen==null?'':Math.round(r.pen),r.url].map(c).join(';')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='SISPSEC_consulta_SECOP_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);ph('secop_exportar',{n:R.length})};
+{const y=new Date().getFullYear();let o='<option value="">Cualquiera</option>';for(let i=y;i>=2005;i--)o+='<option>'+i+'</option>';$('sc-y1').innerHTML=o;$('sc-y2').innerHTML=o}
+$('sc-f').addEventListener('submit',e=>{e.preventDefault();scBuscar()});
+$('sc-clr').addEventListener('click',()=>{$('sc-f').reset();SC.all=[];SC.view=[];SC.F=null;$('sc-res').hidden=true;$('sc-st').textContent='';$('sc-q').focus()});
+['sc-fm','sc-ft','sc-fe','sc-or'].forEach(id=>$(id).addEventListener('change',scApply));
+$('sc-more').addEventListener('click',scMore);$('sc-xls').addEventListener('click',scXls);
+$('sc-list').addEventListener('click',e=>{const b=e.target.closest('[data-sci]');if(b)scFicha(+b.dataset.sci)});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-scseg]');if(s)return scSeg(+s.dataset.scseg);const d=e.target.closest('[data-scdoc]');if(d)return scPerfil(d.dataset.scdoc,d.dataset.scctr);if(e.target.id==='sc-dx')$('sc-dlg').close()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.sc-hb[data-scdoc]')){e.preventDefault();e.target.click()}});
+const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info','manual','secop'];
 let LASTH=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 const route=async()=>{const h=location.hash.slice(1);
   if(h.startsWith('pagado')){const id=(/[?&]id=([\w-]+)/.exec(location.href)||[])[1]||'',plp=h.startsWith('pagado-pro')?' plan Pro con Asesoría':h.startsWith('pagado-basico')?' plan Básico':'';history.replaceState(null,'',location.pathname+'#inicio');
@@ -2537,7 +2734,7 @@ const route=async()=>{const h=location.hash.slice(1);
   if(h.startsWith('procesos/')){PSEL=decodeURIComponent(h.slice(9));hv='procesos'}else if(h==='procesos')PSEL=null;
   const v=V.includes(hv)?hv:'inicio';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const tm=$('t-mas');if(['contrato','entre','calendario','guia','info','manual'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
+  const tm=$('t-mas');if(['contrato','entre','calendario','guia','info','manual','secop'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
   if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun()};
