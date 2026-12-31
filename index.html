@@ -200,7 +200,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 .card header b{flex:1;font-size:17px;min-width:12em}
 .sem{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px}
 .sem::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.sem.v{color:#15803d;background:#dcfce7}.sem.a{color:#a16207;background:#fef3c7}.sem.r{color:#b91c1c;background:#fee2e2}.sem.g{color:var(--mut);background:var(--soft)}
+.sem.v{color:#15803d;background:#dcfce7}.sem.a{color:#854d0e;background:#fef3c7}.sem.r{color:#b91c1c;background:#fee2e2}.sem.g{color:var(--mut);background:var(--soft)}
 .alerts{list-style:none;padding:0;margin:8px 0 0}
 .alerts li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
 .alerts li span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
@@ -211,7 +211,7 @@ textarea{width:100%;min-height:84px;padding:8px 10px;border:1px solid var(--line
 .alerts li.ali .ald{white-space:nowrap;text-align:right}
 .alerts li.alg{border-bottom:0;padding:14px 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;gap:8px}
 .alerts li.alg:first-child{padding-top:4px}
-.alerts li.alg.r{color:#b91c1c}.alerts li.alg.a{color:#a16207}.alerts li.alg.v{color:var(--mut)}
+.alerts li.alg.r{color:#b91c1c}.alerts li.alg.a{color:#854d0e}.alerts li.alg.v{color:var(--mut)}
 .alerts li.alg small{font-size:11px;font-weight:700;background:var(--soft);color:var(--mut);border-radius:999px;padding:1px 8px;letter-spacing:0}
 .alerts li.alg>span:last-child,.alerts li.alg span{margin-left:0}
 .alerts li.alm{border-bottom:0;padding:6px 0}
@@ -979,9 +979,25 @@ if(m){window.SPS_IMPORTANDO=true;(async function(){try{var u=unb64(m[2]);if(m[1]
 .sc-prof h3{margin:0 0 4px}
 dialog.sc-dlg{max-width:640px;width:calc(100% - 24px);border:0;border-radius:18px;padding:0}
 dialog.sc-dlg .in{padding:20px}
+/* ===== Accesibilidad (auditoría 1.14): contraste, áreas táctiles y foco ===== */
+.tabs a,.tabs button{color:#4B5565;font-size:12px}
+.tabs [aria-current=page]{color:var(--blue)}
+body .quick .c1{background:linear-gradient(135deg,#C2410C,#B91C1C)}
+body .quick .c2{background:linear-gradient(135deg,#15803D,#0F766E)}
+body .quick .c3{background:linear-gradient(135deg,#2F55D4,#1E3FB8)}
+body .quick .c4{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+body .quick .c5{background:linear-gradient(135deg,#B45309,#92400E)}
+.quick a small{color:#fff}
+button.help,button.hoy,.hoy{position:relative}
+button.help::after,button.hoy::after,.hoy::after{content:"";position:absolute;inset:-10px -8px}
+.hoy{color:#0F766E}
+h2[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--navy,#0f4761);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#" id="skip">Saltar al contenido</a>
 <header class="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol><symbol id="i-range" viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.4A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20zM4 20a1.5 1.5 0 0 0 1.5 1.5H20"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol><symbol id="i-filep" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M12 11.5v6M9 14.5h6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6.5a3 3 0 0 0 5 0zM19 7l-2.5 6.5a3 3 0 0 0 5 0z"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol></defs></svg>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="owl" viewBox="0 0 100 112">
@@ -1090,7 +1106,8 @@ dialog.sc-dlg .in{padding:20px}
     <div class="btns"><button class="btn" type="button" id="gate-act">Ver planes o activar mi código</button></div>
     <p class="note">¿Aún no la tiene? Con gusto le atendemos:</p>
     <div class="contact"><a class="btn ghost" href="https://wa.me/573115934074?text=Hola%2C%20quiero%20comprar%20SIS*P*SEC">WhatsApp 311 593 4074</a><a class="btn ghost" href="mailto:consultoresyproyectosintegral@gmail.com?subject=Compra%20SIS*P*SEC">Correo</a></div>
-    <p class="note">Sus datos siguen guardados en este equipo.</p>
+    <p class="note">Sus datos siguen guardados en este equipo y puede llevárselos cuando quiera:</p>
+    <div class="btns"><button class="btn ghost" type="button" id="gate-bak">Descargar mi copia de respaldo</button></div><p class="note" id="gate-bmsg" role="status"></p>
   </div>
 </div>
 <main><!-- ============ INICIO ============ -->
@@ -1337,7 +1354,7 @@ dialog.sc-dlg .in{padding:20px}
       </div>
       <div class="panel" style="margin-top:24px">
         <h2>Copia de respaldo</h2>
-        <p class="note" style="margin-top:0">Si pierde o cambia el celular, sus datos se pierden. Descargue la copia y guárdela en Drive o en su correo; con ella los recupera.</p>
+        <p class="note" style="margin-top:0">Si pierde o cambia el celular, sus datos se pierden. Descargue la copia y guárdela en Drive o en su correo; con ella los recupera. La copia no lleva su licencia: en el equipo nuevo active su código de nuevo.</p>
         <div class="btns"><button class="btn" type="button" id="s-bak">Descargar copia</button><label class="btn ghost" for="s-res" style="display:inline-flex;align-items:center;margin:0">Restaurar copia</label><input type="file" id="s-res" accept=".json,application/json" hidden></div>
         <div id="s-bmsg"></div>
       </div>
@@ -1388,7 +1405,7 @@ dialog.sc-dlg .in{padding:20px}
   <div class="grid">
     <div class="panel">
       <h2>Calendario vigente</h2>
-      <p class="note" style="margin-top:0">Festivos de Colombia calculados para cualquier año según la Ley 51 de 1983 (traslado al lunes) y la fecha de Pascua. No requiere internet ni actualización anual.</p>
+      <p class="note" style="margin-top:0">Festivos de Colombia calculados para cualquier año según la Ley 51 de 1983 (traslado al lunes), la Ley 2578 de 2026 y la fecha de Pascua. No requiere internet ni actualización anual.</p>
       <label class="chk"><input type="checkbox" id="s-sab"><span>Contar los sábados como hábiles<small>Por defecto los sábados no son hábiles.</small></span></label>
       <h3>Días no hábiles adicionales</h3>
       <p class="note" style="margin-top:0">Para decretos de día cívico, cierres de despacho u otros días que la entidad declare no hábiles. Se guardan en este dispositivo.</p>
@@ -1418,7 +1435,7 @@ dialog.sc-dlg .in{padding:20px}
   <h2 style="font-size:32px">Guía paso a paso</h2>
   <p class="note" style="margin-top:4px">Cada capítulo explica para qué sirve la pantalla, cómo llenarla y cómo leer el resultado, con un ejemplo real. Toque un capítulo para abrirlo.</p>
   <nav class="toc noprint" aria-label="Capítulos de la guía">
-   <a href="#guia" data-guia="g-inicio">1. Empezar</a><a href="#guia" data-guia="g-plazo">2. Calcular plazo</a><a href="#guia" data-guia="g-hitos">3. Hitos del contrato</a><a href="#guia" data-guia="g-sup">4. Supervisión</a><a href="#guia" data-guia="g-polizas">5. Pólizas</a><a href="#guia" data-guia="g-bit">6. Bit&aacute;cora y requerimientos</a><a href="#guia" data-guia="g-fin">7. Valor, pagos y liquidación</a><a href="#guia" data-guia="g-otros">8. Fechas y calendario</a><a href="#guia" data-guia="g-resp">9. Respaldo</a><a href="#guia" data-guia="g-faq">10. Preguntas</a>
+   <a href="#guia" data-guia="g-inicio">1. Empezar</a><a href="#guia" data-guia="g-plazo">2. Calcular plazo</a><a href="#guia" data-guia="g-hitos">3. Hitos del contrato</a><a href="#guia" data-guia="g-sup">4. Supervisión</a><a href="#guia" data-guia="g-polizas">5. Pólizas</a><a href="#guia" data-guia="g-bit">6. Bit&aacute;cora y requerimientos</a><a href="#guia" data-guia="g-fin">7. Valor, pagos y liquidación</a><a href="#guia" data-guia="g-otros">8. Fechas y calendario</a><a href="#guia" data-guia="g-proc">9. Mis procesos</a><a href="#guia" data-guia="g-ase">10. Asesoría y escritos</a><a href="#guia" data-guia="g-secop">11. Consulta SECOP</a><a href="#guia" data-guia="g-mv">12. Manual visual</a><a href="#guia" data-guia="g-resp">13. Respaldo</a><a href="#guia" data-guia="g-faq">14. Preguntas</a>
   </nav>
   <div class="btns noprint" style="margin-top:0"><a class="btn sm" href="manual/SISPSEC_Manual_de_uso.pdf" target="_blank" rel="noopener" download data-manual>Descargar el manual completo (PDF)</a><button class="btn ghost sm" type="button" id="g-print">Imprimir o guardar la guía en PDF</button></div>
 
@@ -1426,7 +1443,7 @@ dialog.sc-dlg .in{padding:20px}
    <ol class="steps">
     <li><b>Instale la app.</b> En Android abra la dirección en Chrome y toque “Instalar app” arriba (o el menú ⋮ › “Instalar aplicación”). En iPhone abra la dirección en <b>Safari</b>, toque Compartir (el cuadro con la flecha) › “Agregar a pantalla de inicio” › Agregar. Aparece el ícono del escudo con el búho.</li>
     <li><b>Prueba gratuita.</b> Durante 7 días puede usar todo. Arriba, junto al nombre, la etiqueta dice “Prueba · N días”.</li>
-    <li><b>Active su licencia.</b> Después de comprar recibirá un mensaje con un enlace y un código. Toque el enlace desde el equipo donde usa la app y la licencia se activa sola. Si no, vaya a <b>Información › Activar o comprar Pro</b>, pegue el código completo (empieza por <code>SPS1-</code>) y pulse <b>Activar</b>.</li>
+    <li><b>Active su licencia.</b> Después de comprar recibirá un mensaje con un enlace y un código. Toque el enlace desde el equipo donde usa la app y la licencia se activa sola. Si no, vaya a <b>Información › Ver planes o activar código</b>, pegue el código completo (empieza por <code>SPS1-</code>) y pulse <b>Activar</b>.</li>
     <li><b>En iPhone</b>, la app instalada guarda sus datos aparte de Safari. Active la licencia <b>dentro de la app instalada</b>: ábrala desde el ícono, vaya a Información › Activar y pegue el código. Si toca el enlace, se abre en Safari y la licencia queda solo allí.</li>
     <li>La etiqueta cambia a <b>“Básico ✓”</b> o <b>“Pro ✓”</b>, según su plan. Desde ese momento no necesita internet para usarla. Cada código sirve en <b>2 equipos</b>.</li>
     <li><b>Muévase por la app</b>: en el celular use la barra de abajo (<b>Inicio, Plazos, Contratos, Guía</b> y <b>Más</b>, donde están Hitos, Días entre fechas, Calendario e Información). En el computador el menú está a la izquierda.</li>
@@ -1435,7 +1452,7 @@ dialog.sc-dlg .in{padding:20px}
    <figure><img src="guia/g17-inicio.jpg" alt="Inicio: resumen del día y accesos rápidos." loading="lazy"><figcaption>Inicio: resumen del día y accesos rápidos.</figcaption></figure>
    <figure><img src="guia/g01-licencia.jpg" alt="Información › Su licencia: estado de la prueba o de la licencia." loading="lazy"><figcaption>Información › Su licencia: estado de la prueba o de la licencia.</figcaption></figure>
    <figure><img src="guia/g02-dialogo.jpg" alt="Ventana para pegar el código de activación." loading="lazy"><figcaption>Ventana para pegar el código de activación.</figcaption></figure>
-   <div class="tip"><b>Sin internet</b>Todo funciona sin conexión. Solo necesita internet para instalarla, para activar el código la primera vez y para recibir actualizaciones, que llegan solas.</div>
+   <div class="tip"><b>Sin internet</b>Plazos, supervisión y procesos funcionan sin conexión. Necesita internet para instalarla, activar el código la primera vez, recibir actualizaciones (llegan solas), la Asesoría, la Consulta SECOP y la primera apertura de cada página del Manual visual.</div>
   </div></details>
 
   <details class="gch" id="g-plazo"><summary><span class="n">2</span>Calcular un plazo</summary><div class="gb">
@@ -1583,25 +1600,70 @@ dialog.sc-dlg .in{padding:20px}
    <figure><img src="guia/g12-calendario.jpg" alt="Festivos del año y días no hábiles propios." loading="lazy"><figcaption>Festivos del año y días no hábiles propios.</figcaption></figure>
   </div></details>
 
-  <details class="gch" id="g-resp"><summary><span class="n">9</span>Copia de respaldo y cambio de celular</summary><div class="gb">
+  <details class="gch" id="g-proc"><summary><span class="n">9</span>Mis procesos: para el oferente</summary><div class="gb">
+   <p>Sirve a quien se presenta a procesos de selección: lleva el cronograma, los documentos de la oferta y el estado de cada proceso.</p>
+   <ol class="steps">
+    <li>Vaya a <b>Mis procesos › + Nuevo proceso</b> y anote el número, la entidad, el objeto, la modalidad, el presupuesto oficial y el enlace en el SECOP.</li>
+    <li>En <b>Cronograma</b> registre las fechas del pliego: observaciones, cierre, informe de evaluación, subsanación y adjudicación. Inicio le avisa cuando se acerca cada una.</li>
+    <li>En <b>Documentos de la oferta</b> marque lo que ya tiene listo; así ve de un vistazo qué falta antes del cierre.</li>
+    <li>Actualice el <b>Estado</b>: en preparación, oferta presentada, en evaluación, adjudicado, no adjudicado o desierto. Los procesos se guardan solos mientras escribe.</li>
+    <li>Si le adjudican, toque <b>Pasar a Mis contratos</b> para seguir la ejecución con los mismos datos.</li>
+   </ol>
+   <div class="tip"><b>Consejo</b>Desde la ficha del proceso puede preguntarle al asesor sobre ese proceso o redactar un escrito a la entidad (plan Pro con Asesoría).</div>
+  </div></details>
+
+  <details class="gch" id="g-ase"><summary><span class="n">10</span>Asesoría y escritos a la entidad</summary><div class="gb">
+   <p>El asesor responde con las guías, manuales y conceptos de Colombia Compra Eficiente y con las normas de contratación (Ley 80, Ley 1150, Ley 1474, Decreto 1082, entre otras), y cita cada fuente.</p>
+   <ol class="steps">
+    <li>Escriba su pregunta o cuente su caso con sus palabras, por ejemplo: “Hoy fue el cierre y no me recibieron la oferta porque no llevé el poder”.</li>
+    <li>Si la pregunta es sobre un contrato o proceso suyo, elíjalo en <b>Relacionar con</b>. Se envían su referencia, fechas y pólizas para orientar la respuesta; nunca correos ni cédulas.</li>
+    <li>Lea la respuesta y sus fuentes. Puede descargarla en PDF o enviarla por correo.</li>
+    <li>Con <b>Redactar escrito a la entidad</b> (plan Pro con Asesoría) el asesor arma una reclamación, observaciones al informe de evaluación, un derecho de petición o una solicitud para subsanar. Revise el texto y llene los espacios entre [corchetes] antes de radicarlo; sus datos de firma se ponen en su equipo.</li>
+   </ol>
+   <div class="tip"><b>Cupo de preguntas</b>Prueba gratuita: 3 al día. Plan Básico: 20 al mes. Plan Pro con Asesoría: 5 al día. La Asesoría necesita internet. Es una orientación: la decisión sobre un caso corresponde a la entidad y a su área jurídica.</div>
+  </div></details>
+
+  <details class="gch" id="g-secop"><summary><span class="n">11</span>Consulta SECOP</summary><div class="gb">
+   <p>Busca contratos de cualquier entidad del país en los datos abiertos de Colombia Compra Eficiente: SECOP II, SECOP I y Tienda Virtual del Estado.</p>
+   <ol class="steps">
+    <li>Escriba el nombre del contratista, una palabra del objeto o la entidad, y elija en <b>Buscar las palabras en</b> dónde buscarlas. También puede buscar por <b>cédula o NIT</b> del contratista.</li>
+    <li>Acote con el departamento, el municipio y los años de firma, y elija las fuentes. Toque <b>Buscar contratos</b>.</li>
+    <li>Filtre los resultados por modalidad, tipo o entidad y ordénelos por fecha o por valor. Toque un contrato para ver su ficha y el enlace al SECOP.</li>
+    <li>Con el plan Pro con Asesoría tiene además el <b>tablero</b> (valor por año, modalidades, principales contratistas y entidades), el <b>perfil del contratista</b>, la exportación a Excel y el botón <b>Hacerle seguimiento</b>, que crea el contrato en Supervisión con los datos del SECOP.</li>
+   </ol>
+   <div class="tip"><b>Ojo</b>Los datos son los que las entidades publican en datos.gov.co; pueden tener errores o demoras. Para un trámite oficial, verifique siempre en el SECOP. Cada búsqueda trae hasta 1.000 contratos por fuente: si son muchos, acote los filtros.</div>
+  </div></details>
+
+  <details class="gch" id="g-mv"><summary><span class="n">12</span>Manual visual de contratación</summary><div class="gb">
+   <p>179 páginas ilustradas en 8 módulos, de la planeación a las responsabilidades, con casos prácticos. Viene incluido en el plan Pro con Asesoría.</p>
+   <ol class="steps">
+    <li>Vaya a <b>Manual</b> y elija un módulo del índice.</li>
+    <li>Pase las páginas con <b>Anterior</b> y <b>Siguiente</b>, deslizando el dedo o con las flechas del teclado. La app recuerda la última página que vio.</li>
+    <li>La primera vez que abre cada página necesita internet; después la puede ver sin conexión en ese equipo.</li>
+   </ol>
+   <div class="tip"><b>Uso personal</b>Cada página lleva el nombre de su licencia y la fecha. El manual es para su uso; no se puede reproducir ni compartir.</div>
+  </div></details>
+
+  <details class="gch" id="g-resp"><summary><span class="n">13</span>Copia de respaldo y cambio de celular</summary><div class="gb">
    <p>Sus datos se guardan <b>solo en este equipo</b>. Si borra los datos del navegador, cambia o pierde el celular, se pierden. Haga una copia con frecuencia.</p>
    <ol class="steps">
     <li>Vaya a <b>Supervisión › Copia de respaldo › Descargar copia</b>. Se descarga un archivo <code>SISPSEC_respaldo_fecha.json</code>.</li>
     <li>Guárdelo en Google Drive, OneDrive o envíelo a su correo.</li>
-    <li>En el equipo nuevo instale la app, vaya a <b>Restaurar copia</b> y elija ese archivo. Vuelven sus contratos, pólizas y licencia.</li>
+    <li>En el equipo nuevo instale la app, vaya a <b>Restaurar copia</b> y elija ese archivo. Vuelven sus contratos, procesos, pólizas, bitácora y consultas al asesor. Restaurar reemplaza los datos que haya en ese equipo.</li>
+    <li>La copia <b>no lleva su licencia</b>. En el equipo nuevo pegue su código en <b>Información › Activar</b>; si ya lo usa en 2 equipos, primero quítelo de uno de ellos con “Quitar licencia de este equipo”.</li>
    </ol>
    <figure><img src="guia/g13-respaldo.jpg" alt="Copia de respaldo: descargar y restaurar." loading="lazy"><figcaption>Copia de respaldo: descargar y restaurar.</figcaption></figure>
   </div></details>
 
-  <details class="gch" id="g-faq"><summary><span class="n">10</span>Preguntas frecuentes</summary><div class="gb">
+  <details class="gch" id="g-faq"><summary><span class="n">14</span>Preguntas frecuentes</summary><div class="gb">
    <p><b>¿Por qué “restar un día” viene desmarcado?</b> Porque la regla general (C. Co. art. 829) es que el plazo de días no cuenta el día inicial. Márquelo solo si el contrato o la norma dicen que ese día cuenta.</p>
    <p><b>¿La suspensión de 10 días corre la terminación 10 días?</b> Sí. Una suspensión de N días siempre corre la terminación N días.</p>
    <p><b>¿Y si el vencimiento cae en festivo?</b> La app lo advierte en amarillo. Si la norma o el contrato lo permiten, use “correr al siguiente hábil”.</p>
    <p><b>¿Se guarda automáticamente?</b> En Supervisión, no: los cambios de un contrato se guardan al pulsar <b>Guardar cambios</b>. Las calculadoras (Calcular plazo, Hitos, Días entre fechas) sí recuerdan solas lo último que escribió.</p>
-   <p><b>¿Cuánto cuesta?</b> Hay dos planes, con impuestos incluidos. El <b>Básico</b> cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> e incluye 20 consultas al asesor al mes. El <b>Pro con Asesoría</b> cuesta <b>$39.000 al mes</b> e incluye 5 consultas al día, el <b>Manual visual de contratación</b> y el tablero completo de la <b>Consulta SECOP</b>. Todos los planes pueden buscar contratos en la Consulta SECOP. Cada licencia es para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Activar o comprar Pro</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
+   <p><b>¿Cuánto cuesta?</b> Hay dos planes, con impuestos incluidos. El <b>Básico</b> cuesta <b>$15.000 al mes</b> o <b>$120.000 al año</b> e incluye 20 consultas al asesor al mes. El <b>Pro con Asesoría</b> cuesta <b>$39.000 al mes</b> e incluye 5 consultas al día, el <b>Manual visual de contratación</b> y el tablero completo de la <b>Consulta SECOP</b>. Todos los planes pueden buscar contratos en la Consulta SECOP. Cada licencia es para una persona en hasta 2 equipos (por ejemplo, su celular y su computador). Antes puede probar todo gratis durante 7 días. Se paga con tarjeta, PSE o Nequi desde <b>Información › Ver planes o activar código</b>; envíe el comprobante por WhatsApp y le llega su código. Cinco días antes del vencimiento la app le avisa para renovar, y si vence, sus datos no se borran. Para entidades o grupos de supervisores hay cotización especial.</p>
    <p><b>¿La app envía el correo por mí?</b> No: abre su propio programa de correo con el mensaje listo; usted lo revisa, adjunta el PDF si quiere y lo envía.</p>
-   <p><b>¿Necesito internet?</b> No, salvo para instalarla, activar el código la primera vez y recibir actualizaciones.</p>
-   <p><b>¿Dónde quedan mis datos?</b> Solo en su equipo. SIS*P*SEC no envía sus contratos a ningún servidor; al activar el código solo se registra un número aleatorio del equipo para contar los 2 equipos permitidos.</p>
+   <p><b>¿Necesito internet?</b> Los cálculos de plazos, la supervisión de contratos y los procesos funcionan sin internet. Necesitan conexión: instalar la app, activar el código, recibir actualizaciones, la Asesoría, la Consulta SECOP y la primera vez que abre cada página del Manual visual.</p>
+   <p><b>¿Dónde quedan mis datos?</b> En su equipo. Sus contratos y procesos no se envían a ningún servidor, con dos excepciones que usted decide: si en la Asesoría elige “Relacionar con” un contrato o proceso, se envían su referencia, fechas y pólizas para orientar la respuesta (sin correos ni cédulas), y en la Consulta SECOP se envían a datos.gov.co las palabras que usted busca. Al activar el código solo se registra un número aleatorio del equipo para contar los 2 equipos permitidos. La copia de respaldo no lleva su licencia: en el equipo nuevo se activa el código de nuevo.</p>
    <p><b>¿En cuántos equipos puedo usar mi código?</b> En <b>2 equipos</b>, por ejemplo su celular y su computador: active el código en cada uno. Si cambia de equipo, en el viejo vaya a <b>Información › Quitar licencia de este equipo</b> para liberar el cupo; si ya no lo tiene, escríbanos por WhatsApp. Los datos de cada equipo son independientes; para pasarlos use la copia de respaldo.</p>
    <p><b>¿Tiene otra duda?</b> Con gusto le atendemos: WhatsApp 311 593 4074 · consultoresyproyectosintegral@gmail.com.</p>
   </div></details>
@@ -1629,7 +1691,7 @@ dialog.sc-dlg .in{padding:20px}
       <div class="panel" style="margin-top:16px">
         <h2>Su licencia</h2>
         <p id="lic-st" style="margin:0"></p>
-        <div class="btns"><button class="btn" type="button" id="lic-open">Activar o comprar Pro</button><button class="btn ghost sm" type="button" id="lic-off" hidden>Quitar licencia de este equipo</button></div>
+        <div class="btns"><button class="btn" type="button" id="lic-open">Ver planes o activar código</button><button class="btn ghost sm" type="button" id="lic-off" hidden>Quitar licencia de este equipo</button></div>
         <p class="note" style="margin-top:10px">¿Primera vez? <a href="manual/SISPSEC_Manual_de_uso.pdf" target="_blank" rel="noopener" download data-manual>Descargue el manual de uso en PDF</a>: explica paso a paso los planes, los plazos, la supervisión y la asesoría.</p>
       </div>
     </div>
@@ -1667,6 +1729,7 @@ dialog.sc-dlg .in{padding:20px}
           <p><b>Código Civil, art. 67.</b> Los plazos son completos y corren hasta la medianoche del último día.</p>
           <p><b>Ley 4 de 1913, arts. 59 y 62.</b> Meses y años según el calendario común; en los plazos de días de leyes y actos oficiales no se cuentan feriados; si un plazo de meses o años vence en feriado, se extiende al primer día hábil.</p>
           <p><b>Ley 51 de 1983.</b> Festivos de Colombia y su traslado al lunes.</p>
+          <p><b>Ley 2578 de 2026.</b> Crea el festivo de la Virgen de Chiquinquirá (9 de julio, trasladable al lunes), que la app ya aplica.</p>
           <p><b>Decreto 1082 de 2015.</b> Garantías en la contratación estatal: amparos, suficiencia y vigencia.</p>
           <p>Resumen de apoyo, no transcripción oficial. Consulte el texto vigente en SUIN-Juriscol.</p>
         </div>
@@ -1676,7 +1739,7 @@ dialog.sc-dlg .in{padding:20px}
         <div class="fine">
           <p><b>1. Quién presta el servicio.</b> SIS*P*SEC es ofrecido por <b>CONSULPROY</b> (en adelante, “el titular”). Contacto: correo <b>consultoresyproyectosintegral@gmail.com</b> o WhatsApp <b>311 593 4074</b>.</p>
           <p><b>2. Qué es.</b> Herramienta de apoyo para calcular plazos, hacer seguimiento a contratos y procesos de contratación, generar informes y obtener orientación general mediante inteligencia artificial. No es un servicio de asesoría jurídica ni reemplaza el criterio de un abogado ni la lectura de los documentos del proceso, el contrato o la norma vigente.</p>
-          <p><b>3. Prueba y licencia.</b> La prueba gratuita dura 7 días e incluye las funciones Pro con un número limitado de consultas al asesor. Después, las funciones Pro requieren una licencia mensual o anual, en el plan Básico o en el plan Pro con Asesoría, al precio publicado en la app. Cada plan tiene el cupo de consultas al asesor que se informa al comprarlo. El pago se hace por Wompi y el código de activación se entrega por WhatsApp. Cada código puede usarse en 2 equipos y es personal e intransferible. El precio vigente es de lanzamiento y puede cambiar para renovaciones futuras, con aviso previo en la app.</p>
+          <p><b>3. Prueba y licencia.</b> La prueba gratuita dura 7 días e incluye las funciones Pro con un número limitado de consultas al asesor. Después, las funciones de pago requieren una licencia mensual o anual, en el plan Básico o en el plan Pro con Asesoría, al precio publicado en la app. Cada plan tiene el cupo de consultas al asesor que se informa al comprarlo. El pago se hace por Wompi y el código de activación se entrega por WhatsApp. Cada código puede usarse en 2 equipos y es personal e intransferible. El precio vigente es de lanzamiento y puede cambiar para renovaciones futuras, con aviso previo en la app.</p>
           <p><b>4. Límites de la Asesoría.</b> Para mantener el servicio, las consultas al asesor tienen un tope diario por licencia y por equipo, informado en la pantalla de Asesoría. El asesor puede no estar disponible por fallas de internet o de los proveedores de inteligencia artificial; en ese caso las demás funciones siguen operando sin conexión.</p>
           <p><b>5. Sus datos y sus copias.</b> Los contratos, procesos, bitácoras y demás información que usted registra se guardan solo en su equipo. Usted es responsable de descargar la <b>copia de respaldo</b> con regularidad: si borra los datos del navegador, cambia o pierde el celular, el titular no puede recuperarlos.</p>
           <p><b>6. Uso de los resultados.</b> Los cálculos de plazos, alertas, informes y textos generados son de apoyo. Antes de usarlos en una actuación, verifique las cláusulas del contrato, el pliego o la invitación, los actos que declaren días no hábiles y la norma vigente. Las respuestas y escritos generados con inteligencia artificial pueden contener errores u omisiones y deben revisarse antes de firmarse o radicarse.</p>
@@ -1705,7 +1768,7 @@ dialog.sc-dlg .in{padding:20px}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión 1.12 · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.14</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -1713,7 +1776,7 @@ dialog.sc-dlg .in{padding:20px}
 
 <dialog id="pro-dlg" aria-labelledby="pro-h">
   <div class="in">
-    <h2 id="pro-h"><span class="tm">SIS*P*SEC</span> Pro</h2>
+    <h2 id="pro-h">Planes y licencia de <span class="tm">SIS*P*SEC</span></h2>
     <p id="pro-what" style="margin:0"></p>
     <ul>
       <li>Informe en PDF de plazos, hitos y supervisión.</li>
@@ -1845,7 +1908,7 @@ const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   doc.setFontSize(10.5);
   rep.items.forEach(([k,v],i)=>{const L=doc.splitTextToSize(cl(v),TW-58);brk(L.length*5+3);doc.setFont('helvetica','bold');doc.setTextColor(91,90,102);doc.text(cl(k),M,y);
     doc.setTextColor(i?20:15,i?17:71,i?15:97);doc.setFont('helvetica',i?'normal':'bold');doc.text(L,M+58,y);y+=L.length*5+3});
-  if(rep.img){const h=TW*rep.img.h/rep.img.w;y+=2;brk(h+6);try{doc.addImage(rep.img.data,'PNG',M,y,TW,h);y+=h+4}catch(e){}}
+  if(rep.img){const h=TW*rep.img.h/rep.img.w;y+=2;brk(h+6);try{doc.addImage(rep.img.data,'JPEG',M,y,TW,h);y+=h+4}catch(e){}}
   (rep.tables||(rep.rows?[{h:['Hito','Detalle','Fecha'],rows:rep.rows}]:[])).forEach(tb=>{y+=4;brk(16);if(tb.t){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(15,71,97);doc.text(cl(tb.t),M,y);y+=7;doc.setFontSize(10.5)}
     doc.setDrawColor(220,220,227);doc.setFont('helvetica','bold');doc.setTextColor(91,90,102);doc.text(cl(tb.h[0]),M,y);doc.text(cl(tb.h[1]),M+48,y);doc.text(cl(tb.h[2]),W-M,y,{align:'right'});y+=2;doc.line(M,y,W-M,y);y+=5;
     doc.setTextColor(20,17,15);tb.rows.forEach(r=>{const A=doc.splitTextToSize(cl(r[0]),45),B=doc.splitTextToSize(cl(r[1]),TW-48-26),h=Math.max(A.length,B.length)*5;brk(h+4);
@@ -1865,7 +1928,7 @@ const sayer=btn=>{if(!btn.dataset.o)btn.dataset.o=btn.innerHTML;const o=btn.data
 const svgPNG=(svg,w,h,sc)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=w*sc;c.height=h*sc;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);ok(c)}catch(e){no(e)}};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
 const pdfSave=async(rep,btn)=>{if(!PRO)return proAsk('El informe en PDF es una función Pro.');const say=sayer(btn);
   if(!rep||!window.jspdf)return say('Sin datos para el PDF');
-  let blob;try{if(rep.tl){const T=tlSVG(rep.tl,760);const c=await svgPNG(T.svg,T.w,T.h,2);rep.img={data:c.toDataURL('image/png'),w:T.w,h:T.h}}}catch(e){rep.img=null}
+  let blob;try{if(rep.tl){const T=tlSVG(rep.tl,760);const c=await svgPNG(T.svg,T.w,T.h,2);const j=document.createElement('canvas');j.width=c.width;j.height=c.height;const jg=j.getContext('2d');jg.fillStyle='#fff';jg.fillRect(0,0,j.width,j.height);jg.drawImage(c,0,0);rep.img={data:j.toDataURL('image/jpeg',.85),w:T.w,h:T.h}}}catch(e){rep.img=null}
   try{blob=new Blob([mkPDF(rep)],{type:'application/pdf'})}catch(e){return say('No se pudo generar el PDF')}ph('pdf_generado',{tipo:rep.t})
   return saveBlob(blob,rep.f+'.pdf',say)};
 /* ================= CALCULAR PLAZO ================= */
@@ -1970,7 +2033,7 @@ const tlSVG=(C,W0)=>{const W=Math.max(320,Math.round(W0||0)),L=12,R=12,lo=C.ini,
   return{svg:g+'</svg>',w:W,h:H}};
 let kTL=null;
 const drawTL=()=>{const el=$('k-tl');if(el&&kTL&&el.clientWidth)el.innerHTML=tlSVG(kTL,el.clientWidth-18).svg};
-const lockHTML=(t,d)=>'<div class="lock"><b>🔒 '+t+' · función Pro</b><p>'+d+'</p><div class="btns" style="margin-top:10px"><button class="btn sm" type="button" data-buy>Conocer SIS*P*SEC Pro</button></div></div>';
+const lockHTML=(t,d)=>'<div class="lock"><b>🔒 '+t+' · función Pro</b><p>'+d+'</p><div class="btns" style="margin-top:10px"><button class="btn sm" type="button" data-buy>Ver planes</button></div></div>';
 
 let kTxt='';
 const kRun=()=>{if(!ED)$('k-saved').innerHTML='';kRunX();if(ED){edRefresh();dock('supervision')}};
@@ -2100,6 +2163,7 @@ $('pro-close').addEventListener('click',()=>dlg.close());
 $('pro-act').addEventListener('click',async()=>{const r=await licSet($('pro-code').value);$('pro-msg').innerHTML=LMSG[r];if(r==='ok'){$('pro-code').value='';setTimeout(()=>dlg.close(),1500)}});
 $('lic-open').addEventListener('click',()=>proAsk(''));
 $('gate-act').addEventListener('click',()=>proAsk(''));
+$('gate-bak').addEventListener('click',e=>bakSave(sayer(e.currentTarget)));
 $('lic-off').addEventListener('click',async()=>{if(!await ask('¿Quitar la licencia de este equipo? Se libera el cupo para usar el código en otro equipo. Sus contratos siguen guardados aquí y podrá activar otra vez el mismo código.'))return;
   if(API){let c='';try{c=localStorage.getItem(KEY+'-lic')||''}catch(e){}const a=c?await apiCall('/liberar',c):{ok:true};if(!a||!a.ok){aviso('Para liberar el cupo de este equipo necesita conexión a internet. Conéctese e inténtelo de nuevo.');return}}
   try{localStorage.removeItem(KEY+'-lic')}catch(e){}LIC=null;applyLic()});
@@ -2184,7 +2248,7 @@ const iRun=()=>{const T=today(),S=alertsRun(),h=new Date().getHours();
   $('i-sub').textContent='Hoy es '+lng(T)+'.';
   let act=0,req=0,nx=null;DB.list.forEach(c=>{const C=cEnd(c);if(C&&C.ini<=T&&C.end>=T)act++;req+=(c.bit||[]).filter(e=>e.t==='req'&&!e.r).length});
   S.forEach(a=>{if(!a[2]&&a[0]>=T&&(nx===null||a[0]<nx[0]))nx=a});const ac=S.filter(a=>a[2]).length;
-  $('i-t').textContent=!DB.list.length?'Bienvenido a SIS*P*SEC':ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus contratos están al día';
+  $('i-t').textContent=!DB.list.length?'Le damos la bienvenida a SIS*P*SEC':ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus contratos están al día';
   const K_=(cl,v,t,s)=>'<a class="kpi '+cl+'" href="#supervision"><b'+(/\//.test(String(v))?' class="dt"':'')+'>'+v+'</b><span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+'</a>';
   $('i-kpi').innerHTML=K_('bl',act,act===1?'Contrato en ejecución':'Contratos en ejecución',pl(DB.list.length,'guardado','guardados'))+K_(ac?'r':'v',ac,'Requieren acción',ac?'Pólizas, liquidación o requerimientos':'Nada urgente')+
     K_(req?'a':'v',req,'Requerimientos sin respuesta','')+K_('bl',nx?fmt(nx[0]):'—','Próximo vencimiento',nx?esc(nx[1]):'');
@@ -2426,6 +2490,7 @@ $('s-fic').addEventListener('click',async ev=>{const b=ev.target.closest('button
     bfSaveEntry();return bfClose()}
   if(BF.k!=='req')return;const E=BF.e,msg=$('q-msg');if(fromISO(E.f||'')===null){msg.textContent='Indique la fecha del requerimiento.';return}
   const nm='Requerimiento_'+E.f+'_'+(c.ref||'contrato').replace(/[^\wáéíóúñÁÉÍÓÚÑ-]+/g,'_').slice(0,40);
+  const pend=(E.a+' '+E.d).match(/\[[^\]\n]{2,}\]/g);if((D_.bpdf!==undefined||D_.bmail!==undefined)&&pend&&!await ask('El texto todavía tiene '+(pend.length===1?'un espacio por llenar':pend.length+' espacios por llenar')+' entre corchetes, por ejemplo '+pend[0]+'. ¿Descargarlo o enviarlo así y registrarlo en la bitácora?'))return;
   if(D_.bpdf!==undefined){if(!PRO)return proAsk('El PDF del requerimiento es una función Pro.');if(!window.jspdf){msg.textContent='No se pudo cargar el generador de PDF.';return}
     let blob;try{blob=new Blob([mkCarta(E,c)],{type:'application/pdf'})}catch(err){msg.textContent='No se pudo generar el PDF.';return}
     bfSaveEntry();await saveBlob(blob,nm+'.pdf',sayer(b));msg.textContent='✓ Registrado en la bitácora del contrato.'}
@@ -2445,13 +2510,17 @@ $('s-ics').addEventListener('click',e=>{if(!PRO)return proAsk('Enviar vencimient
   L.push('END:VCALENDAR');saveBlob(new Blob([L.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar'}),'SISPSEC_vencimientos.ics',say);
   $('s-icsmsg').textContent='Abra el archivo descargado para agregar '+pl(ev.length,'fecha','fechas')+' a su calendario, con avisos 7 días y 1 día antes.'});
 /* copia de respaldo */
-$('s-bak').addEventListener('click',e=>{const say=sayer(e.currentTarget),data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY))data[k]=localStorage.getItem(k)}
-  saveBlob(new Blob([JSON.stringify({app:'SIS*P*SEC',v:1,fecha:toISO(today()),data})],{type:'application/json'}),'SISPSEC_respaldo_'+toISO(today())+'.json',say)});
+/* La licencia, el equipo, la prueba y la clave del Manual nunca van en la copia: son de este equipo. */
+const NOBAK=new Set(['-lic','-dev','-t0','-chk','-mvk','-mvp','-asok'].map(x=>KEY+x));
+const bakData=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY)&&!NOBAK.has(k))data[k]=localStorage.getItem(k)}return data};
+const bakSave=say=>saveBlob(new Blob([JSON.stringify({app:'SIS*P*SEC',v:1,fecha:toISO(today()),data:bakData()})],{type:'application/json'}),'SISPSEC_respaldo_'+toISO(today())+'.json',say);
+$('s-bak').addEventListener('click',e=>{bakSave(sayer(e.currentTarget))});
 $('s-res').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0],m=$('s-bmsg');e.target.value='';if(!f)return;
   let o=null;try{o=JSON.parse(await f.text())}catch(err){}
   if(!o||o.app!=='SIS*P*SEC'||!o.data||typeof o.data!=='object'){m.innerHTML='<div class="err">Ese archivo no es una copia de respaldo de SIS*P*SEC.</div>';return}
   if(!await ask('Restaurar la copia del '+(o.fecha||'')+' reemplaza los datos actuales de este equipo. ¿Continuar?'))return;
-  Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(KEY)&&typeof v==='string')try{localStorage.setItem(k,v)}catch(err){}});location.reload()});
+  const viejas=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY)&&!NOBAK.has(k))viejas.push(k)}viejas.forEach(k=>localStorage.removeItem(k));
+  Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(KEY)&&!NOBAK.has(k)&&typeof v==='string')try{localStorage.setItem(k,v)}catch(err){}});location.reload()});
 let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{drawTL();drawF()},150)});
 /* ================= GUÍA ================= */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-guia]');if(!a)return;e.preventDefault();const d=$(a.dataset.guia);if(!d)return;
@@ -2504,7 +2573,7 @@ const pFicha=p=>{const N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,ctr=p.ci
    '<div class="padd"><input type="text" id="p-dn" placeholder="Agregar otro documento" maxlength="140" aria-label="Nombre del documento"><button class="btn ghost sm" type="button" id="p-dadd">Agregar</button></div>'+
    '<p class="note">Es una lista de apoyo. Revise siempre lo que exige el pliego o la invitación: manda lo que allí diga.</p></div>'+
   '<div class="panel"><h2>Notas</h2><textarea class="txt" data-pf="not" rows="3" maxlength="3000" aria-label="Notas del proceso" placeholder="Contactos, observaciones, pendientes…" style="min-height:96px">'+esc(p.not||'')+'</textarea></div>'+
-  '<div class="panel"><h2>Acciones</h2><div class="btns"><button class="btn" type="button" id="p-ase"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Preguntar al asesor sobre este proceso</button><button class="btn ghost" type="button" id="p-esc"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad</button>'+
+  '<div class="panel"><h2>Acciones</h2><div class="btns"><button class="btn" type="button" id="p-ase"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Preguntar al asesor sobre este proceso</button><button class="btn ghost" type="button" id="p-esc"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad'+(esPro()?'':' 🔒')+'</button>'+
    (p.est==='adj'?(ctr?'<a class="btn ghost" href="#supervision/'+encodeURIComponent(ctr.id)+'">Ver el contrato</a>':'<button class="btn" type="button" id="p-ctr"><svg class="ico" aria-hidden="true"><use href="#i-filep"/></svg>Pasar a Mis contratos</button>'):'')+
    '</div><div class="btns" style="margin-top:24px"><button class="btn ghost sm" type="button" id="p-del">Eliminar proceso</button></div></div>'};
 const pRun=()=>{const p=pCur(),home=$('p-home'),fic=$('p-fic');
@@ -2565,7 +2634,7 @@ $('p-ics').addEventListener('click',e=>{if(!PRO)return proAsk('Enviar fechas al 
 const iOfe=S=>{const T=today(),A=PDB.list.filter(pAct),ac=S.filter(a=>a[2]).length;let nc=null,ej=0;
   A.forEach(p=>{const H=p.hit.find(h=>h.k==='cie'),d=H?fromISO(H.f):null;if(d!==null&&d>=T&&(!nc||d<nc[0]))nc=[d,pNom(p),H.h]});
   DB.list.forEach(c=>{const C=cEnd(c);if(C&&C.ini<=T&&C.end>=T)ej++});
-  $('i-t').textContent=!PDB.list.length&&!DB.list.length?'Bienvenido a SIS*P*SEC':ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus procesos y contratos están al día';
+  $('i-t').textContent=!PDB.list.length&&!DB.list.length?'Le damos la bienvenida a SIS*P*SEC':ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus procesos y contratos están al día';
   const K=(cl,v,t,s,hr)=>'<a class="kpi '+cl+'" href="'+hr+'"><b'+(/\//.test(String(v))?' class="dt"':'')+'>'+v+'</b><span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+'</a>';
   $('i-kpi').innerHTML=K('bl',A.length,A.length===1?'Proceso activo':'Procesos activos',pl(PDB.list.length,'guardado','guardados'),'#procesos')+K(ac?'r':'v',ac,'Requieren acción',ac?'Documentos, cierres o pólizas':'Nada urgente','#procesos')+
     K('bl',nc?fmt(nc[0]):'—','Próximo cierre',nc?esc(nc[1])+(nc[2]?' · '+hm(nc[2]):''):'','#procesos')+K('bl',ej,ej===1?'Contrato en ejecución':'Contratos en ejecución',pl(DB.list.length,'guardado','guardados'),'#supervision')};
@@ -2584,12 +2653,17 @@ const MV_MOD=[['Presentación',3],['Planeación',17],['Modalidades de selección
 const MV_INI=MV_MOD.reduce((a,m,i)=>{a.push(i?a[i-1]+MV_MOD[i-1][1]:1);return a},[]),MV_TOT=MV_MOD.reduce((a,m)=>a+m[1],0);
 let MVK=null,MVP=1;const MVC=new Map();
 const mvCode=()=>{try{return localStorage.getItem(KEY+'-lic')||''}catch(e){return''}};
-const mvKey=async()=>{const c=mvCode(),c16=c.slice(-16);if(MVK&&MVK.c===c)return MVK.k;let g=null;try{g=JSON.parse(localStorage.getItem(KEY+'-mvk')||'null')}catch(e){}
-  let raw=null,j=null;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);const r=await fetch(ASESOR_API+'/manual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c}),signal:ctl.signal});clearTimeout(t);j=await r.json()}catch(e){j=null}
-  if(j&&j.ok&&j.k){raw=j.k;try{localStorage.setItem(KEY+'-mvk',JSON.stringify({c:c16,k:raw}))}catch(e){}}
-  else if(j&&j.error){try{localStorage.removeItem(KEY+'-mvk')}catch(e){}throw new Error(j.error)}
-  else if(g&&g.c===c16&&g.k)raw=g.k;else throw new Error('red');
-  const k=await crypto.subtle.importKey('raw',b64d(raw),'AES-GCM',false,['decrypt']);MVK={c,k};return k};
+/* La clave del Manual se guarda en IndexedDB como CryptoKey no exportable: la app la usa, pero nadie puede leerla ni copiarla al respaldo. */
+const mvDB=()=>new Promise((ok,no)=>{const q=indexedDB.open('sps1-mv',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const mvIdb=async(op,v)=>{const db=await mvDB();return new Promise((ok,no)=>{const t=db.transaction('k',op==='get'?'readonly':'readwrite'),st=t.objectStore('k'),q=op==='get'?st.get('k'):op==='put'?st.put(v,'k'):st.delete('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const mvKey=async()=>{const c=mvCode(),c16=c.slice(-16);if(MVK&&MVK.c===c)return MVK.k;try{localStorage.removeItem(KEY+'-mvk')}catch(e){}
+  let g=null;try{g=await mvIdb('get')}catch(e){}
+  let j=null,net=false;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);const r=await fetch(ASESOR_API+'/manual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c}),signal:ctl.signal});clearTimeout(t);try{j=await r.json()}catch(e){j={error:'servidor'}}}catch(e){net=true}
+  let k=null;
+  if(j&&j.ok&&j.k){k=await crypto.subtle.importKey('raw',b64d(j.k),'AES-GCM',false,['decrypt']);j.k=null;try{await mvIdb('put',{c:c16,k})}catch(e){}}
+  else if(j&&j.error&&j.error!=='servidor'){try{await mvIdb('del')}catch(e){}throw new Error(j.error)}
+  else if(g&&g.c===c16&&g.k)k=g.k;else throw new Error(net?'red':'servidor');
+  MVK={c,k};return k};
 /* La página se dibuja junto con la marca de agua en un solo lienzo: la imagen limpia nunca llega a la pantalla ni a una dirección que se pueda guardar. */
 const mvTxt=()=>{const h=new Date(),f=String(h.getDate()).padStart(2,'0')+'/'+String(h.getMonth()+1).padStart(2,'0')+'/'+h.getFullYear();return{a:'SIS*P*SEC · '+(LIC&&LIC.n?LIC.n:'Licencia Pro')+' · '+mvCode().slice(-8),b:'Licencia de uso personal de '+(LIC&&LIC.n?LIC.n:'licencia Pro')+' · código …'+mvCode().slice(-8)+' · consultado el '+f+' · prohibida su reproducción'}};
 const mvPaint=async d=>{const bmp=await createImageBitmap(new Blob([d],{type:'image/jpeg'}));const W=bmp.width,H=bmp.height,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
@@ -2602,7 +2676,7 @@ const mvBlob=async n=>{if(MVC.has(n))return MVC.get(n);const pr=(async()=>{const
   const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode('sispsec-mv1')},k,b.slice(12));return await mvPaint(d)})();
   MVC.set(n,pr);pr.catch(()=>MVC.delete(n));if(MVC.size>8){const[f]=MVC.keys();if(f!==n){MVC.get(f).then(u=>URL.revokeObjectURL(u)).catch(()=>{});MVC.delete(f)}}return pr};
 const mvModDe=n=>{let m=0;MV_INI.forEach((a,i)=>{if(n>=a)m=i});return m};
-const MV_ERR={plan:'Su licencia no es Pro con Asesoría. El manual viene incluido en ese plan.',vencida:'Su licencia venció. Renuévela para seguir viendo el manual.',licencia:'No encontramos una licencia válida en este equipo.',red:'Sin conexión. Conéctese a internet una vez para abrir el manual en este equipo.','sin-clave':'El manual se está activando. Intente de nuevo en unos minutos.',ruta:'El manual se está activando. Intente de nuevo en unos minutos.'};
+const MV_ERR={plan:'Su licencia no es Pro con Asesoría. El manual viene incluido en ese plan.',vencida:'Su licencia venció. Renuévela para seguir viendo el manual.',licencia:'No encontramos una licencia válida en este equipo.',red:'Sin conexión. Conéctese a internet una vez para abrir el manual en este equipo.','sin-clave':'El manual se está activando. Intente de nuevo en unos minutos.',ruta:'El manual se está activando. Intente de nuevo en unos minutos.',servidor:'El servidor del manual no respondió bien. Intente de nuevo en unos minutos.',origen:'El manual solo se abre desde la aplicación oficial.'};
 const mvShow=async n=>{n=Math.max(1,Math.min(MV_TOT,n));MVP=n;try{localStorage.setItem(KEY+'-mvp',String(n))}catch(e){}const m=mvModDe(n);$('mv-sel').value=String(m);
   $('mv-pos').textContent='Página '+(n-MV_INI[m]+1)+' de '+MV_MOD[m][1];$('mv-prev').disabled=n<=1;$('mv-next').disabled=n>=MV_TOT;
   const img=$('mv-img'),msg=$('mv-msg');msg.hidden=true;try{const u=await mvBlob(n);if(MVP!==n)return;img.src=u;img.alt='Manual, '+MV_MOD[m][0]+', página '+(n-MV_INI[m]+1);img.hidden=false;
@@ -2623,6 +2697,8 @@ $('mv-page').addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if($('v-manual').hidden||$('mv-view').hidden||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')mvShow(MVP+1);if(e.key==='ArrowLeft')mvShow(MVP-1)});
 /* ===== Consulta SECOP: datos abiertos de Colombia Compra Eficiente (SODA de datos.gov.co, sin clave) ===== */
 const SC_API='https://www.datos.gov.co/resource/',SC_MAX=1000;
+/* Los enlaces de datos.gov.co solo se aceptan si son https (nunca javascript: ni otros esquemas). */
+const scU=u=>{u=String(u||'').trim();return/^https:\/\/[^\s"'<>]+$/i.test(u)?u:''};
 const scPro=()=>esProA(LIC)||(!LIC&&PRO);
 const scN=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const scNum=v=>{const n=parseFloat(String(v||'').replace(/[^\d.\-]/g,''));return isFinite(n)?n:0};
@@ -2636,8 +2712,8 @@ const SC_SEL={
  s1:'uid,nombre_entidad,nit_de_la_entidad,departamento_entidad,municipio_entidad,numero_de_constancia,numero_de_contrato,numero_de_proceso,estado_del_proceso,objeto_del_contrato_a_la,detalle_del_objeto_a_contratar,tipo_de_contrato,modalidad_de_contratacion,fecha_de_firma_del_contrato,fecha_ini_ejec_contrato,fecha_fin_ejec_contrato,identificacion_del_contratista,nom_razon_social_contratista,cuantia_contrato,valor_total_de_adiciones,valor_contrato_con_adiciones,ruta_proceso_en_secop_i',
  tv:'identificador_de_la_orden,entidad,nit_entidad,departamento,ciudad,estado,fecha,fecha_vence,proveedor,nit_proveedor,total,agregacion,items,a_o'};
 const scNorm={
- s2:r=>({src:'s2',id:'s2:'+(r.id_contrato||r.referencia_del_contrato),num:r.referencia_del_contrato||r.id_contrato||'',proc:r.proceso_de_compra||'',ent:r.nombre_entidad||'',nitE:r.nit_entidad||'',dep:r.departamento||'',mun:r.ciudad||'',ctr:r.proveedor_adjudicado||'',doc:r.documento_proveedor||'',obj:r.objeto_del_contrato||r.descripcion_del_proceso||'',mod:r.modalidad_de_contratacion||'',tipo:r.tipo_de_contrato||'',est:r.estado_contrato||'',firma:scD(r.fecha_de_firma),ini:scD(r.fecha_de_inicio_del_contrato),fin:scD(r.fecha_de_fin_del_contrato),val:scNum(r.valor_del_contrato),pag:r.valor_pagado!=null?scNum(r.valor_pagado):null,pen:r.valor_pendiente_de_pago!=null?scNum(r.valor_pendiente_de_pago):null,url:r.urlproceso&&r.urlproceso.url||''}),
- s1:r=>({src:'s1',id:'s1:'+(r.uid||r.numero_de_constancia+'-'+r.numero_de_contrato),num:r.numero_de_contrato||'',proc:r.numero_de_proceso||'',cons:r.numero_de_constancia||'',ent:r.nombre_entidad||'',nitE:r.nit_de_la_entidad||'',dep:r.departamento_entidad||'',mun:r.municipio_entidad||'',ctr:r.nom_razon_social_contratista||'',doc:r.identificacion_del_contratista||'',obj:r.objeto_del_contrato_a_la||r.detalle_del_objeto_a_contratar||'',mod:r.modalidad_de_contratacion||'',tipo:r.tipo_de_contrato||'',est:r.estado_del_proceso||'',firma:scD(r.fecha_de_firma_del_contrato),ini:scD(r.fecha_ini_ejec_contrato),fin:scD(r.fecha_fin_ejec_contrato),val:scNum(r.valor_contrato_con_adiciones)||scNum(r.cuantia_contrato),ad:scNum(r.valor_total_de_adiciones),pag:null,pen:null,url:r.ruta_proceso_en_secop_i&&r.ruta_proceso_en_secop_i.url||''}),
+ s2:r=>({src:'s2',id:'s2:'+(r.id_contrato||r.referencia_del_contrato),num:r.referencia_del_contrato||r.id_contrato||'',proc:r.proceso_de_compra||'',ent:r.nombre_entidad||'',nitE:r.nit_entidad||'',dep:r.departamento||'',mun:r.ciudad||'',ctr:r.proveedor_adjudicado||'',doc:r.documento_proveedor||'',obj:r.objeto_del_contrato||r.descripcion_del_proceso||'',mod:r.modalidad_de_contratacion||'',tipo:r.tipo_de_contrato||'',est:r.estado_contrato||'',firma:scD(r.fecha_de_firma),ini:scD(r.fecha_de_inicio_del_contrato),fin:scD(r.fecha_de_fin_del_contrato),val:scNum(r.valor_del_contrato),pag:r.valor_pagado!=null?scNum(r.valor_pagado):null,pen:r.valor_pendiente_de_pago!=null?scNum(r.valor_pendiente_de_pago):null,url:scU(r.urlproceso&&r.urlproceso.url)}),
+ s1:r=>({src:'s1',id:'s1:'+(r.uid||r.numero_de_constancia+'-'+r.numero_de_contrato),num:r.numero_de_contrato||'',proc:r.numero_de_proceso||'',cons:r.numero_de_constancia||'',ent:r.nombre_entidad||'',nitE:r.nit_de_la_entidad||'',dep:r.departamento_entidad||'',mun:r.municipio_entidad||'',ctr:r.nom_razon_social_contratista||'',doc:r.identificacion_del_contratista||'',obj:r.objeto_del_contrato_a_la||r.detalle_del_objeto_a_contratar||'',mod:r.modalidad_de_contratacion||'',tipo:r.tipo_de_contrato||'',est:r.estado_del_proceso||'',firma:scD(r.fecha_de_firma_del_contrato),ini:scD(r.fecha_ini_ejec_contrato),fin:scD(r.fecha_fin_ejec_contrato),val:scNum(r.valor_contrato_con_adiciones)||scNum(r.cuantia_contrato),ad:scNum(r.valor_total_de_adiciones),pag:null,pen:null,url:scU(r.ruta_proceso_en_secop_i&&r.ruta_proceso_en_secop_i.url)}),
  tv:r=>({src:'tv',id:'tv:'+r.identificador_de_la_orden,num:'Orden '+(r.identificador_de_la_orden||''),proc:'',ent:r.entidad||'',nitE:r.nit_entidad||'',dep:r.departamento||'',mun:r.ciudad||'',ctr:r.proveedor||'',doc:/^\d/.test(r.nit_proveedor||'')?r.nit_proveedor:'',obj:[r.agregacion,r.items].filter(Boolean).join(': '),mod:'Tienda Virtual',tipo:'Orden de compra',est:r.estado||'',firma:scD(r.fecha),ini:scD(r.fecha),fin:scD(r.fecha_vence),val:scNum(r.total),pag:null,pen:null,url:'https://www.datos.gov.co/d/rgxm-mmea'})};
 const scDepAlt=d=>{const b=d==='Bogotá D.C.'?['Bogotá D.C.','Distrito Capital de Bogotá','Bogotá, D.C.','Bogotá']:d==='San Andrés y Providencia'?['San Andrés, Providencia y Santa Catalina','San Andres','San Andrés']:[d];const o=new Set();b.forEach(x=>{const n=x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');[x,n,x.toUpperCase(),n.toUpperCase(),x.toLowerCase(),x.replace(/ de /g,' De '),x.replace(/ del ([a-z])/g,' del $1')].forEach(v=>o.add(v))});return[...o]};
 const scIn=(f,a)=>f+' in('+a.map(scQ).join(',')+')';
@@ -2718,7 +2794,7 @@ const scPerfil=(doc,nom)=>{$('sc-dlg').open&&$('sc-dlg').close();if(!scPro())ret
   $('sc-y1').value='';$('sc-y2').value='';$('sc-dep').value='';$('sc-mun').value='';scrollTo({top:0});scBuscar()};
 const scXls=()=>{if(!scPro())return proAsk('Exportar a Excel es una función Pro.');const R=SC.view;if(!R.length)return;
   const H=['Fuente','Número','Proceso','Entidad','NIT entidad','Departamento','Municipio','Contratista','Cédula o NIT','Objeto','Modalidad','Tipo','Estado','Firma','Inicio','Terminación','Valor','Pagado','Pendiente','Enlace'];
-  const c=v=>{v=v==null?'':String(v);return/[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const c=v=>{v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v)&&!/^-?\d+([.,]\d+)?$/.test(v))v="'"+v;return/[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const L=[H.join(';')].concat(R.map(r=>[scSI[r.src],r.num,r.proc,r.ent,r.nitE,r.dep,r.mun,r.ctr,r.doc,r.obj,r.mod,r.tipo,r.est,r.firma,r.ini,r.fin,Math.round(r.val||0),r.pag==null?'':Math.round(r.pag),r.pen==null?'':Math.round(r.pen),r.url].map(c).join(';')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='SISPSEC_consulta_SECOP_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);ph('secop_exportar',{n:R.length})};
 {const y=new Date().getFullYear();let o='<option value="">Cualquiera</option>';for(let i=y;i>=2005;i--)o+='<option>'+i+'</option>';$('sc-y1').innerHTML=o;$('sc-y2').innerHTML=o}
@@ -2744,10 +2820,16 @@ const route=async()=>{const h=location.hash.slice(1);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tm=$('t-mas');if(['contrato','entre','calendario','guia','info','manual','secop'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
-  if(h!==LASTH){LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v})}
+  if(h!==LASTH){const first=LASTH===undefined||LASTH===null;LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v});
+    document.title=(VTIT[v]?VTIT[v]+' · ':'')+'SIS*P*SEC';
+    /* Para lectores de pantalla: al cambiar de pantalla el foco va al título de la sección. */
+    if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun()};
+const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP'};
+const APPV='1.14.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+$('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
-const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:'1.13.0'},o||{}))}catch(_){}};
+const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-manual]'))ph('manual_descargado');const a=e.target.closest('a[href*="checkout.wompi.co"]');if(a)ph('compra_iniciada',{plan:PLAN_N[a.dataset.pay]||'otro'})},true);
 document.addEventListener('click',e=>{const l=e.target.closest('[data-legal]');if(!l)return;const d=$(l.dataset.legal);if(d)d.open=true;setTimeout(()=>{if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 const ask=(m,ok='Aceptar',no='Cancelar')=>new Promise(res=>{const d=$('ask-dlg'),o=$('ask-ok'),n=$('ask-no');$('ask-m').textContent=m;o.textContent=ok;n.textContent=no||'';n.hidden=!no;
@@ -2794,9 +2876,9 @@ const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'sca
   return'<div class="as-src"><b>Fuentes</b>'+ids.map(id=>{const t=ASKB.trozos[+String(id).slice(1)];if(!t)return'';const f=ASKB.fuentes[t[0]];
     return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-'+(ico[f[0]]||'doc')+'"/></svg><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
 const asPintar=()=>{const h=asHist(),log=$('as-log'),c=h.length>0;$('as-sug').hidden=c;document.querySelector('#v-asesoria .as-head').hidden=c;$('as-bar').hidden=!c;$('v-asesoria').classList.toggle('as-on',c);
-  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':m.e?'<div class="as-msg bot err"><span>'+m.t+'</span>'+(i===h.length-1&&h[i-1]&&h[i-1].r==='me'?'<button type="button" data-asretry="'+i+'">Reintentar</button>':'')+'</div>':'<div class="as-msg bot">'+m.t+asSrcHtml(m.f)+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad</button></div>':'')+'</div>').join('')};
+  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':m.e?'<div class="as-msg bot err"><span>'+m.t+'</span>'+(i===h.length-1&&h[i-1]&&h[i-1].r==='me'?'<button type="button" data-asretry="'+i+'">Reintentar</button>':'')+'</div>':'<div class="as-msg bot">'+asSan(m.t)+asSrcHtml(m.f)+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad'+(esPro()?'':' 🔒')+'</button></div>':'')+'</div>').join('')};
 const asCupo=(u,t,m)=>{$('as-cupo').textContent=t?(m==='mes'?'Este mes: ':'Hoy: ')+u+' de '+t+' preguntas':''};
-const AS_ERR={llave:'La llave de la inteligencia artificial del servidor no es válida. Escríbanos por WhatsApp para corregirlo.',saldo:'El servicio de inteligencia artificial del servidor se quedó sin saldo. Escríbanos por WhatsApp.',api:'El asesor tuvo un problema al responder. Intente de nuevo; si se repite, escríbanos por WhatsApp.',limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',limite_mes:'Ya usó las 20 preguntas del mes de su plan Básico. El próximo mes tendrá su cupo de nuevo, o pase al plan Pro con Asesoría en Información para tener 5 preguntas al día.',plan:'Su plan no incluye la asesoría. Puede pasar al plan Pro con Asesoría en Información.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
+const AS_ERR={llave:'La llave de la inteligencia artificial del servidor no es válida. Escríbanos por WhatsApp para corregirlo.',saldo:'El servicio de inteligencia artificial del servidor se quedó sin saldo. Escríbanos por WhatsApp.',api:'El asesor tuvo un problema al responder. Intente de nuevo; si se repite, escríbanos por WhatsApp.',limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',limite_mes:'Ya usó las 20 preguntas del mes de su plan Básico. El próximo mes tendrá su cupo de nuevo, o pase al plan Pro con Asesoría en Información para tener 5 preguntas al día.',plan:'Su plan no incluye la asesoría. Puede pasar al plan Pro con Asesoría en Información.',prueba:'Su prueba gratuita del asesor terminó en este equipo. Para seguir preguntando, active su licencia en Información.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
   ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};
 const asOpen=()=>{const s=$('as-ctr'),v=s.value;s.innerHTML='<option value="">Ninguno</option>'+(PDB.list.length?'<optgroup label="Procesos">'+PDB.list.map(p=>'<option value="p:'+esc(p.id)+'">'+esc(pNom(p))+'</option>').join('')+'</optgroup>':'')+(DB.list.length?'<optgroup label="Contratos">'+DB.list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.ref||'Contrato sin nombre')+'</option>').join('')+'</optgroup>':'');
   const w=AS_PRE||v;AS_PRE='';s.value=[...s.options].some(o=>o.value===w)?w:'';
@@ -2865,7 +2947,10 @@ const esDlg=$('es-dlg');
 const esFecha=d=>{const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],p=P(d);return p.d+' de '+M[p.m-1]+' de '+p.y};
 const esGuardaF=()=>{const o={};ES_F.forEach(k=>o[k]=$('es-'+k).value);try{localStorage.setItem(KEY+'-firma',JSON.stringify(o))}catch(e){}};
 const esCargaF=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY+'-firma')||'{}')}catch(e){}ES_F.forEach(k=>{if(o[k])$('es-'+k).value=o[k]})};
-const esAbrir=async i=>{const h=asHist(),m=h[i];if(!m)return;let q=m.q;if(!q)for(let k=i-1;k>=0;k--)if(h[k].r==='me'){q=h[k].t;break}
+/* Defensa adicional: de la respuesta del asesor solo se aceptan negritas, cursivas, saltos y listas. */
+const asSan=h=>String(h||'').replace(/<(?!\/?(?:b|i|br|ul|ol|li)>)[^>]*>?/gi,'');
+const esPro=()=>esProA(LIC)||(!LIC&&PRO);const ES_PRO='La redacción de escritos a la Entidad viene incluida en el plan Pro con Asesoría.';
+const esAbrir=async i=>{if(!esPro()){proAsk(ES_PRO);return}const h=asHist(),m=h[i];if(!m)return;let q=m.q;if(!q)for(let k=i-1;k>=0;k--)if(h[k].r==='me'){q=h[k].t;break}
   ESD={i,q:q||'',r:asTxt(m.t),f:m.f||[]};esCargaF();if(m.c&&!$('es-proc').value)$('es-proc').value=m.c;
   $('es-caso').value=ESD.q;$('es-msg1').textContent='';$('es-msg1').className='es-msg';$('es-p1').hidden=false;$('es-p2').hidden=true;
   try{esDlg.showModal()}catch(e){esDlg.setAttribute('open','')}};
@@ -2879,11 +2964,11 @@ const esArmar=R=>{const v=k=>$('es-'+k).value.trim(),B=(x,t)=>x||'['+t+']',tipo=
   L.push('NOTIFICACIONES','','Recibiré notificaciones en el correo electrónico '+B(v('mail'),'correo electrónico')+'.','','Atentamente,','','','',B(v('nom'),'nombre'),B(v('id'),'identificación'),B(v('cal'),'calidad'));
   return L.join('\n')};
 const esApartes=idx=>idx.map(i=>{const t=ASKB.trozos[i],f=ASKB.fuentes[t[0]];return{id:'t'+i,fuente:asEtq(t)+(f[0]==='concepto'?' — '+t[1]:''),fecha:f[3]||'',texto:t[2]}});
-const esAbrirP=p=>{ESD={i:-1,q:'',r:'',f:[]};esCargaF();if(p.ent)$('es-ent').value=p.ent;$('es-proc').value=p.num||'';$('es-tipo').value=p.est==='eval'?'observacion':'reclamacion';
+const esAbrirP=p=>{if(!esPro()){proAsk(ES_PRO);return}ESD={i:-1,q:'',r:'',f:[]};esCargaF();if(p.ent)$('es-ent').value=p.ent;$('es-proc').value=p.num||'';$('es-tipo').value=p.est==='eval'?'observacion':'reclamacion';
   if(!$('es-cal').value)$('es-cal').value='proponente';$('es-caso').value='';$('es-msg1').textContent='';$('es-msg1').className='es-msg';$('es-p1').hidden=false;$('es-p2').hidden=true;
   try{esDlg.showModal()}catch(e){esDlg.setAttribute('open','')}setTimeout(()=>$('es-caso').focus(),50)};
 document.body.appendChild(esDlg);
-$('es-go').addEventListener('click',async()=>{const caso=$('es-caso').value.trim(),msg=$('es-msg1');if(caso.length<10){msg.className='es-msg err';msg.textContent='Cuente brevemente qué pasó.';$('es-caso').focus();return}
+$('es-go').addEventListener('click',async()=>{if(!esPro()){proAsk(ES_PRO);return}const caso=$('es-caso').value.trim(),msg=$('es-msg1');if(caso.length<10){msg.className='es-msg err';msg.textContent='Cuente brevemente qué pasó.';$('es-caso').focus();return}
   esGuardaF();const b=$('es-go');b.disabled=true;msg.className='es-msg';msg.textContent='Redactando el escrito con las fuentes de la consulta…';
   try{await asLoad();const idx=[...new Set([...ESD.f.map(x=>+String(x).slice(1)),...asBuscar(caso)])].filter(i=>ASKB.trozos[i]).slice(0,10);
     const lic=(()=>{try{return localStorage.getItem(KEY+'-lic')||''}catch(e){return''}})();
@@ -2918,7 +3003,11 @@ $('as-sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 window.addEventListener('hashchange',route);
 applyLic();kForm();allRun();route();
 if(!PF&&$('gate').hidden){try{pfd.showModal()}catch(e){pfd.setAttribute('open','')}}
-(async()=>{let c=null;try{c=localStorage.getItem(KEY+'-lic')}catch(e){}if(c){const r=await licCheck(c);if(r&&!r.exp)LIC=r.p;else if(r&&r.exp)LEXP=r.p}applyLic()})();
+(async()=>{let c=null;try{c=localStorage.getItem(KEY+'-lic')}catch(e){}if(c){const r=await licCheck(c);if(r&&!r.exp)LIC=r.p;else if(r&&r.exp)LEXP=r.p}applyLic();
+  /* Cada 7 días, con internet, se confirma con el servidor que este equipo sigue entre los autorizados para el código. Sin conexión no pasa nada. */
+  if(LIC&&API&&navigator.onLine){let u=0;try{u=+localStorage.getItem(KEY+'-chk')||0}catch(e){}if(Date.now()-u>7*864e5){const a=await apiCall('/activar',c);
+    if(a&&a.ok){try{localStorage.setItem(KEY+'-chk',String(Date.now()))}catch(e){}}
+    else if(a&&a.razon==='limite'){LIC=null;try{localStorage.removeItem(KEY+'-lic')}catch(e){}applyLic();proAsk('Este código ya está activo en '+MAXEQ+' equipos, el máximo permitido, y este equipo no es uno de ellos.')}}}})();
 
 /* ================= APP INSTALABLE ================= */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.querySelector('dialog[open]')&&!(typeof ED!=="undefined"&&ED&&ED.d)){rl=true;location.reload()}})})}

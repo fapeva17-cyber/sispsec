@@ -18,6 +18,12 @@
  *   LIMITE_BASICO_MES  (opcional)  preguntas al mes por licencia Básico (código sin "pl" o con "pl":"b"). Por defecto 20
  *   LIMITE_PRUEBA      (opcional)  preguntas al día por equipo en prueba gratuita. Por defecto 3 (0 = sin asesoría en prueba)
  *   LIMITE_TOTAL       (opcional)  tope de preguntas al día para todo SISPSEC. Por defecto 500
+ *   PRUEBA_DIAS        (opcional)  días de prueba gratuita por equipo, contados desde su primera pregunta. Por defecto 7
+ *   LIMITE_PRUEBA_IP   (opcional)  preguntas al día en prueba desde una misma conexión (IP). Por defecto 6
+ *   LIMITE_IP          (opcional)  preguntas al día desde una misma conexión (IP), con cualquier licencia. Por defecto 40
+ *
+ * Revocar un código filtrado: en ASESOR_KV cree la clave  rev|<últimos 12 caracteres del código>  con cualquier valor.
+ * Desde ese momento el código no sirve para el asesor, los escritos ni el Manual.
  * Enlace KV (Settings > Bindings):  ASESOR_KV  (cuenta las preguntas del día y guarda la clave del Manual visual)
  *
  * /manual entrega la clave del Manual visual solo a licencias Pro vigentes.
@@ -28,7 +34,7 @@ const API_URL = 'https://api.anthropic.com/v1/messages';
 /* Misma llave pública con la que la app comprueba los códigos SPS1 */
 const PUB = { kty: 'EC', crv: 'P-256', x: '75yisAbBI6xrNwvqc8At3TJhhhaXIX7D_sRKripijWY', y: '0R1CoWgkDbReTo91v9gaWLWon3ju_8KLAbVlZlVNyNY', ext: true };
 
-const MAX_APARTES = 10, MAX_CHARS = 32000;
+const MAX_APARTES = 10, MAX_CHARS = 24000;
 
 /* Huella (SHA-256) de la clave del Manual visual. La clave no está en el código: vive en ASESOR_KV. */
 const MANUAL_HASH = 'c21cc88c24b12d1ccae58c00bef54ddd277f1596cedb366ea7e04124bc915d7b';
@@ -68,28 +74,32 @@ async function licencia(code) {
     if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64d(m[2]), new TextEncoder().encode(m[1]))) return null;
     const p = JSON.parse(new TextDecoder().decode(b64d(m[1])));
     if (p.x && p.x < hoy()) return { vencida: true };
-    return { id: m[2].slice(0, 24), p };
+    return { id: m[2].slice(0, 24), rev: code.slice(-12), p };
   } catch (e) { return null; }
 }
 function hoy() { return new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); } // hora de Colombia
 
-/* ---------- topes diarios ---------- */
-async function contar(env, clave, tope, mes) {
-  if (!env.ASESOR_KV) return { ok: true, usadas: 0 };
-  const k = mes ? 'm|' + hoy().slice(0, 7) + '|' + clave : 'd|' + hoy() + '|' + clave;
-  const n = +(await env.ASESOR_KV.get(k) || 0);
-  if (n >= tope) return { ok: false, usadas: n };
-  await env.ASESOR_KV.put(k, String(n + 1), { expirationTtl: mes ? 3024000 : 172800 });
-  return { ok: true, usadas: n + 1 };
+async function revocada(env, l) { return !!(env.ASESOR_KV && l && l.rev && await env.ASESOR_KV.get('rev|' + l.rev)); }
+
+/* ---------- topes ----------
+ * Primero se revisan todos los cupos sin gastar ninguno; solo cuando Claude responde bien se suma la pregunta.
+ * Así una consulta rechazada o fallida no gasta el cupo del cliente ni el tope global. */
+const claveTope = (clave, mes) => mes ? 'm|' + hoy().slice(0, 7) + '|' + clave : 'd|' + hoy() + '|' + clave;
+async function leer(env, clave, mes) { return env.ASESOR_KV ? +(await env.ASESOR_KV.get(claveTope(clave, mes)) || 0) : 0; }
+async function sumar(env, clave, mes) {
+  if (!env.ASESOR_KV) return 0;
+  const k = claveTope(clave, mes), n = +(await env.ASESOR_KV.get(k) || 0) + 1;
+  await env.ASESOR_KV.put(k, String(n), { expirationTtl: mes ? 3024000 : 172800 });
+  return n;
 }
 
 /* ---------- Claude ---------- */
-async function llamarClaude(env, mensaje, sistema = SISTEMA, esquema = ESQUEMA) {
+async function llamarClaude(env, mensaje, sistema = SISTEMA, esquema = ESQUEMA, maxTok = 8000) {
   const llave = String(env.ANTHROPIC_API_KEY || '').replace(/\s+/g, '');
   if (!llave) return { ok: false, error: 'config' };
   const cuerpo = {
     model: env.MODELO || 'claude-opus-5-6',
-    max_tokens: 16000,
+    max_tokens: maxTok,
     system: sistema,
     output_config: { effort: env.ESFUERZO || 'medium', format: { type: 'json_schema', schema: esquema } },
     fallbacks: 'default',
@@ -136,28 +146,46 @@ function protegerDatos(s) {
     .replace(/\b\d[\d.\s]{6,}\d\b/g, m => /^\d+(\.\d+){1,4}$/.test(m) ? m : '[número]');
 }
 
-/* Licencia o prueba, y topes del día. Cada consulta o escrito cuenta como una pregunta. */
-async function autorizar(body, env) {
-  let clave, tope, mes = false;
+/* Licencia o prueba, y topes. Cada consulta o escrito cuenta como una pregunta. soloPro: la función es del plan Pro con Asesoría. */
+async function autorizar(body, env, ip, soloPro) {
+  let clave, tope, mes = false, prueba = false;
   if (body.code) {
     const l = await licencia(body.code);
     if (!l) return { ok: false, error: 'licencia' };
     if (l.vencida) return { ok: false, error: 'vencida' };
+    if (await revocada(env, l)) return { ok: false, error: 'licencia' };
     clave = 'l|' + l.id;
     if (l.p && l.p.pl === 'p') tope = +(env.LIMITE_LICENCIA || 5);
-    else { tope = +(env.LIMITE_BASICO_MES ?? 20); mes = true; if (tope <= 0) return { ok: false, error: 'plan' }; }
+    else { if (soloPro) return { ok: false, error: 'plan' }; tope = +(env.LIMITE_BASICO_MES ?? 20); mes = true; if (tope <= 0) return { ok: false, error: 'plan' }; }
   } else {
     const dev = String(body.dev || '').replace(/[^\w-]/g, '').slice(0, 64);
     tope = +(env.LIMITE_PRUEBA ?? 3);
-    if (!dev || tope <= 0) return { ok: false, error: 'licencia' };
+    if (dev.length < 8 || tope <= 0) return { ok: false, error: 'licencia' };
+    prueba = true;
     clave = 'p|' + dev;
+    /* La prueba vence en el servidor: se cuenta desde la primera pregunta de ese equipo. */
+    if (env.ASESOR_KV) {
+      const k0 = 't0|' + dev, t0 = await env.ASESOR_KV.get(k0), dias = +(env.PRUEBA_DIAS || 7);
+      if (!t0) await env.ASESOR_KV.put(k0, hoy(), { expirationTtl: 400 * 86400 });
+      else if ((Date.parse(hoy()) - Date.parse(t0)) / 864e5 >= dias) return { ok: false, error: 'prueba' };
+    }
   }
-  const total = await contar(env, 'total', +(env.LIMITE_TOTAL || 500));
-  if (!total.ok) return { ok: false, error: 'ocupado' };
-  const propio = await contar(env, clave, tope, mes);
-  const periodo = mes ? 'mes' : 'dia';
-  if (!propio.ok) return { ok: false, error: 'limite', tope, periodo };
-  return { ok: true, propio, tope, periodo };
+  const ipk = ip ? 'ip|' + ip : '';
+  if (ipk) {
+    if (await leer(env, ipk) >= +(env.LIMITE_IP || 40)) return { ok: false, error: 'ocupado' };
+    if (prueba && await leer(env, 'ipp|' + ip) >= +(env.LIMITE_PRUEBA_IP || 6)) return { ok: false, error: 'limite', tope, periodo: 'dia' };
+  }
+  const usadas = await leer(env, clave, mes), periodo = mes ? 'mes' : 'dia';
+  if (usadas >= tope) return { ok: false, error: 'limite', tope, periodo };
+  if (await leer(env, 'total') >= +(env.LIMITE_TOTAL || 500)) return { ok: false, error: 'ocupado' };
+  /* gastar(): se llama solo cuando la respuesta salió bien */
+  const gastar = async () => {
+    const n = await sumar(env, clave, mes);
+    await sumar(env, 'total');
+    if (ipk) { await sumar(env, ipk); if (prueba) await sumar(env, 'ipp|' + ip); }
+    return n;
+  };
+  return { ok: true, usadas, tope, periodo, gastar };
 }
 
 function apartesDe(body) {
@@ -203,11 +231,11 @@ const ESQUEMA_ESCRITO = {
   required: ['asunto', 'hechos', 'fundamentos', 'peticiones', 'faltan'],
   additionalProperties: false
 };
-async function redactar(body, env) {
+async function redactar(body, env, ip) {
   const caso = protegerDatos(String(body.caso || '').trim().slice(0, 1500));
   if (caso.length < 4) return { ok: false, error: 'vacia' };
   const tipo = TIPOS[body.tipo] || TIPOS.reclamacion;
-  const a = await autorizar(body, env);
+  const a = await autorizar(body, env, ip, true);
   if (!a.ok) return a;
   const usados = apartesDe(body);
   const orientacion = protegerDatos(String(body.orientacion || '').replace(/<[^>]+>/g, ' ').slice(0, 3000));
@@ -216,10 +244,11 @@ async function redactar(body, env) {
     '\n\nTipo de escrito: ' + tipo + '.' +
     (body.proceso ? '\nProceso o contrato: ' + protegerDatos(limpia(body.proceso, 150)) : '') +
     '\n\nLo que la persona contó:\n<caso>' + caso + '</caso>';
-  const r = await llamarClaude(env, mensaje, SISTEMA_ESCRITO, ESQUEMA_ESCRITO);
+  const r = await llamarClaude(env, mensaje, SISTEMA_ESCRITO, ESQUEMA_ESCRITO, 12000);
   if (!r.ok) return r;
+  const usadas = await a.gastar();
   const t = x => (Array.isArray(x) ? x : []).map(v => String(v).replace(/[<>]/g, '').trim()).filter(Boolean);
-  return { ok: true, asunto: String(r.json.asunto || '').replace(/[<>]/g, ''), hechos: t(r.json.hechos), fundamentos: t(r.json.fundamentos), peticiones: t(r.json.peticiones), faltan: t(r.json.faltan), usadas: a.propio.usadas, tope: a.tope, periodo: a.periodo };
+  return { ok: true, asunto: String(r.json.asunto || '').replace(/[<>]/g, ''), hechos: t(r.json.hechos), fundamentos: t(r.json.fundamentos), peticiones: t(r.json.peticiones), faltan: t(r.json.faltan), usadas, tope: a.tope, periodo: a.periodo };
 }
 
 /* ---------- Manual visual (solo Pro) ---------- */
@@ -237,20 +266,21 @@ async function manual(body, env) {
   if (!l) return { ok: false, error: 'licencia' };
   if (l.vencida) return { ok: false, error: 'vencida' };
   if (!l.p || l.p.pl !== 'p') return { ok: false, error: 'plan' };
+  if (await revocada(env, l)) return { ok: false, error: 'licencia' };
   const k = env.ASESOR_KV && await env.ASESOR_KV.get('manual-clave');
   if (!k) return { ok: false, error: 'sin-clave' };
   return { ok: true, k, v: 1 };
 }
 
-async function asesorar(body, env) {
+async function asesorar(body, env, ip) {
   const pregunta = protegerDatos(String(body.pregunta || '').trim().slice(0, 800));
   if (pregunta.length < 4) return { ok: false, error: 'vacia' };
 
-  const a = await autorizar(body, env);
+  const a = await autorizar(body, env, ip);
   if (!a.ok) return a;
-  const { propio, tope } = a;
+  const { tope } = a;
   const usados = apartesDe(body);
-  if (!usados.length) return { ok: true, encontrado: false, respuesta: 'No encontré información sobre eso en las guías, conceptos y normas de SIS*P*SEC. Pruebe con otras palabras.', fuentes: [], usadas: propio.usadas, tope, periodo: a.periodo };
+  if (!usados.length) return { ok: true, encontrado: false, respuesta: 'No encontré información sobre eso en las guías, conceptos y normas de SIS*P*SEC. Pruebe con otras palabras.', fuentes: [], usadas: a.usadas, tope, periodo: a.periodo };
 
   const bloque = bloqueApartes(usados);
   let contexto = '';
@@ -259,9 +289,10 @@ async function asesorar(body, env) {
 
   const r = await llamarClaude(env, mensaje);
   if (!r.ok) return r;
+  const usadas = await a.gastar();
   const ids = new Set(usados.map(a => a.id));
   const fuentes = (r.json.fuentes || []).filter(id => ids.has(id));
-  return { ok: true, encontrado: !!r.json.encontrado && fuentes.length > 0, respuesta: limpiaHtml(r.json.respuesta), fuentes, usadas: propio.usadas, tope, periodo: a.periodo };
+  return { ok: true, encontrado: !!r.json.encontrado && fuentes.length > 0, respuesta: limpiaHtml(r.json.respuesta), fuentes, usadas, tope, periodo: a.periodo };
 }
 
 export default {
@@ -273,13 +304,14 @@ export default {
     const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '');
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, manual: 1, modelo: env.MODELO || 'claude-opus-5-6' });
+    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, v: 2 });
     const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave'];
     if (!permitido && ruta !== '/manual-clave') return json({ ok: false, error: 'origen' }, 403);
     if (req.method !== 'POST' || !rutas.includes(ruta)) return json({ ok: false, error: 'ruta' }, 404);
     let body = {};
     try { body = await req.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400); }
-    try { return json(ruta === '/redactar' ? await redactar(body, env) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : await asesorar(body, env)); }
+    const ip = (req.headers.get('CF-Connecting-IP') || '').replace(/[^\w.:]/g, '').slice(0, 64);
+    try { return json(ruta === '/redactar' ? await redactar(body, env, ip) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : await asesorar(body, env, ip)); }
     catch (e) { console.error(e && e.stack || e); return json({ ok: false, error: 'interno' }, 500); }
   }
 };
