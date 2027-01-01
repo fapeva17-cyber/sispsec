@@ -940,12 +940,60 @@ body.mv-lock-scroll{overflow:hidden}
 #mv-view.mv-fs .mv-msg{color:#e5e7eb}
 @media(max-width:620px){#mv-prev,#mv-next{flex:1 1 30%}.mv-bar .mv-pos{flex:0 0 auto!important;white-space:nowrap}.mv-pw{display:none}#mv-zoom,#mv-full{order:5;flex:1 1 calc(50% - 4px);white-space:nowrap;padding-inline:8px}}
 @media print{#v-manual{display:none!important}}
+/* ===== Búho vivo del asesor ===== */
+.lo{display:inline-block;flex:none;line-height:0}
+.lo svg{width:100%;height:auto;overflow:visible;transform-origin:50% 90%}
+.lo-big{width:clamp(84px,12vw,108px);filter:drop-shadow(0 4px 6px rgba(15,71,97,.18))}
+.lo-sm{width:34px}
+.as-bt{display:inline-flex;align-items:center;gap:8px}
+.lo .lids ellipse{fill:#2f7fd8;stroke:#0e1c3d;stroke-width:1.4;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:loblink 5s infinite}
+.lo .lids ellipse+ellipse{animation-delay:.04s}
+@keyframes loblink{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}
+.lo-big svg{animation:lobob 3.2s ease-in-out infinite}
+@keyframes lobob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.lo.think svg{animation:lothink 1.4s ease-in-out infinite}
+.lo.think .lids ellipse{animation:none;transform:scaleY(.45)}
+@keyframes lothink{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.lo.hap svg{animation:lohop .45s ease-out 3}
+@keyframes lohop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-8px) scale(1.04,.97)}}
+.lo.hear svg{animation:lohear .9s ease-in-out infinite}
+@keyframes lohear{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.as-wt{display:flex;align-items:center;gap:10px}.as-wt .lo{width:38px}
+.as-sug button .e{margin-right:6px}
+.as-mic{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.as-mic .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.as-mic[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff;animation:lopulse 1.2s ease-in-out infinite}
+@keyframes lopulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}
+.as-vz{font-size:13px;color:var(--mut);margin-left:auto}
+.as-acts button[data-astts][aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(prefers-reduced-motion:reduce){.lo svg,.lo .lids ellipse,.as-mic[aria-pressed=true]{animation:none!important}}
 </style>
 <style>
 /* ===== Consulta SECOP (datos abiertos de Colombia Compra Eficiente) ===== */
 #v-secop [hidden]{display:none!important}
 #v-secop .sc-intro{color:var(--mut);margin:4px 0 14px;max-width:70ch}
 .sc-ql{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.sc-modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin:0 0 14px}
+.sc-modo button{border:0;background:none;border-radius:10px;padding:10px 8px;min-height:44px;font:inherit;font-weight:600;font-size:14.5px;color:var(--mut);cursor:pointer;line-height:1.2}
+.sc-modo button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.sc-new{display:block;font-size:11.5px;font-weight:500;color:var(--teal,#0F766E)}
+.sc-avs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sc-av{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;background:var(--bg);overflow:hidden}
+.sc-av button{border:0;background:none;font:inherit;font-size:13.5px;padding:8px 12px;min-height:40px;cursor:pointer;color:var(--ink)}
+.sc-av .x{padding:8px 10px;color:var(--mut);border-left:1px solid var(--line2)}
+.sc-av b{background:#dc2626;color:#fff;border-radius:999px;font-size:11.5px;padding:1px 7px;margin-left:6px}
+.sp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:4px 0 10px}
+.sp-fresh{margin:0;font-size:13.5px;color:var(--mut)}
+.sp-c{font-weight:700;font-size:13.5px}.sp-c.u{color:#b91c1c}.sp-c.n{color:#0F766E}
+.sp-it{display:block;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:inherit;text-decoration:none}
+.sp-it:hover,.sp-it:focus-visible{border-color:var(--blue)}
+.sp-it .o{font-weight:600;font-size:14.5px;margin:2px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sp-it .m{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}
+.sp-it .h{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.sp-it .l{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--blue)}
+.i-av{display:flex;align-items:center;gap:12px;background:#FFF7ED;border:1px solid #FDBA74;color:#7C2D12;border-radius:16px;padding:12px 16px;margin:0 0 14px;text-decoration:none;font-weight:600}
+.i-av .n{flex:none;display:grid;place-items:center;min-width:36px;height:36px;border-radius:999px;background:#EA580C;color:#fff;font-weight:800}
+.i-av small{display:block;font-weight:400;color:#9A3412}
 .sc-qrow{display:flex;gap:8px}
 .sc-qrow input{flex:1;min-width:0;font-size:17px;padding:12px 14px;min-height:50px}
 .sc-qrow .btn{flex:none;min-height:50px;padding:0 18px;font-size:16px}
@@ -1141,6 +1189,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <div><p class="hi" id="i-hi">Hola</p><h2 id="i-t">Así van sus contratos</h2><p id="i-sub"></p></div>
     <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
   </div>
+  <a class="i-av" id="i-av" href="#secop" hidden></a>
   <div class="kpis" id="i-kpi"></div>
   <div class="igrid">
     <div class="panel"><h2>Atención ahora</h2><ul class="alerts" id="i-alerts"></ul><div class="btns"><a class="btn ghost sm only-ofe" href="#procesos">Ver mis procesos</a><a class="btn ghost sm" href="#supervision">Ver mis contratos</a></div></div>
@@ -1163,31 +1212,22 @@ h2[tabindex="-1"]:focus{outline:none}
 <section id="v-asesoria" hidden>
   <div class="as-wrap">
     <div class="as-head">
-      <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
+      <span class="lo lo-big" id="as-owl"><svg viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/><g class="lids"><ellipse cx="42" cy="41" rx="9.2" ry="9.2"/><ellipse cx="58" cy="41" rx="9.2" ry="9.2"/></g></svg></span>
       <div class="bub"><h2>¿En qué le ayudo hoy?</h2><p>Cuénteme su caso con sus palabras. Respondo con las guías y conceptos de Colombia Compra Eficiente y las leyes de contratación, y cito cada fuente.</p></div>
     </div>
-    <div class="as-bar" id="as-bar" hidden><b>Asesoría</b><button type="button" class="as-newc" id="as-new"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Nueva consulta</button></div>
-    <div class="as-sug" id="as-sug" aria-label="Preguntas sugeridas">
-      <button type="button">¿Se puede prorrogar un contrato cuyo plazo ya venció?</button>
-      <button type="button">¿Cuál es el límite para adicionar el valor de un contrato?</button>
-      <button type="button">¿Qué debe hacer el supervisor si el contratista incumple?</button>
-      <button type="button">¿Cuándo hay que ampliar la garantía de cumplimiento?</button>
-      <button type="button">¿Qué plazo hay para liquidar un contrato?</button>
-      <button type="button">¿Qué se debe tener en cuenta al suspender un contrato?</button>
-      <button type="button">Hoy fue el cierre y no me recibieron la oferta porque no llevé el poder. ¿Qué hago?</button>
-      <button type="button">¿Me pueden rechazar la oferta por un documento que se puede subsanar?</button>
-    </div>
+    <div class="as-bar" id="as-bar" hidden><span class="as-bt"><span class="lo lo-sm"><svg viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/><g class="lids"><ellipse cx="42" cy="41" rx="9.2" ry="9.2"/><ellipse cx="58" cy="41" rx="9.2" ry="9.2"/></g></svg></span><b>Asesoría</b></span><button type="button" class="as-newc" id="as-new"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Nueva consulta</button></div>
+    <div class="as-sug" id="as-sug" aria-label="Preguntas sugeridas"></div>
     <div class="as-log" id="as-log" aria-live="polite"></div>
     <form class="as-form" id="as-form" autocomplete="off">
       <div class="as-row">
         <label for="as-q" class="sr" style="position:absolute;left:-9999px">Su pregunta</label>
-        <textarea id="as-q" rows="1" maxlength="800" placeholder="Escriba su pregunta o caso…"></textarea>
-        <button class="as-send" id="as-send" type="submit" aria-label="Enviar pregunta"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
+        <textarea id="as-q" rows="1" maxlength="800" placeholder="Su pregunta…"></textarea>
+        <button class="as-mic" id="as-mic" type="button" aria-label="Dictar la pregunta con la voz" aria-pressed="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button class="as-send" id="as-send" type="submit" aria-label="Enviar pregunta"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
       </div>
       <div class="as-opts">
         <label for="as-ctr" style="margin:0;font-size:13px;font-weight:500">Relacionar con:</label>
         <select id="as-ctr"><option value="">Ninguno</option></select>
-        <span class="q" id="as-cupo"></span>
+        <span class="q" id="as-cupo"></span><span class="as-vz" id="as-vz" role="status"></span>
       </div>
     </form>
     <dialog class="es-dlg" id="es-dlg" aria-labelledby="es-tit">
@@ -1235,11 +1275,13 @@ h2[tabindex="-1"]:focus{outline:none}
   <h2>Consulta SECOP</h2>
   <p class="sc-intro">Busque contratos de cualquier entidad del país en los datos abiertos de Colombia Compra Eficiente: SECOP I, SECOP II y Tienda Virtual del Estado. Necesita internet.</p>
   <form class="panel sc-form" id="sc-f" autocomplete="off">
-    <label for="sc-q" class="sc-ql">¿Qué contratos busca?</label>
+    <div class="sc-modo" role="tablist" aria-label="Qué buscar"><button type="button" role="tab" id="sc-m1" aria-selected="true">Contratos firmados</button><button type="button" role="tab" id="sc-m2" aria-selected="false">Procesos abiertos <span class="sc-new">para ofertar</span></button></div>
+    <div class="sc-avs" id="sc-avs" hidden></div>
+    <label for="sc-q" class="sc-ql" id="sc-ql">¿Qué contratos busca?</label>
     <div class="sc-qrow"><input id="sc-q" type="search" enterkeyhint="search" placeholder="Nombre, cédula u objeto"><button class="btn" type="submit" id="sc-go">🔎 Buscar</button></div>
-    <p class="sc-hint">Ejemplos: <button type="button" class="sc-ej">interventoría acueducto</button> <button type="button" class="sc-ej">Alcaldía de Inírida</button> o una cédula.</p>
+    <p class="sc-hint" id="sc-hint">Ejemplos: <button type="button" class="sc-ej">interventoría acueducto</button> <button type="button" class="sc-ej">Alcaldía de Inírida</button> o una cédula.</p>
     <details class="sc-mf" id="sc-mf"><summary>Más filtros <span id="sc-mfn"></span></summary>
-    <div class="row">
+    <div class="row sc-c">
       <div><label for="sc-en">Buscar las palabras en</label><select id="sc-en"><option value="">Todo el contrato</option><option value="ctr">Nombre del contratista</option><option value="obj">Objeto</option><option value="ent">Entidad</option></select></div>
       <div><label for="sc-doc">Cédula o NIT del contratista</label><input id="sc-doc" type="text" inputmode="numeric" placeholder="Solo números"></div>
     </div>
@@ -1247,11 +1289,15 @@ h2[tabindex="-1"]:focus{outline:none}
       <div><label for="sc-dep">Departamento de la entidad</label><select id="sc-dep"><option value="">Todos</option><option>Amazonas</option><option>Antioquia</option><option>Arauca</option><option>Atlántico</option><option>Bogotá D.C.</option><option>Bolívar</option><option>Boyacá</option><option>Caldas</option><option>Caquetá</option><option>Casanare</option><option>Cauca</option><option>Cesar</option><option>Chocó</option><option>Córdoba</option><option>Cundinamarca</option><option>Guainía</option><option>Guaviare</option><option>Huila</option><option>La Guajira</option><option>Magdalena</option><option>Meta</option><option>Nariño</option><option>Norte de Santander</option><option>Putumayo</option><option>Quindío</option><option>Risaralda</option><option>San Andrés y Providencia</option><option>Santander</option><option>Sucre</option><option>Tolima</option><option>Valle del Cauca</option><option>Vaupés</option><option>Vichada</option></select></div>
       <div><label for="sc-mun">Municipio</label><input id="sc-mun" type="text" placeholder="Ej.: Inírida"></div>
     </div>
-    <div class="row">
+    <div class="row sc-p" hidden>
+      <div><label for="sc-pm">Modalidad</label><select id="sc-pm"><option value="">Todas</option><option value="lic">Licitación pública</option><option value="con">Concurso de méritos</option><option value="sa">Selección abreviada</option><option value="min">Mínima cuantía</option><option value="esp">Régimen especial</option></select></div>
+      <div><label for="sc-ptp">Tipo de contrato</label><select id="sc-ptp"><option value="">Todos</option><option>Obra</option><option>Consultoría</option><option>Interventoría</option><option>Prestación de servicios</option><option>Suministros</option><option>Compraventa</option></select></div>
+    </div>
+    <div class="row sc-c">
       <div><label for="sc-y1">Firmado desde el año</label><select id="sc-y1"></select></div>
       <div><label for="sc-y2">Hasta el año</label><select id="sc-y2"></select></div>
     </div>
-    <div class="sc-src" role="group" aria-label="Fuentes"><label><input type="checkbox" id="sc-s2" checked> SECOP II</label><label><input type="checkbox" id="sc-s1" checked> SECOP I</label><label><input type="checkbox" id="sc-tv" checked> Tienda Virtual</label></div>
+    <div class="sc-src sc-c" role="group" aria-label="Fuentes"><label><input type="checkbox" id="sc-s2" checked> SECOP II</label><label><input type="checkbox" id="sc-s1" checked> SECOP I</label><label><input type="checkbox" id="sc-tv" checked> Tienda Virtual</label></div>
     <div class="btns"><button class="btn" type="submit">🔎 Buscar con estos filtros</button><button class="btn ghost" type="button" id="sc-clr">Limpiar</button></div>
     </details>
   </form>
@@ -1267,6 +1313,13 @@ h2[tabindex="-1"]:focus{outline:none}
     <div class="btns" style="margin:0 0 10px"><button class="btn ghost sm" type="button" id="sc-xls">Exportar a Excel</button></div>
     <div class="sc-list" id="sc-list"></div>
     <div class="btns" id="sc-more-w" hidden><button class="btn ghost" type="button" id="sc-more">Ver más contratos</button></div>
+  </div>
+  <div id="sp-res" hidden>
+    <div class="sp-top"><p class="sp-fresh" id="sp-fresh"></p><button class="btn sm" type="button" id="sp-av">🔔 Avisarme cuando haya nuevos</button></div>
+    <div class="sc-fac"><select id="sp-or" aria-label="Ordenar"><option value="c">Cierran primero</option><option value="v">Mayor presupuesto</option><option value="p">Publicados recientemente</option></select></div>
+    <div class="sc-list" id="sp-list"></div>
+    <div id="sp-lock"></div>
+    <div class="btns" id="sp-more-w" hidden><button class="btn ghost" type="button" id="sp-more">Ver más procesos</button></div>
   </div>
   <p class="note" style="margin-top:18px">Fuente: datos abiertos de Colombia Compra Eficiente en datos.gov.co (SECOP I, SECOP II y Tienda Virtual del Estado Colombiano). La información es la que reportan las entidades; verifique el documento original en el SECOP antes de usarla. SIS*P*SEC no guarda copia de estos datos.</p>
 </section>
@@ -1647,9 +1700,9 @@ h2[tabindex="-1"]:focus{outline:none}
   <details class="gch" id="g-ase"><summary><span class="n">10</span>Asesoría y escritos a la entidad</summary><div class="gb">
    <p>El asesor responde con las guías, manuales y conceptos de Colombia Compra Eficiente y con las normas de contratación (Ley 80, Ley 1150, Ley 1474, Decreto 1082, entre otras), y cita cada fuente.</p>
    <ol class="steps">
-    <li>Escriba su pregunta o cuente su caso con sus palabras, por ejemplo: “Hoy fue el cierre y no me recibieron la oferta porque no llevé el poder”.</li>
+    <li>Escriba su pregunta o cuente su caso con sus palabras, por ejemplo: “Hoy fue el cierre y no me recibieron la oferta porque no llevé el poder”. También puede tocar una de las preguntas listas, que cambian según su perfil (oferente o entidad), o tocar el <b>micrófono</b> y dictarla; revísela antes de enviar.</li>
     <li>Si la pregunta es sobre un contrato o proceso suyo, elíjalo en <b>Relacionar con</b>. Se envían su referencia, fechas y pólizas para orientar la respuesta; nunca correos ni cédulas.</li>
-    <li>Lea la respuesta y sus fuentes. Puede descargarla en PDF o enviarla por correo.</li>
+    <li>Lea la respuesta y sus fuentes. Con <b>Escuchar</b> el búho se la lee en voz alta. Puede descargarla en PDF o enviarla por correo.</li>
     <li>Con <b>Redactar escrito a la entidad</b> (plan Pro con Asesoría) el asesor arma una reclamación, observaciones al informe de evaluación, un derecho de petición o una solicitud para subsanar. Revise el texto y llene los espacios entre [corchetes] antes de radicarlo; sus datos de firma se ponen en su equipo.</li>
    </ol>
    <div class="tip"><b>Cupo de preguntas</b>Prueba gratuita: 3 al día. Plan Básico: 20 al mes. Plan Pro con Asesoría: 5 al día. La Asesoría necesita internet. Es una orientación: la decisión sobre un caso corresponde a la entidad y a su área jurídica.</div>
@@ -1660,6 +1713,7 @@ h2[tabindex="-1"]:focus{outline:none}
    <ol class="steps">
     <li>En la caja de arriba escriba el nombre del contratista, su <b>cédula o NIT</b>, una palabra del objeto o la entidad, y toque <b>🔎 Buscar</b>.</li>
     <li>Si quiere acotar, abra <b>Más filtros</b>: dónde buscar las palabras, departamento, municipio, años de firma y fuentes. El número junto a "Más filtros" indica cuántos tiene activos.</li>
+    <li>Arriba elija <b>Contratos firmados</b> (lo ya contratado) o <b>Procesos abiertos</b> (lo que aún recibe ofertas, con su fecha de cierre). En procesos abiertos puede filtrar por modalidad y tipo de contrato, y con el plan Pro guardar la búsqueda con <b>🔔 Avisarme</b>: cada vez que abra la app, Inicio le dice cuántos procesos nuevos hay de lo suyo. Los datos abiertos pueden llegar con días de atraso; la app muestra hasta qué fecha están y para el aviso inmediato active también las notificaciones de su cuenta en SECOP II.</li>
     <li>Los resultados se abren en su propia pantalla. Para volver al buscador toque <b>‹ Nueva búsqueda</b> o el botón Atrás del celular; con <b>Cambiar filtros</b> ajusta la misma búsqueda.</li>
     <li>Filtre los resultados por modalidad, tipo o entidad y ordénelos por fecha o por valor. Toque un contrato para ver su ficha y el enlace al SECOP.</li>
     <li>Con el plan Pro con Asesoría tiene además el <b>tablero</b> (valor por año, modalidades, principales contratistas y entidades), el <b>perfil del contratista</b>, la exportación a Excel y el botón <b>Hacerle seguimiento</b>, que crea el contrato en Supervisión con los datos del SECOP.</li>
@@ -1802,7 +1856,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.15</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.16</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -2775,12 +2829,12 @@ const scPlan=F=>{const out=[],docs=scDocs(F.doc),y1=+F.y1||2005,y2=+F.y2||new Da
   return out};
 let SC={F:null,all:[],view:[],shown:0,cut:false,busy:false};
 /* Si en la caja principal escriben solo números (cédula o NIT), se buscan como documento. */
-const scMfN=()=>{const n=[$('sc-en').value,$('sc-doc').value.trim(),$('sc-dep').value,$('sc-mun').value.trim(),$('sc-y1').value,$('sc-y2').value].filter(Boolean).length+(['sc-s2','sc-s1','sc-tv'].some(id=>!$(id).checked)?1:0);$('sc-mfn').textContent=n?String(n):''};
-const scMode=m=>{const r=m==='res';$('sc-f').hidden=r;$('v-secop').querySelector('.sc-intro').hidden=r;$('sc-rbar').hidden=!r;if(!r){$('sc-res').hidden=true}else if(SC.all.length&&!SC.busy)$('sc-res').hidden=false};
+const scMfN=()=>{const n=[SCK==='p'&&$('sc-pm').value,SCK==='p'&&$('sc-ptp').value,SCK!=='p'&&$('sc-en').value,SCK!=='p'&&$('sc-doc').value.trim(),$('sc-dep').value,$('sc-mun').value.trim(),$('sc-y1').value,$('sc-y2').value].filter(Boolean).length+(['sc-s2','sc-s1','sc-tv'].some(id=>!$(id).checked)?1:0);$('sc-mfn').textContent=n?String(n):''};
+const scMode=m=>{const r=m==='res';$('sc-f').hidden=r;$('v-secop').querySelector('.sc-intro').hidden=r;$('sc-rbar').hidden=!r;if(!r){$('sc-res').hidden=true;$('sp-res').hidden=true}else if(!SC.busy){if(SCK==='p')$('sp-res').hidden=!SP.F;else if(SC.all.length)$('sc-res').hidden=false}};
 const scResumen=F=>{const p=[];if(F.q)p.push('<b>“'+esc(F.q)+'”</b>');if(F.doc)p.push('documento <b>'+esc(F.doc)+'</b>');if(F.dep)p.push(esc(F.dep));if(F.mun)p.push(esc(F.mun));if(F.y1||F.y2)p.push((F.y1||'…')+'–'+(F.y2||'…'));return 'Resultados para '+(p.join(' · ')||'su búsqueda')};
 const scForm=()=>({q:$('sc-q').value.trim(),en:$('sc-en').value,doc:$('sc-doc').value.replace(/\D/g,''),dep:$('sc-dep').value,mun:$('sc-mun').value.trim(),y1:$('sc-y1').value,y2:$('sc-y2').value,s2:$('sc-s2').checked,s1:$('sc-s1').checked,tv:$('sc-tv').checked});
 const scFetch=async(url,ms)=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||45000);try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}};
-const scBuscar=async()=>{if(SC.busy)return;scMfN();const F=scForm();if(/^[\d.\s-]{5,16}$/.test(F.q)&&F.q.replace(/\D/g,'').length>=5){F.doc=F.q.replace(/\D/g,'');F.q=''}
+const scBuscar=async()=>{if(SC.busy)return;if(SCK==='p')return spBuscar();scMfN();const F=scForm();if(/^[\d.\s-]{5,16}$/.test(F.q)&&F.q.replace(/\D/g,'').length>=5){F.doc=F.q.replace(/\D/g,'');F.q=''}
   if(!F.s2&&!F.s1&&!F.tv){$('sc-st').textContent='Marque al menos una fuente: SECOP II, SECOP I o Tienda Virtual.';return}
   if(F.q.length<3&&!F.doc&&!F.dep&&F.mun.length<3){$('sc-st').textContent='Escriba al menos una palabra (3 letras o más), una cédula o NIT, o elija un departamento.';$('sc-q').focus();return}
   if(+F.y1&&+F.y2&&+F.y1>+F.y2){$('sc-st').textContent='El año inicial no puede ser mayor que el año final.';return}
@@ -2841,7 +2895,7 @@ const scSeg=i=>{const r=SC.view[i];if(!r)return;if(!scPro())return proAsk('Pasar
   const c={id:newId(),ref:[r.num,r.obj?String(r.obj).slice(0,90):''].filter(Boolean).join(' · ')||'Contrato',np:r.proc||'',secop:r.url||'',ent:r.ent||'',ctr:r.ctr||'',ciu:r.mun&&!/no defin/i.test(r.mun)?r.mun:'',sup:'',aseg:'',vi:r.val?cop(r.val):'',k:blankK(),pol:[],bit:[]};
   c.k.ref=c.ref;if(r.ini)c.k.ini=r.ini;if(r.ini&&r.fin&&r.fin>r.ini){const d=Math.round((Date.parse(r.fin)-Date.parse(r.ini))/864e5);if(d>0&&d<36600)c.k.d=String(d)}
   $('sc-dlg').close();ph('secop_seguimiento');history.pushState(null,'','#supervision');route();edStart(c,true)};
-const scPerfil=(doc,nom)=>{$('sc-dlg').open&&$('sc-dlg').close();if(!scPro())return proAsk('El perfil del contratista es una función Pro.');
+const scPerfil=(doc,nom)=>{scModo('c');$('sc-dlg').open&&$('sc-dlg').close();if(!scPro())return proAsk('El perfil del contratista es una función Pro.');
   if(doc){$('sc-doc').value=doc;$('sc-q').value=''}else{$('sc-doc').value='';$('sc-q').value=nom||'';$('sc-en').value='ctr'}
   $('sc-y1').value='';$('sc-y2').value='';$('sc-dep').value='';$('sc-mun').value='';scrollTo({top:0});scBuscar()};
 const scXls=()=>{if(!scPro())return proAsk('Exportar a Excel es una función Pro.');const R=SC.view;if(!R.length)return;
@@ -2849,6 +2903,73 @@ const scXls=()=>{if(!scPro())return proAsk('Exportar a Excel es una función Pro
   const c=v=>{v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v)&&!/^-?\d+([.,]\d+)?$/.test(v))v="'"+v;return/[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const L=[H.join(';')].concat(R.map(r=>[scSI[r.src],r.num,r.proc,r.ent,r.nitE,r.dep,r.mun,r.ctr,r.doc,r.obj,r.mod,r.tipo,r.est,r.firma,r.ini,r.fin,Math.round(r.val||0),r.pag==null?'':Math.round(r.pag),r.pen==null?'':Math.round(r.pen),r.url].map(c).join(';')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='SISPSEC_consulta_SECOP_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);ph('secop_exportar',{n:R.length})};
+/* ===== Procesos abiertos (SECOP II, datos abiertos) y avisos guardados ===== */
+let SCK='c';const SP={rows:[],view:[],shown:0,F:null,fresh:'',since:''};
+const p2=n=>String(n).padStart(2,'0');
+const spLoc=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())+':00';
+const SP_PM={lic:['%LICITACI%','Licitación pública'],con:['%CONCURSO%','Concurso de méritos'],sa:['%ABREVIADA%','Selección abreviada'],min:['%NIMA CUANT%','Mínima cuantía'],esp:['%GIMEN ESPECIAL%','Régimen especial']};
+const spForm=()=>({q:$('sc-q').value.trim(),dep:$('sc-dep').value,mun:$('sc-mun').value.trim(),pm:$('sc-pm').value,ptp:$('sc-ptp').value});
+const spWhere=(F,since)=>{const w=["estado_del_procedimiento='Publicado'","fecha_de_recepcion_de>="+scQ(spLoc(new Date()))];
+  if(F.dep)w.push(scIn('departamento_entidad',scDepAlt(F.dep)));if(F.pm&&SP_PM[F.pm])w.push("upper(modalidad_de_contratacion) like "+scQ(SP_PM[F.pm][0]));
+  if(F.ptp)w.push('tipo_de_contrato='+scQ(F.ptp));if(since)w.push('fecha_de_publicacion_del>'+scQ(since));return w.join(' and ')};
+const spURL=(F,since,count)=>{const u=new URLSearchParams({'$where':spWhere(F,since)});if(F.q)u.set('$q',F.q);
+  if(count)u.set('$select','count(*)');else{u.set('$select','id_del_proceso,referencia_del_proceso,entidad,ciudad_entidad,departamento_entidad,nombre_del_procedimiento,descripci_n_del_procedimiento,modalidad_de_contratacion,tipo_de_contrato,precio_base,fecha_de_publicacion_del,fecha_de_recepcion_de,fase,urlproceso');u.set('$order','fecha_de_recepcion_de ASC');u.set('$limit','1000')}
+  return SC_API+'p6dx-8zbt.json?'+u.toString()};
+const spFresh=async()=>{if(SP.fresh)return SP.fresh;try{const r=await scFetch(SC_API+'p6dx-8zbt.json?$select=max(fecha_de_publicacion_del)%20as%20m',20000);SP.fresh=(r&&r[0]&&r[0].m)||''}catch(e){}return SP.fresh};
+const spLbl=F=>[F.q&&'“'+F.q+'”',F.dep,F.mun,F.pm&&SP_PM[F.pm]&&SP_PM[F.pm][1],F.ptp].filter(Boolean).join(' · ')||'Todos los procesos abiertos';
+const spBuscar=async(F,since)=>{if(SC.busy)return;F=F||spForm();scMfN();
+  if(!navigator.onLine){$('sc-st').textContent='Sin conexión. Conéctese a internet para consultar el SECOP; el resto de la app sigue funcionando.';return}
+  $('sp-av').textContent='🔔 Avisarme cuando haya nuevos';SC.busy=true;$('sc-go').disabled=true;SP.F=F;SP.since=since||'';$('sp-res').hidden=true;$('sc-res').hidden=true;$('sc-rq').innerHTML='Procesos abiertos: <b>'+esc(spLbl(F))+'</b>';
+  if(location.hash!=='#secop/resultados')location.hash='secop/resultados';else scMode('res');scrollTo(0,0);if(document.activeElement)document.activeElement.blur();
+  $('sc-st').className='sc-st sc-load';$('sc-st').textContent='Buscando procesos abiertos en SECOP II…';
+  let rows=[],err=false;try{const [r]=await Promise.all([scFetch(spURL(F)),spFresh()]);rows=Array.isArray(r)?r:[]}catch(e){err=true}
+  const wm=scN(F.mun),seen=new Set();rows=rows.filter(r=>{if(seen.has(r.id_del_proceso))return false;seen.add(r.id_del_proceso);return!wm||scN(r.ciudad_entidad).includes(wm)||scN(r.entidad).includes(wm)});
+  SP.rows=rows;SC.busy=false;$('sc-go').disabled=false;$('sc-st').className='sc-st';
+  $('sc-st').textContent=err?'No respondió SECOP II. Intente de nuevo en un momento.':rows.length?pl(rows.length,'proceso abierto','procesos abiertos')+' para ofertar.':'No hay procesos abiertos con esos datos. Pruebe con menos palabras o sin el municipio.';
+  $('sp-fresh').textContent=SP.fresh?'Datos de SECOP II publicados hasta el '+scDF(SP.fresh)+'. Lo más reciente puede no aparecer aún: confirme siempre en el SECOP.':'';
+  $('sp-av').hidden=!rows.length&&!F.q;ph('procesos_busqueda',{n:rows.length,aviso:!!since});spApply()};
+const spApply=()=>{const o=$('sp-or').value,R=SP.rows.slice();const cv=r=>scNum(r.precio_base)||0;
+  if(o==='v')R.sort((a,b)=>cv(b)-cv(a));else if(o==='p')R.sort((a,b)=>String(b.fecha_de_publicacion_del).localeCompare(String(a.fecha_de_publicacion_del)));
+  SP.view=R;SP.shown=0;$('sp-list').innerHTML='';spMore();$('sp-res').hidden=!SP.F||SC.busy};
+const spCierre=v=>{if(!v)return'';const d=new Date(v.slice(0,19)),h=v.slice(11,16),now=new Date();const dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const hh=+h.slice(0,2),hr=(hh%12||12)+':'+h.slice(3)+(hh<12?' a. m.':' p. m.');return'<span class="sp-c '+(dd<=3?'u':'n')+'">⏰ Cierra '+(dd<=0?'hoy':dd===1?'mañana':'en '+dd+' días')+' · '+scDF(v)+' '+hr+'</span>'};
+const spItem=r=>{const u=scU(r.urlproceso&&r.urlproceso.url),nv=SP.since&&String(r.fecha_de_publicacion_del)>SP.since,v=scNum(r.precio_base);
+  const inner='<div class="h"><span>'+(nv?'<span class="sc-tag" style="background:#FEE2E2;color:#991B1B">Nuevo</span> ':'')+'<span class="sc-tag">'+esc(scMod(r.modalidad_de_contratacion))+'</span> '+esc(r.tipo_de_contrato&&r.tipo_de_contrato!=='No Definido'?r.tipo_de_contrato:'')+'</span><b>'+(v?cop(v):'')+'</b></div>'+
+    '<div class="o">'+esc(r.nombre_del_procedimiento||r.descripci_n_del_procedimiento||'Sin objeto registrado')+'</div>'+
+    '<div class="m"><span>🏛️ '+esc(r.entidad||'')+'</span><span>📍 '+esc([r.ciudad_entidad,r.departamento_entidad].filter(x=>x&&x!=='No Definido'&&x!=='No Aplica').join(', '))+'</span>'+(r.fase?'<span>'+esc(r.fase)+'</span>':'')+'</div>'+
+    '<div style="margin-top:6px">'+spCierre(r.fecha_de_recepcion_de)+'</div>'+(u?'<span class="l">Ver el proceso en el SECOP ›</span>':'');
+  return u?'<a class="sp-it" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="sp-it">'+inner+'</div>'};
+const SP_FREE=3;
+const spMore=()=>{const lim=scPro()?SP.view.length:Math.min(SP.view.length,SP_FREE),n=Math.min(lim,SP.shown+30);
+  $('sp-list').insertAdjacentHTML('beforeend',SP.view.slice(SP.shown,n).map(spItem).join(''));SP.shown=n;$('sp-more-w').hidden=n>=lim;
+  $('sp-lock').innerHTML=!scPro()&&SP.view.length>SP_FREE?lockHTML('Vea los '+SP.view.length+' procesos abiertos','Con el plan Pro con Asesoría ve todos los procesos abiertos de su búsqueda y guarda avisos: cada vez que abra la app, Inicio le dice cuántos procesos nuevos hay de lo suyo.'):''};
+/* Avisos guardados: búsquedas de procesos que la app revisa al abrir Inicio */
+const avGet=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-av')||'[]')}catch(e){return[]}};
+const avSet=a=>{try{localStorage.setItem(KEY+'-av',JSON.stringify(a.slice(0,5)))}catch(e){}};
+const avPintar=()=>{const A=avGet(),el=$('sc-avs');el.hidden=SCK!=='p'||!A.length;
+  el.innerHTML=A.map(a=>'<span class="sc-av"><button type="button" data-avr="'+esc(a.id)+'">🔔 '+esc(spLbl(a.F))+(a.n?'<b>'+a.n+' nuevo'+(a.n>1?'s':'')+'</b>':'')+'</button><button type="button" class="x" data-avx="'+esc(a.id)+'" aria-label="Quitar el aviso '+esc(spLbl(a.F))+'">✕</button></span>').join('')};
+const avRun=id=>{const A=avGet(),a=A.find(x=>x.id===id);if(!a)return;const since=a.v;a.v=spLoc(new Date());a.n=0;avSet(A);
+  scModo('p');$('sc-q').value=a.F.q||'';$('sc-dep').value=a.F.dep||'';$('sc-mun').value=a.F.mun||'';$('sc-pm').value=a.F.pm||'';$('sc-ptp').value=a.F.ptp||'';avBanner();spBuscar(a.F,since)};
+const avBanner=()=>{const A=avGet(),t=A.reduce((s,a)=>s+(a.n||0),0),b=$('i-av');if(!scPro()||!t){b.hidden=true;return}const top=A.slice().sort((x,y)=>(y.n||0)-(x.n||0))[0];
+  b.dataset.avr=top.id;b.innerHTML='<span class="n">'+t+'</span><span>'+(t===1?'1 proceso nuevo':t+' procesos nuevos')+' de su sector<small>'+esc(A.filter(a=>a.n).map(a=>spLbl(a.F)).join(' · '))+'</small></span>';b.hidden=false};
+const avCheck=async(force)=>{const A=avGet();if(!A.length||!scPro()||!navigator.onLine){avBanner();return}
+  let t=0;try{t=+sessionStorage.getItem(KEY+'-avt')||0}catch(e){}if(!force&&Date.now()-t<30*60e3){avBanner();return}
+  try{sessionStorage.setItem(KEY+'-avt',String(Date.now()))}catch(e){}
+  const res=await Promise.allSettled(A.map(a=>scFetch(spURL(a.F,a.v,true),20000)));const B=avGet();
+  res.forEach((r,i)=>{const a=B.find(x=>x.id===A[i].id);if(a&&r.status==='fulfilled'&&r.value&&r.value[0])a.n=+(r.value[0].count||r.value[0].count_1||0)||0});avSet(B);avBanner();avPintar()};
+const scModo=k=>{SCK=k==='p'?'p':'c';const P=SCK==='p';$('sc-m1').setAttribute('aria-selected',!P);$('sc-m2').setAttribute('aria-selected',P);
+  document.querySelectorAll('#sc-f .sc-c').forEach(e=>e.hidden=P);document.querySelectorAll('#sc-f .sc-p').forEach(e=>e.hidden=!P);
+  $('sc-ql').textContent=P?'¿Qué procesos le interesan?':'¿Qué contratos busca?';$('sc-q').placeholder=P?'Objeto o entidad':'Nombre, cédula u objeto';
+  $('sc-hint').innerHTML=P?'Ejemplos: <button type="button" class="sc-ej">interventoría</button> <button type="button" class="sc-ej">obra vial</button> o deje la caja vacía y elija un departamento.':'Ejemplos: <button type="button" class="sc-ej">interventoría acueducto</button> <button type="button" class="sc-ej">Alcaldía de Inírida</button> o una cédula.';
+  $('v-secop').querySelector('.sc-intro').textContent=P?'Procesos de SECOP II que siguen abiertos para presentar oferta, con su fecha de cierre. Guarde su búsqueda como aviso y la app le dirá cuándo hay procesos nuevos de lo suyo. Necesita internet.':'Busque contratos de cualquier entidad del país en los datos abiertos de Colombia Compra Eficiente: SECOP I, SECOP II y Tienda Virtual del Estado. Necesita internet.';
+  $('sc-go').textContent=P?'🔎 Buscar':'🔎 Buscar';avPintar();scMfN()};
+$('sc-m1').addEventListener('click',()=>scModo('c'));$('sc-m2').addEventListener('click',()=>{scModo('p');avCheck()});
+$('sp-or').addEventListener('change',spApply);$('sp-more').addEventListener('click',spMore);
+$('sp-av').addEventListener('click',()=>{if(!scPro())return proAsk('Los avisos de procesos abiertos son una función Pro.');const F=SP.F;if(!F)return;const A=avGet(),k=JSON.stringify(F);
+  if(A.some(a=>JSON.stringify(a.F)===k)){$('sp-av').textContent='✓ Ya tiene este aviso';return}if(A.length>=5){$('sp-av').textContent='Ya tiene 5 avisos: quite uno en el buscador';return}
+  A.unshift({id:Date.now().toString(36),F,v:spLoc(new Date()),n:0});avSet(A);$('sp-av').textContent='✓ Aviso guardado. Se lo recordamos en Inicio';ph('aviso_guardado')});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-avr]');if(r){e.preventDefault();avRun(r.dataset.avr);return}
+  const x=e.target.closest('[data-avx]');if(x){avSet(avGet().filter(a=>a.id!==x.dataset.avx));avPintar();avBanner()}});
 {const y=new Date().getFullYear();let o='<option value="">Cualquiera</option>';for(let i=y;i>=2005;i--)o+='<option>'+i+'</option>';$('sc-y1').innerHTML=o;$('sc-y2').innerHTML=o}
 $('sc-f').addEventListener('submit',e=>{e.preventDefault();scBuscar()});
 $('sc-clr').addEventListener('click',()=>{$('sc-f').reset();SC.all=[];SC.view=[];SC.F=null;$('sc-res').hidden=true;$('sc-st').textContent='';scMfN();$('sc-q').focus()});
@@ -2858,6 +2979,7 @@ $('sc-back').addEventListener('click',()=>{location.hash='secop';setTimeout(()=>
 $('sc-edit').addEventListener('click',()=>{location.hash='secop';$('sc-mf').open=true;setTimeout(()=>$('sc-mf').scrollIntoView({block:'start'}),50)});
 if(matchMedia('(min-width:900px)').matches)$('sc-mf').open=true;
 ['sc-fm','sc-ft','sc-fe','sc-or'].forEach(id=>$(id).addEventListener('change',scApply));
+if(PF==='ofe')scModo('p');
 $('sc-more').addEventListener('click',scMore);$('sc-xls').addEventListener('click',scXls);
 $('sc-list').addEventListener('click',e=>{const b=e.target.closest('[data-sci]');if(b)scFicha(+b.dataset.sci)});
 document.addEventListener('click',e=>{const s=e.target.closest('[data-scseg]');if(s)return scSeg(+s.dataset.scseg);const d=e.target.closest('[data-scdoc]');if(d)return scPerfil(d.dataset.scdoc,d.dataset.scctr);if(e.target.id==='sc-dx')$('sc-dlg').close()});
@@ -2873,7 +2995,7 @@ const route=async()=>{const h=location.hash.slice(1);
   if(BF&&location.hash!==BF.h){if(BF.d&&!await ask('Tiene un texto sin guardar en la bitácora. ¿Descartarlo?')){history.replaceState(null,'',BF.h);return}BF=null}
   let hv=h;if(h.startsWith('supervision/')){SEL=decodeURIComponent(h.slice(12));hv='supervision'}else if(h==='supervision')SEL=null;
   if(h.startsWith('procesos/')){PSEL=decodeURIComponent(h.slice(9));hv='procesos'}else if(h==='procesos')PSEL=null;
-  if(h==='secop/resultados'){if(!SC.F&&!SC.busy){history.replaceState(null,'','#secop');hv='secop'}else hv='secop'}
+  if(h==='secop/resultados'){if(!SC.F&&!SP.F&&!SC.busy){history.replaceState(null,'','#secop');hv='secop'}else hv='secop'}
   const v=V.includes(hv)?hv:'inicio';V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tm=$('t-mas');if(['contrato','entre','calendario','guia','info','manual','secop'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
@@ -2883,9 +3005,9 @@ const route=async()=>{const h=location.hash.slice(1);
     document.title=(VTIT[v]?VTIT[v]+' · ':'')+'SIS*P*SEC';
     /* Para lectores de pantalla: al cambiar de pantalla el foco va al título de la sección. */
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
-  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio')iRun();if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
+  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP'};
-const APPV='1.15.1';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.16.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};
@@ -2934,8 +3056,14 @@ const asSaveH=h=>{try{localStorage.setItem(KEY+'-as',JSON.stringify(h.slice(-30)
 const asSrcHtml=ids=>{if(!ids||!ids.length||!ASKB)return'';const ico={norma:'scale',concepto:'doc',guia:'book'};
   return'<div class="as-src"><b>Fuentes</b>'+ids.map(id=>{const t=ASKB.trozos[+String(id).slice(1)];if(!t)return'';const f=ASKB.fuentes[t[0]];
     return'<a href="'+esc(f[2])+'" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-'+(ico[f[0]]||'doc')+'"/></svg><span>'+esc(asEtq(t))+(f[0]==='concepto'?'<small>'+esc(t[1].replace(/ \(cont\.\)$/,''))+'</small>':'')+'</span></a>'}).join('')+'</div>'};
-const asPintar=()=>{const h=asHist(),log=$('as-log'),c=h.length>0;$('as-sug').hidden=c;document.querySelector('#v-asesoria .as-head').hidden=c;$('as-bar').hidden=!c;$('v-asesoria').classList.toggle('as-on',c);
-  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':m.e?'<div class="as-msg bot err"><span>'+m.t+'</span>'+(i===h.length-1&&h[i-1]&&h[i-1].r==='me'?'<button type="button" data-asretry="'+i+'">Reintentar</button>':'')+'</div>':'<div class="as-msg bot">'+asSan(m.t)+asSrcHtml(m.f)+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts"><button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad'+(esPro()?'':' 🔒')+'</button></div>':'')+'</div>').join('')};
+/* Preguntas listas según el perfil: oferente o entidad y supervisión */
+const AS_SUG={ofe:[['📄','No me reciben la oferta porque no llevo el poder, ¿qué hago?'],['⚖️','¿Puede la entidad pedir requisitos restrictivos?'],['💲','¿Cómo discuto precios artificialmente bajos de otro oferente?'],['⏳','¿Qué puedo subsanar de mi oferta y hasta cuándo?'],['📝','¿Cómo presento observaciones al informe de evaluación?'],['🚫','¿Me pueden rechazar la oferta por un documento que se puede subsanar?']],
+  ent:[['🗓️','¿Cómo calculo una prórroga o una suspensión del contrato?'],['🛡️','La póliza del contrato está por vencer, ¿qué hago?'],['⚠️','El contratista no cumple, ¿cómo lo requiero?'],['📋','¿Qué debe llevar mi informe de supervisión?'],['➕','¿Cuál es el límite para adicionar el valor de un contrato?'],['✅','¿Qué plazo hay para liquidar un contrato?']]};
+const asSugPintar=()=>{const L=AS_SUG[PF==='ofe'?'ofe':'ent'];$('as-sug').innerHTML=L.map(([e,q])=>'<button type="button" data-q="'+esc(q)+'"><span class="e" aria-hidden="true">'+e+'</span>'+esc(q)+'</button>').join('')};
+/* Estados del búho: think (buscando), hap (respondió), hear (escuchando o leyendo) */
+let ASOT=0;const asOwl=st=>{clearTimeout(ASOT);document.querySelectorAll('#v-asesoria .lo').forEach(o=>{o.classList.remove('think','hap','hear');if(st)o.classList.add(st)});if(st==='hap')ASOT=setTimeout(()=>asOwl(''),1600)};
+const asPintar=()=>{const h=asHist(),log=$('as-log'),c=h.length>0;asSugPintar();$('as-sug').hidden=c;document.querySelector('#v-asesoria .as-head').hidden=c;$('as-bar').hidden=!c;$('v-asesoria').classList.toggle('as-on',c);
+  log.innerHTML=h.map((m,i)=>m.r==='me'?'<div class="as-msg me">'+esc(m.t)+'</div>':m.e?'<div class="as-msg bot err"><span>'+m.t+'</span>'+(i===h.length-1&&h[i-1]&&h[i-1].r==='me'?'<button type="button" data-asretry="'+i+'">Reintentar</button>':'')+'</div>':'<div class="as-msg bot">'+asSan(m.t)+asSrcHtml(m.f)+(m.n?'<div class="as-note">'+esc(m.n)+'</div>':'')+(m.r==='bot'&&!m.e?'<div class="as-acts">'+(('speechSynthesis' in window)?'<button type="button" data-astts="'+i+'" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Escuchar</span></button>':'')+'<button type="button" data-aspdf="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Descargar PDF</button><button type="button" data-asmail="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button><button type="button" class="go" data-asesc="'+i+'"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Redactar escrito a la entidad'+(esPro()?'':' 🔒')+'</button></div>':'')+'</div>').join('')};
 const asCupo=(u,t,m)=>{$('as-cupo').textContent=t?(m==='mes'?'Este mes: ':'Hoy: ')+u+' de '+t+' preguntas':''};
 const AS_ERR={llave:'La llave de la inteligencia artificial del servidor no es válida. Escríbanos por WhatsApp para corregirlo.',saldo:'El servicio de inteligencia artificial del servidor se quedó sin saldo. Escríbanos por WhatsApp.',api:'El asesor tuvo un problema al responder. Intente de nuevo; si se repite, escríbanos por WhatsApp.',limite:'Ya usó las preguntas de hoy. Mañana tendrá su cupo completo de nuevo.',limite_mes:'Ya usó las 20 preguntas del mes de su plan Básico. El próximo mes tendrá su cupo de nuevo, o pase al plan Pro con Asesoría en Información para tener 5 preguntas al día.',plan:'Su plan no incluye la asesoría. Puede pasar al plan Pro con Asesoría en Información.',prueba:'Su prueba gratuita del asesor terminó en este equipo. Para seguir preguntando, active su licencia en Información.',licencia:'Para usar la asesoría necesita una licencia activa. Puede comprarla o activarla en Información.',vencida:'Su licencia venció. Renuévela en Información para seguir usando la asesoría.',
   ocupado:'El asesor está muy ocupado en este momento. Intente de nuevo en unos minutos.',config:'La asesoría todavía no está activada en el servidor. Escríbanos por WhatsApp.',red:'No hay conexión con el asesor. Revise su internet e intente de nuevo.',rechazo:'No puedo responder esa pregunta. Pruebe a plantearla de otra forma.',origen:'La asesoría solo funciona desde la app publicada.'};
@@ -2944,8 +3072,8 @@ const asOpen=()=>{const s=$('as-ctr'),v=s.value;s.innerHTML='<option value="">Ni
   asPintar();asAcepUI();asLoad().catch(()=>{})};
 const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;if(!asAcepto()){asAcepUI();$('as-legal').scrollIntoView({block:'center',behavior:'smooth'});$('as-q').value=q;return}ASBUSY=true;$('as-send').disabled=true;
   const h=asHist();while(h.length&&h[h.length-1].e){h.pop();if(h.length&&h[h.length-1].r==='me')h.pop()}h.push({r:'me',t:q});asSaveH(h);asPintar();
-  const log=$('as-log');log.insertAdjacentHTML('beforeend','<div class="as-msg bot" id="as-wait"><span class="as-dots"><span></span><span></span><span></span></span> Buscando en guías, conceptos y normas…</div>');
-  $('as-wait').scrollIntoView({block:'end',behavior:'smooth'});
+  const log=$('as-log');log.insertAdjacentHTML('beforeend','<div class="as-msg bot" id="as-wait"><span><span class="as-dots"><span></span><span></span><span></span></span> Buscando en guías, conceptos y normas…</span></div>');
+  $('as-wait').scrollIntoView({block:'end',behavior:'smooth'});try{ttsStop()}catch(e){}asOwl('think');$('as-vz').textContent='';
   let m;
   try{await asLoad();const ids=asBuscar(q);
     const lic=(()=>{try{return localStorage.getItem(KEY+'-lic')||''}catch(e){return''}})();
@@ -2957,7 +3085,7 @@ const asPreguntar=async q=>{q=String(q||'').trim();if(!q||ASBUSY)return;if(!asAc
     else{const cs=DB.list.find(x=>x.id===$('as-ctr').value);ph('asesor_pregunta',{relacionada:!!$('as-ctr').value});m={r:'bot',t:r.respuesta,f:r.fuentes||[],q,d:toISO(today()),c:cs?(cs.ref||'Contrato sin nombre'):pSelNom($('as-ctr').value)};if(!r.encontrado)m.n='No encontré una respuesta clara en las fuentes de SIS*P*SEC.'}
     if(r&&r.tope)asCupo(r.usadas,r.tope,r.periodo);if(r&&r.error==='limite')asCupo(r.tope,r.tope,r.periodo);
   }catch(e){m={r:'bot',e:1,t:esc(e&&e.message==='kb'?'No pude cargar la biblioteca de guías y conceptos. Revise su conexión.':AS_ERR.red)}}
-  const h2=asHist();h2.push(m);asSaveH(h2);ASBUSY=false;$('as-send').disabled=false;asPintar();
+  const h2=asHist();h2.push(m);asSaveH(h2);ASBUSY=false;$('as-send').disabled=false;asPintar();asOwl(m.e?'':'hap');
   const last=$('as-log').lastElementChild;if(last)last.scrollIntoView({block:'start',behavior:'smooth'})};
 const AS_EXCL='El contenido de la Asesoría es una orientación general e informativa generada mediante inteligencia artificial a partir de las fuentes citadas, y puede contener errores, omisiones o información desactualizada. No constituye concepto jurídico, asesoría legal personalizada ni pronunciamiento oficial de la Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, y no es vinculante. Los conceptos de Colombia Compra Eficiente no son de obligatorio cumplimiento. Quien lo use debe verificar las fuentes y la normativa vigente antes de tomar cualquier decisión, la cual corresponde exclusivamente a la Entidad Estatal, a su ordenador del gasto y a su área jurídica. SIS*P*SEC y sus desarrolladores no asumen responsabilidad alguna por las decisiones, actuaciones u omisiones que se adopten con base en este contenido.';
 const asAcepto=()=>{try{return localStorage.getItem(KEY+'-asok')==='1'}catch(e){return true}};
@@ -3058,7 +3186,28 @@ $('as-form').addEventListener('submit',e=>{e.preventDefault();const q=$('as-q').
 $('as-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('as-form').requestSubmit()}});
 $('as-q').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,160)+'px'});
 $('as-new').addEventListener('click',async()=>{if(!await ask('¿Empezar una consulta nueva? La conversación actual se borra de la pantalla (los PDF que ya descargó no se afectan).'))return;asSaveH([]);asPintar();scrollTo({top:0});$('as-q').focus()});
-$('as-sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)asPreguntar(b.textContent)});
+$('as-sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)asPreguntar(b.dataset.q||b.textContent)});
+/* Voz: dictar la pregunta (reconocimiento del propio navegador) */
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){const mic=$('as-mic');mic.hidden=false;let rec=null,base='';
+  const stop=()=>{try{rec&&rec.stop()}catch(e){}};
+  mic.addEventListener('click',()=>{if(rec){stop();return}
+    try{rec=new SR()}catch(e){rec=null;return}rec.lang='es-CO';rec.interimResults=true;rec.continuous=false;base=$('as-q').value.trim();
+    rec.onresult=ev=>{let t='';for(const r of ev.results)t+=r[0].transcript;const q=$('as-q');q.value=(base?base+' ':'')+t.trim();q.dispatchEvent(new Event('input'))};
+    rec.onerror=ev=>{$('as-vz').textContent=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Permita el micrófono en su navegador para dictar.':ev.error==='no-speech'?'No le escuché. Toque el micrófono e intente de nuevo.':'No pude usar el micrófono.'};
+    rec.onend=()=>{rec=null;mic.setAttribute('aria-pressed','false');asOwl('');const q=$('as-q');if(q.value.trim()&&!$('as-vz').textContent.startsWith('No')&&!$('as-vz').textContent.startsWith('Permita')){$('as-vz').textContent='Revise su pregunta y toque enviar.';q.focus()}};
+    $('as-vz').textContent='Le escucho… hable ahora.';mic.setAttribute('aria-pressed','true');asOwl('hear');
+    try{rec.start()}catch(e){rec=null;mic.setAttribute('aria-pressed','false');asOwl('')}});
+  addEventListener('hashchange',stop)}}
+/* Voz: leer la respuesta en voz alta (síntesis del propio equipo, sin costo) */
+const TTS='speechSynthesis' in window;let TTSI=-1;
+const ttsStop=()=>{if(!TTS)return;speechSynthesis.cancel();TTSI=-1;document.querySelectorAll('[data-astts]').forEach(b=>{b.setAttribute('aria-pressed','false');b.lastChild.textContent='Escuchar'});asOwl('')};
+const ttsVoz=()=>{const v=speechSynthesis.getVoices();return v.find(x=>/^es[-_]CO/i.test(x.lang))||v.find(x=>/^es[-_](US|419|MX)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null};
+const ttsLeer=i=>{const m=asHist()[i];if(!m)return;ttsStop();const d=document.createElement('div');d.innerHTML=asSan(m.t);
+  const txt=(d.innerText||d.textContent||'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+  const partes=txt.match(/[^.!?;:]+[.!?;:]*/g)||[txt];const vz=ttsVoz();TTSI=i;
+  const b=document.querySelector('[data-astts="'+i+'"]');if(b){b.setAttribute('aria-pressed','true');b.lastChild.textContent='Detener'}asOwl('hear');
+  partes.forEach((t,k)=>{const u=new SpeechSynthesisUtterance(t.trim());u.lang='es-CO';if(vz)u.voice=vz;u.rate=1.02;if(k===partes.length-1)u.onend=()=>{if(TTSI===i)ttsStop()};speechSynthesis.speak(u)});ph('asesor_escuchar')};
+if(TTS){speechSynthesis.getVoices();document.addEventListener('click',e=>{const b=e.target.closest('[data-astts]');if(!b)return;const i=+b.dataset.astts;if(TTSI===i)ttsStop();else ttsLeer(i)});addEventListener('hashchange',ttsStop)}
 window.addEventListener('hashchange',route);
 applyLic();kForm();allRun();route();
 if(!PF&&$('gate').hidden){try{pfd.showModal()}catch(e){pfd.setAttribute('open','')}}
