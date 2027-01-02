@@ -990,6 +990,11 @@ body.mv-lock-scroll{overflow:hidden}
 .cu-x{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
 .cu-x .o{font-weight:600}.cu-x .m{font-size:13px;color:var(--mut)}.cu-x .s{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cu-x button{border:0;background:none;color:var(--mut);font-size:18px;min-width:40px;min-height:40px;cursor:pointer}
+.cu-sec{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.cu-s{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.cu-s .o{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cu-s .m{font-size:12.5px;color:var(--mut)}
+.cu-s>div{min-width:0;overflow-wrap:anywhere}.cu-x>div:first-child{min-width:0;overflow-wrap:anywhere}
+.cu-s button{flex:none}.cu-xm{margin:4px 0 8px}.cu-xm b{font-size:13.5px}
 .cu-xf summary{cursor:pointer;font-weight:600;color:var(--blue);padding:8px 0;min-height:44px}
 .cu-res{margin-top:14px}.cu-r{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.cu-r:last-child{border-bottom:0}
 .cu-r .e{flex:none;font-size:18px;width:26px;text-align:center}.cu-r .t{flex:1}.cu-r small{display:block;color:var(--mut)}
@@ -1528,10 +1533,20 @@ h2[tabindex="-1"]:focus{outline:none}
     <div class="panel" style="margin-top:14px">
       <h3>Mi experiencia</h3>
       <p class="note" style="margin-top:0">Contratos terminados que puede acreditar (inscritos en el RUP cuando el proceso lo exige). También puede agregarlos desde la Consulta SECOP con <b>“Agregar a mi experiencia”</b>.</p>
+      <div class="cu-sec">
+        <b>🔎 Traer mis contratos del SECOP</b>
+        <p class="note" style="margin:2px 0 8px">El RUP trae el valor en SMMLV pero no el objeto. Busque sus contratos en el SECOP y agréguelos con todos sus datos.</p>
+        <div class="row"><div><label for="cu-sd">Mi NIT o cédula</label><input type="text" id="cu-sd" inputmode="numeric" placeholder="Sin dígito de verificación"></div><div><label for="cu-sn">…o nombre del consorcio o unión temporal</label><input type="text" id="cu-sn" placeholder="Opcional"></div></div>
+        <div class="btns"><button class="btn sm" type="button" id="cu-sgo">Buscar mis contratos</button></div>
+        <p class="sc-st" id="cu-sst" aria-live="polite"></p>
+        <div id="cu-sl"></div>
+      </div>
       <div id="cu-xl"></div>
       <details class="cu-xf" id="cu-xf"><summary>➕ Agregar un contrato</summary>
         <div class="row"><div style="flex:2 1 260px"><label for="cu-xo">Objeto</label><input id="cu-xo" type="text" placeholder="Ej.: Construcción de placa huella"></div><div><label for="cu-xe">Entidad contratante</label><input id="cu-xe" type="text"></div></div>
         <div class="row"><div><label for="cu-xt">Fecha de terminación</label><input id="cu-xt" type="date"></div><div><label for="cu-xv">Valor total ejecutado</label><input type="text" class="cu-m" id="cu-xv" inputmode="numeric"></div><div><label for="cu-xp">% de participación</label><input id="cu-xp" type="number" min="1" max="100" value="100"></div></div>
+        <div class="row"><div><label for="cu-xs">Valor en SMMLV según el RUP (opcional)</label><input type="text" id="cu-xs" inputmode="decimal" placeholder="Si lo escribe, se usa este dato"></div></div>
+        <div id="cu-xm"></div>
         <div class="row"><div><label for="cu-xu">Códigos UNSPSC</label><input id="cu-xu" type="text" inputmode="numeric" placeholder="Ej.: 72141100, 72101500"></div><div><label for="cu-xr">Consecutivo en el RUP (opcional)</label><input id="cu-xr" type="text"></div></div>
         <div class="btns"><button class="btn" type="button" id="cu-xadd">Guardar contrato</button></div><p class="sc-st" id="cu-xst" aria-live="polite"></p>
       </details>
@@ -1819,7 +1834,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <li>En la caja de arriba escriba el nombre del contratista, su <b>cédula o NIT</b>, una palabra del objeto o la entidad, y toque <b>🔎 Buscar</b>.</li>
     <li>Si quiere acotar, abra <b>Más filtros</b>: dónde buscar las palabras, departamento, municipio, años de firma y fuentes. El número junto a "Más filtros" indica cuántos tiene activos.</li>
     <li>Arriba elija <b>Contratos firmados</b> (lo ya contratado) o <b>Procesos abiertos</b> (lo que aún recibe ofertas, con su fecha de cierre). En procesos abiertos puede filtrar por modalidad y tipo de contrato, y con el plan Pro guardar la búsqueda con <b>🔔 Avisarme</b>: cada vez que abra la app, Inicio le dice cuántos procesos nuevos hay de lo suyo, y si activa <b>✉️ avisos por correo</b> le llegan cada mañana sin abrir la app. En <b>Más filtros</b> puede buscar por número de proceso, valor mínimo y máximo, rango de fechas y, en procesos abiertos, por código UNSPSC y fecha de cierre. Los datos abiertos pueden llegar con días de atraso; la app muestra hasta qué fecha están y para el aviso inmediato active también las notificaciones de su cuenta en SECOP II.</li>
-    <li>Para saber si cumple un pliego, use <b>¿Cumplo el pliego?</b> (en Inicio o en Más): guarde una vez sus datos del RUP y su experiencia, escriba lo que pide el pliego y vea qué cumple y qué no. La experiencia se pasa a SMMLV sola. Desde la ficha de un contrato del SECOP puede tocar <b>Agregar a mi experiencia</b>. La pestaña <b>Documentos</b> trae la lista de la oferta según la modalidad y calcula la garantía de seriedad.</li>
+    <li>Para saber si cumple un pliego, use <b>¿Cumplo el pliego?</b> (en Inicio o en Más): guarde una vez sus datos del RUP y su experiencia, escriba lo que pide el pliego y vea qué cumple y qué no. La experiencia se pasa a SMMLV sola. Desde la ficha de un contrato del SECOP puede tocar <b>Agregar a mi experiencia</b>. Como el RUP trae el valor en SMMLV pero no el objeto, use <b>Traer mis contratos del SECOP</b> con su NIT, cédula o el nombre del consorcio: al escribir la entidad y los SMMLV que dice el RUP, la app le propone el contrato que corresponde. La pestaña <b>Documentos</b> trae la lista de la oferta según la modalidad y calcula la garantía de seriedad.</li>
     <li>Los resultados se abren en su propia pantalla. Para volver al buscador toque <b>‹ Nueva búsqueda</b> o el botón Atrás del celular; con <b>Cambiar filtros</b> ajusta la misma búsqueda.</li>
     <li>Filtre los resultados por modalidad, tipo o entidad y ordénelos por fecha o por valor. Toque un contrato para ver su ficha y el enlace al SECOP.</li>
     <li>Con el plan Pro con Asesoría tiene además el <b>tablero</b> (valor por año, modalidades, principales contratistas y entidades), el <b>perfil del contratista</b>, la exportación a Excel y el botón <b>Hacerle seguimiento</b>, que crea el contrato en Supervisión con los datos del SECOP.</li>
@@ -1962,7 +1977,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.18</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.19</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -3126,10 +3141,10 @@ const cuInd=R=>{const v=k=>R[k]==null?null:+R[k],o={};const dv=(a,b)=>a==null||b
   o.liq=dv(v('ac'),v('pc'));o.end=dv(v('pt'),v('at'));o.cob=dv(v('uo'),v('gi'));o.kt=v('ac')==null||v('pc')==null?undefined:v('ac')-v('pc');o.roe=dv(v('uo'),v('pa'));o.roa=dv(v('uo'),v('at'));return o};
 const cuTxt=(k,x)=>x===undefined?'—':x==='ind'?'Indeterminado':k==='kt'?'$'+cuFmtM(x):k==='end'||k==='roe'||k==='roa'?cuN(x*100,1)+' %':cuN(x,2);
 const CU_LBL={liq:'Liquidez',end:'Endeudamiento',cob:'Cobertura de intereses',kt:'Capital de trabajo',roe:'Rentabilidad del patrimonio',roa:'Rentabilidad del activo'};
-const cuXS=x=>{const y=+String(x.t||'').slice(0,4),sm=SMMLV[y];return sm&&x.v?x.v*(+x.p||100)/100/sm:null};
+const cuXS=x=>{const f=(+x.p||100)/100;if(+x.s>0)return +x.s*f;const y=+String(x.t||'').slice(0,4),sm=SMMLV[y];return sm&&x.v?x.v*f/sm:null};
 const cuPintarD=()=>{const R=cuLS('-rup',{x:[]}),I=cuInd(R);
   $('cu-ind').innerHTML=Object.keys(CU_LBL).map(k=>'<div><small>'+CU_LBL[k]+'</small><b>'+cuTxt(k,I[k])+'</b></div>').join('');
-  const X=R.x||[];$('cu-xl').innerHTML=X.length?X.map(x=>{const sm=cuXS(x);return'<div class="cu-x"><div><div class="o">'+esc(x.o||'Contrato')+'</div><div class="m">'+esc(x.e||'')+(x.t?' · terminó '+scDF(x.t):'')+' · $'+cuFmtM(x.v)+(+x.p<100?' · '+x.p+' %':'')+(x.u?' · UNSPSC '+esc(x.u):'')+(x.r?' · RUP '+esc(x.r):'')+'</div></div><div style="text-align:right"><div class="s">'+(sm!=null?cuN(sm,2)+' SMMLV':'Sin SMMLV')+'</div><button type="button" data-cux="'+esc(x.id)+'" aria-label="Quitar '+esc(x.o||'contrato')+'">✕</button></div></div>'}).join(''):'<p class="note" style="margin:0 0 8px">Aún no tiene contratos guardados.</p>'};
+  const X=R.x||[];$('cu-xl').innerHTML=X.length?X.map(x=>{const sm=cuXS(x);return'<div class="cu-x"><div><div class="o">'+esc(x.o||'Contrato')+'</div><div class="m">'+esc(x.e||'')+(x.t?' · terminó '+scDF(x.t):'')+(x.v?' · $'+cuFmtM(x.v):'')+(+x.s>0?' · '+cuN(+x.s,2)+' SMMLV en el RUP':'')+(+x.p<100?' · '+x.p+' %':'')+(x.u?' · UNSPSC '+esc(x.u):'')+(x.r?' · RUP '+esc(x.r):'')+'</div></div><div style="text-align:right"><div class="s">'+(sm!=null?cuN(sm,2)+' SMMLV':'Sin SMMLV')+'</div><button type="button" data-cux="'+esc(x.id)+'" aria-label="Quitar '+esc(x.o||'contrato')+'">✕</button></div></div>'}).join(''):'<p class="note" style="margin:0 0 8px">Aún no tiene contratos guardados.</p>'};
 const cuGuardarD=()=>{const R=cuLS('-rup',{x:[]});R.fc=$('cu-fc').value;R.nom=$('cu-nom').value.trim();CU_F.forEach(k=>R[k]=cuMon($('cu-'+k).value));cuSV('-rup',R);cuPintarD()};
 const cuCodes=s=>String(s||'').split(/[^\d]+/).filter(c=>c.length>=2);
 const cuComparar=()=>{const R=cuLS('-rup',{x:[]}),Q={};CU_R.forEach(k=>Q[k]=$('cu-'+k).value.trim());cuSV('-cpl',Q);
@@ -3190,21 +3205,47 @@ const cuPintarL=()=>{const m=$('cu-lm').value,C=cuLS('-cck',{}),on=new Set(C[m]|
 const cuGar=()=>{const v=cuMon($('cu-gv').value),p=cuDec($('cu-gp').value)||10;
   $('cu-gout').innerHTML=v?'<div class="cu-gk">Valor asegurado mínimo</div><div class="cu-gb">$'+cuFmtM(Math.ceil(v*p/100))+'</div><p class="note" style="margin:6px 0 0">'+cuN(p,p%1?1:0)+' % de $'+cuFmtM(v)+(p<10?'. Ojo: la norma exige mínimo el 10 % del valor de la oferta.':'')+' Vigencia: desde el cierre hasta que se apruebe la garantía de cumplimiento, o lo que diga el pliego.</p>':'<p class="note" style="margin:0">Escriba el valor de su oferta.</p>'};
 const cuTab=t=>{CUT=t;document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cut===t));['d','c','l'].forEach(k=>$('cu-'+k).hidden=k!==t);if(t==='c')cuComparar();if(t==='l'){cuPintarL();cuGar()}};
+/* Traer la experiencia del SECOP: busca por NIT/cédula o nombre del consorcio y propone el contrato que corresponde a cada renglón del RUP */
+let CUS=[];
+const cuSm=r=>{const y=+String(r.fin||r.firma||'').slice(0,4);return SMMLV[y]&&r.val?r.val/SMMLV[y]:null};
+const cuSItem=(r,i,btn)=>'<div class="cu-s"><div><div class="o">'+esc(r.obj||'Sin objeto')+'</div><div class="m">'+esc(r.ent)+' · '+(r.fin?'terminó '+scDF(r.fin):'firmado '+scDF(r.firma))+' · $'+cuFmtM(r.val)+(cuSm(r)?' · '+cuN(cuSm(r),2)+' SMMLV':'')+(r.ctr?' · '+esc(r.ctr):'')+'</div></div><button class="btn ghost sm" type="button" data-cuse="'+i+'">'+btn+'</button></div>';
+const cuSBuscar=async()=>{const doc=$('cu-sd').value.replace(/\D/g,''),nom=$('cu-sn').value.trim(),st=$('cu-sst');
+  if(doc.length<5&&nom.length<4){st.textContent='Escriba su NIT o cédula, o el nombre del consorcio.';return}
+  if(!navigator.onLine){st.textContent='Necesita internet para buscar en el SECOP.';return}
+  const R=cuLS('-rup',{x:[]});R.doc=doc;R.cn=nom;cuSV('-rup',R);
+  $('cu-sgo').disabled=true;st.className='sc-st sc-load';st.textContent='Buscando sus contratos en SECOP I, SECOP II y Tienda Virtual…';
+  const base={dep:'',mun:'',s2:true,s1:true,tv:true},plans=[];if(doc.length>=5)plans.push(...scPlan(Object.assign({q:'',doc},base)));if(nom.length>=4)plans.push(...scPlan(Object.assign({q:nom,doc:''},base)).map(x=>Object.assign({nom:true},x)));
+  const res=await Promise.allSettled(plans.map(x=>scFetch(x.url)));let rows=[],fallo=0;const wn=scN(nom).split(' ').filter(w=>w.length>2);
+  res.forEach((r,i)=>{if(r.status!=='fulfilled'||!Array.isArray(r.value)){fallo++;return}let a=r.value.map(scNorm[plans[i].src]);if(plans[i].nom)a=a.filter(x=>{const c=scN(x.ctr);return wn.every(w=>c.includes(w))});rows=rows.concat(a)});
+  const seen=new Set();CUS=rows.filter(r=>r.val&&!seen.has(r.id)&&seen.add(r.id)).sort((a,b)=>String(b.fin||b.firma).localeCompare(String(a.fin||a.firma)));
+  $('cu-sgo').disabled=false;st.className='sc-st';
+  st.textContent=CUS.length?pl(CUS.length,'contrato encontrado','contratos encontrados')+'. Toque “Usar” en los que tiene en el RUP y complete los datos.':fallo?'El SECOP no respondió. Intente de nuevo en un momento.':'No encontramos contratos con ese documento o nombre.';
+  cuSPintar(30);ph('cumplo_traer_secop',{n:CUS.length});cuMatch()};
+const cuSPintar=n=>{$('cu-sl').innerHTML=CUS.slice(0,n).map((r,i)=>cuSItem(r,i,'Usar')).join('')+(CUS.length>n?'<div class="btns"><button class="btn ghost sm" type="button" id="cu-smas">Ver '+Math.min(30,CUS.length-n)+' más</button></div>':'');const b=$('cu-smas');if(b)b.onclick=()=>cuSPintar(n+30)};
+const cuUsar=r=>{$('cu-xf').open=true;$('cu-xo').value=(r.obj||'').slice(0,200);$('cu-xe').value=r.ent||'';$('cu-xt').value=r.fin||'';$('cu-xv').value=r.val?cuFmtM(r.val):'';
+  $('cu-xst').textContent=r.fin?'Revise los datos, agregue los códigos UNSPSC, el % de participación y los SMMLV del RUP, y toque Guardar.':'Este contrato no trae fecha de terminación en el SECOP: escríbala antes de guardar.';$('cu-xm').innerHTML='';$('cu-xf').scrollIntoView({behavior:'smooth',block:'start'})};
+/* Con lo que dice el RUP (entidad y SMMLV) se busca el contrato del SECOP que más se parece */
+const cuMatch=()=>{const el=$('cu-xm');if(!CUS.length){el.innerHTML='';return}const s=cuDec($('cu-xs').value),we=scN($('cu-xe').value).split(' ').filter(w=>w.length>3);if(!s&&!we.length){el.innerHTML='';return}
+  const sc=CUS.map((r,i)=>{const sm=cuSm(r);let d=s&&sm?Math.abs(sm-s)/s:null;const ent=scN(r.ent),hit=we.length?we.filter(w=>ent.includes(w)).length/we.length:null;
+    if(s&&(d==null||d>.05))return null;if(we.length&&hit<.5)return null;return{i,k:(d||0)*2+(hit==null?0:1-hit)}}).filter(Boolean).sort((a,b)=>a.k-b.k).slice(0,3);
+  el.innerHTML=sc.length?'<b>¿Es alguno de estos contratos del SECOP?</b>'+sc.map(x=>cuSItem(CUS[x.i],x.i,'Es este')).join(''):'<p class="note" style="margin:0">No vemos en sus contratos del SECOP uno con esos datos. Puede escribirlo a mano.</p>'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cuse]');if(b){const r=CUS[+b.dataset.cuse];if(r)cuUsar(r)}});
+$('cu-sgo').addEventListener('click',cuSBuscar);['cu-xs','cu-xe'].forEach(id=>$(id).addEventListener('input',cuMatch));
 const cuRun=()=>{const R=cuLS('-rup',{x:[]}),Q=cuLS('-cpl',{}),C=cuLS('-cck',{});
-  $('cu-fc').value=R.fc||'';$('cu-nom').value=R.nom||'';CU_F.forEach(k=>$('cu-'+k).value=cuFmtM(R[k]));
+  $('cu-fc').value=R.fc||'';$('cu-nom').value=R.nom||'';$('cu-sd').value=R.doc||'';$('cu-sn').value=R.cn||'';CU_F.forEach(k=>$('cu-'+k).value=cuFmtM(R[k]));
   CU_R.forEach(k=>$('cu-'+k).value=Q[k]||'');if(!Q.py)$('cu-py').value=new Date().getFullYear();if(C._m)$('cu-lm').value=C._m;cuPintarD();cuTab(CUT)};
 document.querySelectorAll('[data-cut]').forEach(b=>b.addEventListener('click',()=>cuTab(b.dataset.cut)));
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-cumplo'))return;
   if(t.classList.contains('cu-m')){const neg=t.id==='cu-uo'&&/^\s*-/.test(t.value),d=t.value.replace(/\D/g,'').slice(0,16);t.value=(neg?'-':'')+(d?(+d).toLocaleString('es-CO'):'')}
-  if(t.closest('#cu-d')&&!t.closest('#cu-xf'))cuGuardarD();if(t.closest('#cu-c'))cuComparar();if(t.id==='cu-gv'||t.id==='cu-gp')cuGar()});
+  if(t.closest('#cu-d')&&!t.closest('#cu-xf')&&!t.closest('.cu-sec'))cuGuardarD();if(t.closest('#cu-c'))cuComparar();if(t.id==='cu-gv'||t.id==='cu-gp')cuGar()});
 $('cu-lm').addEventListener('change',()=>{const C=cuLS('-cck',{});C._m=$('cu-lm').value;cuSV('-cck',C);cuPintarL()});
 $('cu-ck').addEventListener('change',e=>{const k=e.target.dataset.cuk;if(!k)return;const m=$('cu-lm').value,C=cuLS('-cck',{}),a=new Set(C[m]||[]);e.target.checked?a.add(k):a.delete(k);C[m]=[...a];cuSV('-cck',C)});
 $('cu-lr').addEventListener('click',()=>{const C=cuLS('-cck',{});C[$('cu-lm').value]=[];cuSV('-cck',C);cuPintarL()});
 const cuAddX=x=>{const R=cuLS('-rup',{x:[]});R.x=R.x||[];R.x.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)},x));cuSV('-rup',R)};
-$('cu-xadd').addEventListener('click',()=>{const x={o:$('cu-xo').value.trim(),e:$('cu-xe').value.trim(),t:$('cu-xt').value,v:cuMon($('cu-xv').value),p:Math.min(100,Math.max(1,+$('cu-xp').value||100)),u:cuCodes($('cu-xu').value).join(', '),r:$('cu-xr').value.trim()};
-  if(!x.o||!x.t||!x.v){$('cu-xst').textContent='Escriba al menos el objeto, la fecha de terminación y el valor ejecutado.';return}
-  if(!SMMLV[+x.t.slice(0,4)]){$('cu-xst').textContent='La app tiene el salario mínimo desde el año 2000. Revise la fecha de terminación.';return}
-  cuAddX(x);['cu-xo','cu-xe','cu-xt','cu-xv','cu-xu','cu-xr'].forEach(id=>$(id).value='');$('cu-xp').value=100;$('cu-xst').textContent='✓ Contrato guardado.';ph('cumplo_experiencia');cuPintarD()});
+$('cu-xadd').addEventListener('click',()=>{const x={o:$('cu-xo').value.trim(),e:$('cu-xe').value.trim(),t:$('cu-xt').value,v:cuMon($('cu-xv').value),s:cuDec($('cu-xs').value)||0,p:Math.min(100,Math.max(1,+$('cu-xp').value||100)),u:cuCodes($('cu-xu').value).join(', '),r:$('cu-xr').value.trim()};
+  if(!x.o||!x.t||(!x.v&&!x.s)){$('cu-xst').textContent='Escriba al menos el objeto, la fecha de terminación y el valor ejecutado o los SMMLV del RUP.';return}
+  if(!x.s&&!SMMLV[+x.t.slice(0,4)]){$('cu-xst').textContent='La app tiene el salario mínimo desde el año 2000. Revise la fecha de terminación.';return}
+  cuAddX(x);['cu-xo','cu-xe','cu-xt','cu-xv','cu-xs','cu-xu','cu-xr'].forEach(id=>$(id).value='');$('cu-xm').innerHTML='';$('cu-xp').value=100;$('cu-xst').textContent='✓ Contrato guardado.';ph('cumplo_experiencia');cuPintarD()});
 document.addEventListener('click',e=>{const x=e.target.closest('[data-cux]');if(x){const R=cuLS('-rup',{x:[]});R.x=(R.x||[]).filter(c=>c.id!==x.dataset.cux);cuSV('-rup',R);cuPintarD();return}
   const a=e.target.closest('[data-scexp]');if(a){const r=SC.view[+a.dataset.scexp];if(!r)return;cuAddX({o:r.obj.slice(0,200),e:r.ent,t:r.fin,v:r.val,p:100,u:'',r:''});a.disabled=true;a.textContent='✓ Agregado a “¿Cumplo el pliego?”';ph('cumplo_desde_secop')}});
 const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info','manual','secop','cumplo'];
@@ -3230,7 +3271,7 @@ const route=async()=>{const h=location.hash.slice(1);
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP',cumplo:'¿Cumplo el pliego?'};
-const APPV='1.18.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.19.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};
