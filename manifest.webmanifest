@@ -7,6 +7,12 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "share_target": {
+    "action": "./?compartir=pliego",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [{ "name": "f", "accept": ["application/pdf", ".pdf", "image/*"] }] }
+  },
   "background_color": "#0F4761",
   "theme_color": "#ffffff",
   "icons": [

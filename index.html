@@ -996,6 +996,7 @@ body.mv-lock-scroll{overflow:hidden}
 .cu-s>div{min-width:0;overflow-wrap:anywhere}.cu-x>div:first-child{min-width:0;overflow-wrap:anywhere}
 .cu-s button{flex:none}.cu-xm{margin:4px 0 8px}.cu-xm b{font-size:13.5px}
 .cu-tot{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:10px 12px;margin:0 0 10px}.cu-tot span{display:block;font-size:13.5px;color:#065F46}.cu-tot b{display:block;font-size:22px;color:#064E3B;font-variant-numeric:tabular-nums}.cu-tot small{color:#047857}
+.cu-lp label.btn{display:inline-flex;cursor:pointer}.cu-pr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}.cu-pr ul{margin:6px 0 0;padding-left:18px}.cu-pr q{color:var(--mut)}
 .cu-xf summary{cursor:pointer;font-weight:600;color:var(--blue);padding:8px 0;min-height:44px}
 .cu-res{margin-top:14px}.cu-r{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.cu-r:last-child{border-bottom:0}
 .cu-r .e{flex:none;font-size:18px;width:26px;text-align:center}.cu-r .t{flex:1}.cu-r small{display:block;color:var(--mut)}
@@ -1554,6 +1555,14 @@ h2[tabindex="-1"]:focus{outline:none}
     </div>
   </div>
   <div id="cu-c" hidden>
+    <div class="panel cu-lp">
+      <h3>📄 Leer el pliego</h3>
+      <p class="note" style="margin:0 0 10px">Suba el pliego, la invitación o la matriz de indicadores y experiencia (PDF o pantallazos) y los requisitos se llenan solos. En el SECOP II están en “Documentos del proceso”. Si hay adendas, suba la última.</p>
+      <div id="cu-plk"></div>
+      <div id="cu-pbox"><label class="btn" for="cu-pf" id="cu-pfl">Elegir pliego (PDF o imágenes)</label><input type="file" id="cu-pf" accept="application/pdf,image/*" multiple hidden>
+        <div id="cu-pscan" hidden><label for="cu-ppg">Este PDF es escaneado (no tiene texto). Escriba hasta 4 páginas donde están los indicadores y la experiencia</label><input type="text" id="cu-ppg" inputmode="numeric" placeholder="Ej.: 23, 24, 31"><div class="btns"><button class="btn sm" type="button" id="cu-pgo">Leer esas páginas</button></div></div>
+        <p class="sc-st" id="cu-pst" aria-live="polite"></p><div id="cu-pres"></div></div>
+    </div>
     <div class="panel">
       <h3>Lo que pide el pliego</h3>
       <div class="row"><div><label for="cu-po">Presupuesto oficial</label><input type="text" class="cu-m" id="cu-po" inputmode="numeric"></div><div><label for="cu-py">Año de publicación del proceso</label><input id="cu-py" type="number" min="2000" max="2035"></div></div>
@@ -1835,7 +1844,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <li>En la caja de arriba escriba el nombre del contratista, su <b>cédula o NIT</b>, una palabra del objeto o la entidad, y toque <b>🔎 Buscar</b>.</li>
     <li>Si quiere acotar, abra <b>Más filtros</b>: dónde buscar las palabras, departamento, municipio, años de firma y fuentes. El número junto a "Más filtros" indica cuántos tiene activos.</li>
     <li>Arriba elija <b>Contratos firmados</b> (lo ya contratado) o <b>Procesos abiertos</b> (lo que aún recibe ofertas, con su fecha de cierre). En procesos abiertos puede filtrar por modalidad y tipo de contrato, y con el plan Pro guardar la búsqueda con <b>🔔 Avisarme</b>: cada vez que abra la app, Inicio le dice cuántos procesos nuevos hay de lo suyo, y si activa <b>✉️ avisos por correo</b> le llegan cada mañana sin abrir la app. En <b>Más filtros</b> puede buscar por número de proceso, valor mínimo y máximo, rango de fechas y, en procesos abiertos, por código UNSPSC y fecha de cierre. Los datos abiertos pueden llegar con días de atraso; la app muestra hasta qué fecha están y para el aviso inmediato active también las notificaciones de su cuenta en SECOP II.</li>
-    <li>Para saber si cumple un pliego, use <b>¿Cumplo el pliego?</b> (en Inicio o en Más): guarde una vez sus datos del RUP y su experiencia, escriba lo que pide el pliego y vea qué cumple y qué no. La experiencia se pasa a SMMLV sola. Desde la ficha de un contrato del SECOP puede tocar <b>Agregar a mi experiencia</b>. Como el RUP trae el valor en SMMLV pero no el objeto, use <b>Traer mis contratos del SECOP</b> con su NIT, cédula o el nombre del consorcio: al escribir la entidad y los SMMLV que dice el RUP, la app le propone el contrato que corresponde. La pestaña <b>Documentos</b> trae la lista de la oferta según la modalidad y calcula la garantía de seriedad.</li>
+    <li>Para saber si cumple un pliego, use <b>¿Cumplo el pliego?</b> (en Inicio o en Más): guarde una vez sus datos del RUP y su experiencia, escriba lo que pide el pliego y vea qué cumple y qué no. La experiencia se pasa a SMMLV sola. Desde la ficha de un contrato del SECOP puede tocar <b>Agregar a mi experiencia</b>. Como el RUP trae el valor en SMMLV pero no el objeto, use <b>Traer mis contratos del SECOP</b> con su NIT, cédula o el nombre del consorcio: al escribir la entidad y los SMMLV que dice el RUP, la app le propone el contrato que corresponde. Con el plan Pro, en <b>Comparar</b> toque <b>Leer el pliego</b> y elija el PDF del pliego o la matriz de indicadores (en el SECOP II está en “Documentos del proceso”): los requisitos se llenan solos. Revise siempre que coincidan con el documento. Son 30 lecturas al mes. También puede compartir el PDF desde la descarga del celular hacia SISPSEC. La pestaña <b>Documentos</b> trae la lista de la oferta según la modalidad y calcula la garantía de seriedad.</li>
     <li>Los resultados se abren en su propia pantalla. Para volver al buscador toque <b>‹ Nueva búsqueda</b> o el botón Atrás del celular; con <b>Cambiar filtros</b> ajusta la misma búsqueda.</li>
     <li>Filtre los resultados por modalidad, tipo o entidad y ordénelos por fecha o por valor. Toque un contrato para ver su ficha y el enlace al SECOP.</li>
     <li>Con el plan Pro con Asesoría tiene además el <b>tablero</b> (valor por año, modalidades, principales contratistas y entidades), el <b>perfil del contratista</b>, la exportación a Excel y el botón <b>Hacerle seguimiento</b>, que crea el contrato en Supervisión con los datos del SECOP.</li>
@@ -1978,7 +1987,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.20</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.21</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -3208,7 +3217,7 @@ const cuPintarL=()=>{const m=$('cu-lm').value,C=cuLS('-cck',{}),on=new Set(C[m]|
     h+='<li><label><input type="checkbox" data-cuk="'+d[0]+'"'+(on.has(d[0])?' checked':'')+'><span>'+d[1]+(d[2]?'<small>'+d[2]+'</small>':'')+'</span></label></li>'});$('cu-ck').innerHTML=h};
 const cuGar=()=>{const v=cuMon($('cu-gv').value),p=cuDec($('cu-gp').value)||10;
   $('cu-gout').innerHTML=v?'<div class="cu-gk">Valor asegurado mínimo</div><div class="cu-gb">$'+cuFmtM(Math.ceil(v*p/100))+'</div><p class="note" style="margin:6px 0 0">'+cuN(p,p%1?1:0)+' % de $'+cuFmtM(v)+(p<10?'. Ojo: la norma exige mínimo el 10 % del valor de la oferta.':'')+' Vigencia: desde el cierre hasta que se apruebe la garantía de cumplimiento, o lo que diga el pliego.</p>':'<p class="note" style="margin:0">Escriba el valor de su oferta.</p>'};
-const cuTab=t=>{CUT=t;document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cut===t));['d','c','l'].forEach(k=>$('cu-'+k).hidden=k!==t);if(t==='c')cuComparar();if(t==='l'){cuPintarL();cuGar()}};
+const cuTab=t=>{CUT=t;document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cut===t));['d','c','l'].forEach(k=>$('cu-'+k).hidden=k!==t);if(t==='c'){cuPLock();cuComparar()}if(t==='l'){cuPintarL();cuGar()}};
 /* Traer la experiencia del SECOP: busca por NIT/cédula o nombre del consorcio y propone el contrato que corresponde a cada renglón del RUP */
 let CUS=[];
 const cuSm=r=>{const y=+String(r.fin||r.firma||'').slice(0,4);return SMMLV[y]&&r.val?r.val/SMMLV[y]:null};
@@ -3241,9 +3250,53 @@ const cuEdit=id=>{const x=(cuLS('-rup',{x:[]}).x||[]).find(c=>c.id===id);if(!x)r
   $('cu-xadd').textContent='Guardar cambios';$('cu-xcan').hidden=false;$('cu-xst').textContent='';$('cu-xm').innerHTML='';f.scrollIntoView({behavior:'smooth',block:'start'})};
 $('cu-xcan').addEventListener('click',()=>{cuEdEnd();['cu-xo','cu-xe','cu-xt','cu-xv','cu-xs','cu-xu','cu-xr'].forEach(id=>$(id).value='');$('cu-xp').value=100;$('cu-xst').textContent=''});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cue]');if(b)cuEdit(b.dataset.cue)});
+/* Leer pliego (Pro): el equipo saca el texto del PDF con pdf.js, escoge las páginas de requisitos habilitantes y solo esas van al asesor */
+let PDFJS=null,CUPDF=null;
+const cuPdfjs=async()=>{if(!PDFJS){PDFJS=await import('./lib/pdfjs/pdf.min.mjs');PDFJS.GlobalWorkerOptions.workerSrc=new URL('./lib/pdfjs/pdf.worker.min.mjs',location.href).href}return PDFJS};
+const CU_KW=[[/indice de liquidez|liquidez/g,3],[/endeudamiento/g,3],[/cobertura de intereses|razon de cobertura/g,3],[/capital de trabajo/g,2],[/rentabilidad del (patrimonio|activo)|rentabilidad sobre/g,2],[/capacidad financiera|capacidad organizacional|indicadores financieros/g,3],[/experiencia/g,1],[/smmlv|salarios minimos/g,2],[/unspsc|clasificador de bienes/g,2],[/presupuesto oficial/g,1]];
+const cuNorm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const cuJpg=(src,w,h)=>{const k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72).split(',')[1]};
+const cuImgFile=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{ok(cuJpg(i,i.naturalWidth,i.naturalHeight));URL.revokeObjectURL(u)};i.onerror=no;i.src=u});
+const cuPLock=()=>{const pro=scPro();$('cu-plk').innerHTML=pro?'':lockHTML('Leer el pliego','Con el plan Pro con Asesoría, SISPSEC lee el pliego y llena los requisitos por usted (30 pliegos al mes).');$('cu-pbox').hidden=!pro};
+const cuPEnviar=async(body,paginas)=>{const st=$('cu-pst');st.className='sc-st sc-load';st.textContent='Leyendo los requisitos'+(paginas?' (páginas '+paginas+')':'')+'… puede tardar unos segundos.';$('cu-pfl').setAttribute('aria-disabled','true');
+  let r;try{r=await avmPost('/pliego/leer',body)}catch(e){r={ok:false,error:'red'}}$('cu-pfl').removeAttribute('aria-disabled');st.className='sc-st';
+  if(!r.ok){st.textContent={tope:'Ya usó las '+(r.tope||30)+' lecturas de pliego de este mes. Puede seguir escribiendo los requisitos a mano.',pro:'Leer el pliego es del plan Pro con Asesoría.',vencida:'Su licencia está vencida.',licencia:'Active su licencia Pro para leer pliegos.',vacio:'No encontramos texto en esas páginas.',red:'Sin conexión con el asesor. Revise su internet e intente de nuevo.',ocupado:'El asesor está ocupado. Intente en un minuto.',rechazo:'No se pudo leer este documento.'}[r.error]||'No se pudo leer el pliego. Intente de nuevo.';ph('cumplo_pliego_error',{e:r.error});return}
+  cuPAplicar(r.req,body.nombre);st.textContent='✓ Requisitos leídos. Le quedan '+Math.max(0,r.tope-r.usados)+' de '+r.tope+' lecturas este mes.';ph('cumplo_pliego_ok')};
+const cuPAplicar=(q,nombre)=>{const set=(id,v,f)=>{if(v!=null&&v!=='')$(id).value=f?f(v):v},dc=v=>String(v).replace('.',',');
+  CU_R.forEach(k=>{if(k!=='po'&&k!=='py')$('cu-'+k).value=''});
+  set('cu-po',q.presupuesto,cuFmtM);set('cu-py',q.anio);set('cu-rl',q.liquidez_min,dc);set('cu-re',q.endeudamiento_max_pct,dc);set('cu-rc',q.cobertura_min,dc);
+  const po=cuMon($('cu-po').value);set('cu-rk',q.capital_trabajo_min!=null?q.capital_trabajo_min:q.capital_trabajo_pct_presupuesto!=null&&po?Math.ceil(po*q.capital_trabajo_pct_presupuesto/100):null,cuFmtM);
+  set('cu-rp',q.rentabilidad_patrimonio_min_pct,dc);set('cu-ra',q.rentabilidad_activo_min_pct,dc);set('cu-es',q.experiencia_smmlv,dc);set('cu-ep',q.experiencia_pct_presupuesto,dc);set('cu-en',q.max_contratos);set('cu-eu',(q.unspsc||[]).join(', '));
+  const li=a=>(a||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('cu-pres').innerHTML='<div class="cu-pr"><b>'+(q.encontrado?'Leído de “'+esc(nombre)+'”'+(q.proceso?' · '+esc(q.proceso):''):'No encontramos requisitos habilitantes en “'+esc(nombre)+'”. Pruebe con la matriz de indicadores o con otras páginas.')+'</b>'+(q.capital_trabajo_pct_presupuesto!=null?'<p style="margin:4px 0 0">Capital de trabajo: '+dc(q.capital_trabajo_pct_presupuesto)+' % del presupuesto.</p>':'')+(q.condiciones&&q.condiciones.length?'<p style="margin:6px 0 0"><b>Tenga en cuenta:</b></p><ul>'+li(q.condiciones)+'</ul>':'')+(q.citas&&q.citas.length?'<details style="margin-top:6px"><summary>Lo que dice el documento</summary><ul>'+(q.citas||[]).map(x=>'<li><q>'+esc(x)+'</q></li>').join('')+'</ul></details>':'')+'<p class="note" style="margin:8px 0 0">Revise abajo que los valores coincidan con el pliego. La lectura es automática y puede equivocarse.</p></div>';
+  cuComparar();$('cu-out').scrollIntoView({behavior:'smooth',block:'start'})};
+const cuPArchivo=async files=>{const st=$('cu-pst');$('cu-pres').innerHTML='';$('cu-pscan').hidden=true;CUPDF=null;files=[...files];if(!files.length)return;
+  if(!navigator.onLine){st.textContent='Necesita internet para leer el pliego.';return}
+  const nombre=files[0].name.slice(0,120);
+  try{if(files.every(f=>/^image\//.test(f.type))){st.className='sc-st sc-load';st.textContent='Preparando las imágenes…';const imgs=[];for(const f of files.slice(0,4))imgs.push(await cuImgFile(f));if(files.length>4)st.textContent='Se leerán las primeras 4 imágenes.';return cuPEnviar({nombre,imgs})}
+    const f=files.find(x=>x.type==='application/pdf'||/\.pdf$/i.test(x.name));if(!f){st.textContent='Elija un PDF o imágenes.';return}
+    st.className='sc-st sc-load';st.textContent='Abriendo el PDF en su equipo…';const L=await cuPdfjs(),doc=await L.getDocument({data:await f.arrayBuffer()}).promise,N=doc.numPages,pg=[];
+    for(let i=1;i<=N;i++){const tc=await(await doc.getPage(i)).getTextContent();const t=tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+      let sc=0;const nt=cuNorm(t);CU_KW.forEach(([re,w])=>{const m=nt.match(re);if(m)sc+=Math.min(m.length,4)*w});pg.push({i,t,sc});if(i%10===0)st.textContent='Leyendo el PDF en su equipo… página '+i+' de '+N}
+    const chars=pg.reduce((a,x)=>a+x.t.length,0);
+    if(chars<N*60){CUPDF={doc,nombre,N};st.className='sc-st';st.textContent='';$('cu-ppg').value=N<=4?Array.from({length:N},(_,k)=>k+1).join(', '):'';$('cu-pscan').hidden=false;$('cu-ppg').focus();return}
+    let sel;const MAX=55000;if(chars<=MAX)sel=pg;else{const top=pg.filter(x=>x.sc>=4).sort((a,b)=>b.sc-a.sc),ids=new Set([1]);let n=pg[0].t.length;
+      for(const x of top){for(const j of [x.i,x.i+1]){if(ids.has(j)||j>N)continue;const l=pg[j-1].t.length;if(n+l>MAX)continue;ids.add(j);n+=l}}sel=pg.filter(x=>ids.has(x.i))}
+    if(sel.length<=1&&chars>MAX){st.className='sc-st';st.textContent='No encontramos en este PDF las páginas de indicadores o experiencia. Pruebe con la matriz de indicadores del proceso.';return}
+    const texto=sel.map(x=>'[Página '+x.i+']\n'+x.t).join('\n\n').slice(0,MAX);
+    return cuPEnviar({nombre,texto},sel.length===N?'todas':sel.map(x=>x.i).join(', '))}
+  catch(e){console.error(e);st.className='sc-st';st.textContent=/password/i.test(e&&e.name||'')?'El PDF tiene contraseña. Ábralo, guárdelo sin contraseña e inténtelo de nuevo.':'No pudimos abrir ese archivo. Pruebe con otro PDF o con pantallazos.'}};
+$('cu-pf').addEventListener('change',e=>{cuPArchivo(e.target.files);e.target.value=''});
+$('cu-pgo').addEventListener('click',async()=>{if(!CUPDF)return;const st=$('cu-pst'),ns=[...new Set($('cu-ppg').value.split(/[^\d]+/).map(Number).filter(n=>n>=1&&n<=CUPDF.N))].slice(0,4);
+  if(!ns.length){st.textContent='Escriba números de página entre 1 y '+CUPDF.N+'.';return}st.className='sc-st sc-load';st.textContent='Preparando las páginas…';const imgs=[];
+  for(const n of ns){const pg=await CUPDF.doc.getPage(n),vp=pg.getViewport({scale:1}),k=1600/Math.max(vp.width,vp.height),v2=pg.getViewport({scale:k}),c=document.createElement('canvas');c.width=v2.width;c.height=v2.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v2}).promise;imgs.push(cuJpg(c,c.width,c.height))}
+  $('cu-pscan').hidden=true;cuPEnviar({nombre:CUPDF.nombre,imgs},ns.join(', '))});
+/* Archivo compartido desde otra app (menú Compartir del celular) */
+const cuCompartido=async()=>{try{if(!('caches' in window))return;const c=await caches.open('spsc-compartido'),r=await c.match('./compartido-pliego');if(!r)return;await c.delete('./compartido-pliego');
+  const b=await r.blob(),n=decodeURIComponent(r.headers.get('x-nombre')||'pliego.pdf');cuTab('c');if(!scPro()){$('cu-pst').textContent='Leer el pliego es del plan Pro con Asesoría.';return}cuPArchivo([new File([b],n,{type:b.type})])}catch(e){}};
 const cuRun=()=>{const R=cuLS('-rup',{x:[]}),Q=cuLS('-cpl',{}),C=cuLS('-cck',{});
   $('cu-fc').value=R.fc||'';$('cu-nom').value=R.nom||'';$('cu-sd').value=R.doc||'';$('cu-sn').value=R.cn||'';CU_F.forEach(k=>$('cu-'+k).value=cuFmtM(R[k]));
-  CU_R.forEach(k=>$('cu-'+k).value=Q[k]||'');if(!Q.py)$('cu-py').value=new Date().getFullYear();if(C._m)$('cu-lm').value=C._m;cuPintarD();cuTab(CUT)};
+  CU_R.forEach(k=>$('cu-'+k).value=Q[k]||'');if(!Q.py)$('cu-py').value=new Date().getFullYear();if(C._m)$('cu-lm').value=C._m;cuPintarD();cuPLock();cuTab(CUT);cuCompartido()};
 document.querySelectorAll('[data-cut]').forEach(b=>b.addEventListener('click',()=>cuTab(b.dataset.cut)));
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-cumplo'))return;
   if(t.classList.contains('cu-m')){const neg=t.id==='cu-uo'&&/^\s*-/.test(t.value),d=t.value.replace(/\D/g,'').slice(0,16);t.value=(neg?'-':'')+(d?(+d).toLocaleString('es-CO'):'')}
@@ -3282,7 +3335,7 @@ const route=async()=>{const h=location.hash.slice(1);
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP',cumplo:'¿Cumplo el pliego?'};
-const APPV='1.20.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.21.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};

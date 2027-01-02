@@ -1,6 +1,6 @@
 /* SIS*P*SEC — funcionamiento sin internet.
    Al publicar una versión nueva, cambie VERSION para que los equipos la descarguen. */
-const VERSION = 'sps-1.20.0';
+const VERSION = 'sps-1.21.0';
 /* Páginas cifradas del Manual visual: caché aparte para no volver a descargarlas en cada versión. */
 const MANUAL = 'spsmv-1';
 const APP = ['./', './manifest.webmanifest', './lib/jspdf.umd.min.js',
@@ -21,8 +21,19 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  /* Pliego compartido desde otra app: se guarda y se abre “¿Cumplo el pliego?” */
+  if (req.method === 'POST' && url.origin === location.origin && url.searchParams.get('compartir') === 'pliego') {
+    e.respondWith((async () => {
+      try {
+        const f = (await req.formData()).get('f');
+        if (f) await (await caches.open('spsc-compartido')).put('./compartido-pliego', new Response(f, { headers: { 'content-type': f.type || 'application/pdf', 'x-nombre': encodeURIComponent(f.name || 'pliego.pdf') } }));
+      } catch (err) {}
+      return Response.redirect(new URL('./#cumplo', location.href).href, 303);
+    })());
+    return;
+  }
+  if (req.method !== 'GET') return;
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(caches.open(VERSION).then(c => c.match(req).then(hit => {
       const net = fetch(req).then(r => { c.put(req, r.clone()); return r; }).catch(() => hit);

@@ -64,3 +64,13 @@ El mismo Worker atiende `/redactar`: arma reclamaciones, observaciones al inform
    - `CORREO_REMITENTE` (tipo Text): el correo verificado en Brevo.
 4. En Settings › Trigger Events agregue un Cron Trigger: `0 12 * * *` (7 a. m. de Colombia).
 5. Revise en el navegador la dirección del worker: debe decir `"correo": true`.
+
+
+## Leer pliegos (versión 4)
+
+La ruta `/pliego/leer` lee las páginas de requisitos habilitantes que la app saca del PDF y devuelve los indicadores y la experiencia exigidos. Solo licencias Pro, 30 lecturas al mes por licencia.
+
+- Modelo: `claude-sonnet-5-6` (cámbielo con la variable `MODELO_PLIEGO`).
+- Tope: variable `LIMITE_PLIEGOS` (por defecto 30).
+- No hay que configurar nada más: usa la misma `ANTHROPIC_API_KEY` y el mismo `ASESOR_KV`.
+- Para comprobarlo, abra la dirección del Worker: debe decir `"pliego": true` y `"v": 4`.

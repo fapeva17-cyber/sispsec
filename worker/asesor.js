@@ -17,6 +17,8 @@
  *   BREVO_API_KEY      (secreto, opcional) llave de Brevo para enviar los avisos por correo
  *   CORREO_REMITENTE   (opcional)  correo verificado en Brevo como remitente de los avisos
  *   Cron Trigger       (opcional)  "0 12 * * *" = 7 a. m. de Colombia, para enviar los avisos del día
+ *   MODELO_PLIEGO      (opcional)  modelo que lee los pliegos. Por defecto claude-sonnet-5-6
+ *   LIMITE_PLIEGOS     (opcional)  pliegos leídos al mes por licencia Pro. Por defecto 30
  *   LIMITE_LICENCIA    (opcional)  preguntas al día por licencia Pro (código con "pl":"p"). Por defecto 5
  *   LIMITE_BASICO_MES  (opcional)  preguntas al mes por licencia Básico (código sin "pl" o con "pl":"b"). Por defecto 20
  *   LIMITE_PRUEBA      (opcional)  preguntas al día por equipo en prueba gratuita. Por defecto 3 (0 = sin asesoría en prueba)
@@ -29,6 +31,8 @@
  * Desde ese momento el código no sirve para el asesor, los escritos ni el Manual.
  * Enlace KV (Settings > Bindings):  ASESOR_KV  (cuenta las preguntas del día y guarda la clave del Manual visual)
  *
+ * /pliego/leer recibe el texto (o hasta 4 imágenes) de las páginas del pliego con los requisitos habilitantes
+ * y devuelve los indicadores y la experiencia exigidos. Solo Pro, con tope mensual.
  * /manual entrega la clave del Manual visual solo a licencias Pro vigentes.
  * /manual-clave guarda esa clave en ASESOR_KV una sola vez; solo acepta la clave cuyo SHA-256 es MANUAL_HASH.
  */
@@ -97,14 +101,14 @@ async function sumar(env, clave, mes) {
 }
 
 /* ---------- Claude ---------- */
-async function llamarClaude(env, mensaje, sistema = SISTEMA, esquema = ESQUEMA, maxTok = 8000) {
+async function llamarClaude(env, mensaje, sistema = SISTEMA, esquema = ESQUEMA, maxTok = 8000, modelo, esfuerzo) {
   const llave = String(env.ANTHROPIC_API_KEY || '').replace(/\s+/g, '');
   if (!llave) return { ok: false, error: 'config' };
   const cuerpo = {
-    model: env.MODELO || 'claude-opus-5-6',
+    model: modelo || env.MODELO || 'claude-opus-5-6',
     max_tokens: maxTok,
     system: sistema,
-    output_config: { effort: env.ESFUERZO || 'medium', format: { type: 'json_schema', schema: esquema } },
+    output_config: { effort: esfuerzo || env.ESFUERZO || 'medium', format: { type: 'json_schema', schema: esquema } },
     fallbacks: 'default',
     messages: [{ role: 'user', content: mensaje }]
   };
@@ -414,6 +418,54 @@ async function avDiario(env) {
   console.log('avisos enviados', enviados);
 }
 
+
+/* ---------- Leer pliego: extrae los requisitos habilitantes ---------- */
+const NUM = { type: ['number', 'null'] };
+const ESQ_PLIEGO = {
+  type: 'object', additionalProperties: false,
+  required: ['proceso', 'presupuesto', 'anio', 'liquidez_min', 'endeudamiento_max_pct', 'cobertura_min', 'capital_trabajo_min', 'capital_trabajo_pct_presupuesto', 'rentabilidad_patrimonio_min_pct', 'rentabilidad_activo_min_pct', 'experiencia_smmlv', 'experiencia_pct_presupuesto', 'max_contratos', 'unspsc', 'condiciones', 'citas', 'encontrado'],
+  properties: {
+    proceso: { type: 'string' }, presupuesto: NUM, anio: NUM,
+    liquidez_min: NUM, endeudamiento_max_pct: NUM, cobertura_min: NUM, capital_trabajo_min: NUM, capital_trabajo_pct_presupuesto: NUM,
+    rentabilidad_patrimonio_min_pct: NUM, rentabilidad_activo_min_pct: NUM,
+    experiencia_smmlv: NUM, experiencia_pct_presupuesto: NUM, max_contratos: NUM,
+    unspsc: { type: 'array', items: { type: 'string' } },
+    condiciones: { type: 'array', items: { type: 'string' } },
+    citas: { type: 'array', items: { type: 'string' } },
+    encontrado: { type: 'boolean' }
+  }
+};
+const SIS_PLIEGO = `Usted lee apartes de pliegos de condiciones, invitaciones y matrices de procesos de contratación estatal de Colombia (SECOP II) y extrae los requisitos habilitantes que la app compara con los datos del oferente.
+Reglas:
+- Use solo lo que dice el texto o las imágenes. Si un requisito no aparece, devuelva null. No invente ni suponga valores.
+- Si hay lotes o módulos con requisitos distintos, use los del primero y explíquelo en "condiciones".
+- Porcentajes como número sin el signo: "endeudamiento menor o igual al 70 %" es 70. Índices como número: "liquidez mayor o igual a 1,5" es 1.5.
+- Pesos sin puntos ni signo. Si el capital de trabajo se pide como porcentaje del presupuesto, use capital_trabajo_pct_presupuesto.
+- Experiencia: experiencia_smmlv si se exige en SMMLV; experiencia_pct_presupuesto si se exige como porcentaje del presupuesto oficial. max_contratos es el número máximo de contratos que se pueden aportar.
+- unspsc: los códigos exigidos para la experiencia (solo dígitos, 6 u 8). Si el pliego pide que un contrato tenga varios códigos o un número mínimo de ellos, dígalo en "condiciones".
+- condiciones: hasta 6 frases cortas con otras reglas que afecten el cumplimiento (por ejemplo, reglas para consorcios, indicador indeterminado, años de corte, experiencia en un tipo de obra).
+- citas: hasta 6 frases textuales cortas del documento que respalden los valores extraídos.
+- encontrado: false si el texto no trae requisitos habilitantes.
+- Responda en español.`;
+async function leerPliego(body, env) {
+  const lic = await licencia(body.code);
+  if (!lic) return { ok: false, error: 'licencia' };
+  if (lic.vencida) return { ok: false, error: 'vencida' };
+  if (await revocada(env, lic)) return { ok: false, error: 'licencia' };
+  if (!(lic.p && lic.p.pl === 'p')) return { ok: false, error: 'pro' };
+  const tope = +(env.LIMITE_PLIEGOS || 30), clave = 'pliego|' + lic.id, usados = await leer(env, clave, true);
+  if (usados >= tope) return { ok: false, error: 'tope', tope };
+  const texto = limpia(body.texto, 60000).trim();
+  const imgs = (Array.isArray(body.imgs) ? body.imgs : []).slice(0, 4).filter(x => typeof x === 'string' && /^[A-Za-z0-9+/=]+$/.test(x) && x.length < 1500000);
+  if (texto.length < 80 && !imgs.length) return { ok: false, error: 'vacio' };
+  const contenido = imgs.map(d => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: d } }));
+  contenido.push({ type: 'text', text: (texto ? 'Apartes del documento (' + limpia(body.nombre, 120) + '):\n\n' + texto : 'Las imágenes son páginas del documento ' + limpia(body.nombre, 120) + '.') + '\n\nExtraiga los requisitos habilitantes.' });
+  const r = await llamarClaude(env, contenido, SIS_PLIEGO, ESQ_PLIEGO, 3000, env.MODELO_PLIEGO || 'claude-sonnet-5-6', 'low');
+  if (!r.ok) return r;
+  const n = await sumar(env, clave, true);
+  return { ok: true, req: r.json, usados: n, tope };
+}
+
 export default {
   async fetch(req, env) {
     const origen = req.headers.get('Origin') || '';
@@ -423,15 +475,15 @@ export default {
     const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '');
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, correo: !!(env.BREVO_API_KEY && env.CORREO_REMITENTE), v: 3 });
+    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, correo: !!(env.BREVO_API_KEY && env.CORREO_REMITENTE), pliego: true, v: 4 });
     if (req.method === 'GET' && (ruta === '/avisos/confirmar' || ruta === '/avisos/baja')) return avEnlace(ruta, new URL(req.url).searchParams.get('t'), env);
-    const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave', '/avisos/correo', '/avisos/estado'];
+    const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave', '/avisos/correo', '/avisos/estado', '/pliego/leer'];
     if (!permitido && ruta !== '/manual-clave') return json({ ok: false, error: 'origen' }, 403);
     if (req.method !== 'POST' || !rutas.includes(ruta)) return json({ ok: false, error: 'ruta' }, 404);
     let body = {};
     try { body = await req.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400); }
     const ip = (req.headers.get('CF-Connecting-IP') || '').replace(/[^\w.:]/g, '').slice(0, 64);
-    try { return json(ruta === '/redactar' ? await redactar(body, env, ip) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : ruta === '/avisos/correo' ? await avGuardar(body, env) : ruta === '/avisos/estado' ? await avEstado(body, env) : await asesorar(body, env, ip)); }
+    try { return json(ruta === '/redactar' ? await redactar(body, env, ip) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : ruta === '/avisos/correo' ? await avGuardar(body, env) : ruta === '/avisos/estado' ? await avEstado(body, env) : ruta === '/pliego/leer' ? await leerPliego(body, env) : await asesorar(body, env, ip)); }
     catch (e) { console.error(e && e.stack || e); return json({ ok: false, error: 'interno' }, 500); }
   },
   async scheduled(evento, env, ctx) { ctx.waitUntil(avDiario(env)); }
