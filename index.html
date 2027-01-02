@@ -995,6 +995,7 @@ body.mv-lock-scroll{overflow:hidden}
 .cu-s .o{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cu-s .m{font-size:12.5px;color:var(--mut)}
 .cu-s>div{min-width:0;overflow-wrap:anywhere}.cu-x>div:first-child{min-width:0;overflow-wrap:anywhere}
 .cu-s button{flex:none}.cu-xm{margin:4px 0 8px}.cu-xm b{font-size:13.5px}
+.cu-tot{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:10px 12px;margin:0 0 10px}.cu-tot span{display:block;font-size:13.5px;color:#065F46}.cu-tot b{display:block;font-size:22px;color:#064E3B;font-variant-numeric:tabular-nums}.cu-tot small{color:#047857}
 .cu-xf summary{cursor:pointer;font-weight:600;color:var(--blue);padding:8px 0;min-height:44px}
 .cu-res{margin-top:14px}.cu-r{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.cu-r:last-child{border-bottom:0}
 .cu-r .e{flex:none;font-size:18px;width:26px;text-align:center}.cu-r .t{flex:1}.cu-r small{display:block;color:var(--mut)}
@@ -1548,7 +1549,7 @@ h2[tabindex="-1"]:focus{outline:none}
         <div class="row"><div><label for="cu-xs">Valor en SMMLV según el RUP (opcional)</label><input type="text" id="cu-xs" inputmode="decimal" placeholder="Si lo escribe, se usa este dato"></div></div>
         <div id="cu-xm"></div>
         <div class="row"><div><label for="cu-xu">Códigos UNSPSC</label><input id="cu-xu" type="text" inputmode="numeric" placeholder="Ej.: 72141100, 72101500"></div><div><label for="cu-xr">Consecutivo en el RUP (opcional)</label><input id="cu-xr" type="text"></div></div>
-        <div class="btns"><button class="btn" type="button" id="cu-xadd">Guardar contrato</button></div><p class="sc-st" id="cu-xst" aria-live="polite"></p>
+        <div class="btns"><button class="btn" type="button" id="cu-xadd">Guardar contrato</button><button class="btn ghost" type="button" id="cu-xcan" hidden>Cancelar</button></div><p class="sc-st" id="cu-xst" aria-live="polite"></p>
       </details>
     </div>
   </div>
@@ -1977,7 +1978,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.19</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.20</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -3142,9 +3143,12 @@ const cuInd=R=>{const v=k=>R[k]==null?null:+R[k],o={};const dv=(a,b)=>a==null||b
 const cuTxt=(k,x)=>x===undefined?'—':x==='ind'?'Indeterminado':k==='kt'?'$'+cuFmtM(x):k==='end'||k==='roe'||k==='roa'?cuN(x*100,1)+' %':cuN(x,2);
 const CU_LBL={liq:'Liquidez',end:'Endeudamiento',cob:'Cobertura de intereses',kt:'Capital de trabajo',roe:'Rentabilidad del patrimonio',roa:'Rentabilidad del activo'};
 const cuXS=x=>{const f=(+x.p||100)/100;if(+x.s>0)return +x.s*f;const y=+String(x.t||'').slice(0,4),sm=SMMLV[y];return sm&&x.v?x.v*f/sm:null};
-const cuPintarD=()=>{const R=cuLS('-rup',{x:[]}),I=cuInd(R);
+const cuHoy=()=>{const y=new Date().getFullYear(),ks=Object.keys(SMMLV).map(Number).filter(k=>k<=y);const k=Math.max(...ks);return{y:k,v:SMMLV[k]}};
+const cuPintarD=()=>{const R=cuLS('-rup',{x:[]}),I=cuInd(R),H=cuHoy();
   $('cu-ind').innerHTML=Object.keys(CU_LBL).map(k=>'<div><small>'+CU_LBL[k]+'</small><b>'+cuTxt(k,I[k])+'</b></div>').join('');
-  const X=R.x||[];$('cu-xl').innerHTML=X.length?X.map(x=>{const sm=cuXS(x);return'<div class="cu-x"><div><div class="o">'+esc(x.o||'Contrato')+'</div><div class="m">'+esc(x.e||'')+(x.t?' · terminó '+scDF(x.t):'')+(x.v?' · $'+cuFmtM(x.v):'')+(+x.s>0?' · '+cuN(+x.s,2)+' SMMLV en el RUP':'')+(+x.p<100?' · '+x.p+' %':'')+(x.u?' · UNSPSC '+esc(x.u):'')+(x.r?' · RUP '+esc(x.r):'')+'</div></div><div style="text-align:right"><div class="s">'+(sm!=null?cuN(sm,2)+' SMMLV':'Sin SMMLV')+'</div><button type="button" data-cux="'+esc(x.id)+'" aria-label="Quitar '+esc(x.o||'contrato')+'">✕</button></div></div>'}).join(''):'<p class="note" style="margin:0 0 8px">Aún no tiene contratos guardados.</p>'};
+  const X=R.x||[];$('cu-xl').innerHTML=X.length?X.map(x=>{const sm=cuXS(x);return'<div class="cu-x"><div><div class="o">'+esc(x.o||'Contrato')+'</div><div class="m">'+esc(x.e||'')+(x.t?' · terminó '+scDF(x.t):'')+(x.v?' · $'+cuFmtM(x.v):'')+(+x.s>0?' · '+cuN(+x.s,2)+' SMMLV en el RUP':'')+(+x.p<100?' · '+x.p+' %':'')+(x.u?' · UNSPSC '+esc(x.u):'')+(x.r?' · RUP '+esc(x.r):'')+'</div></div><div style="text-align:right"><div class="s">'+(sm!=null?cuN(sm,2)+' SMMLV':'Sin SMMLV')+'</div>'+(sm!=null?'<div class="m">≈ $'+cuFmtM(sm*H.v)+' de '+H.y+'</div>':'')+'<button type="button" data-cue="'+esc(x.id)+'" aria-label="Editar '+esc(x.o||'contrato')+'">✏️</button><button type="button" data-cux="'+esc(x.id)+'" aria-label="Quitar '+esc(x.o||'contrato')+'">✕</button></div></div>'}).join(''):'<p class="note" style="margin:0 0 8px">Aún no tiene contratos guardados.</p>';
+  const tot=X.reduce((a,x)=>{const v=cuXS(x);return v!=null?a+v:a},0),nv=X.filter(x=>cuXS(x)!=null).length;
+  $('cu-xl').insertAdjacentHTML('afterbegin',X.length?'<div class="cu-tot"><span>Su experiencia: '+pl(nv,'contrato','contratos')+'</span><b>'+cuN(tot,2)+' SMMLV</b><small>≈ $'+cuFmtM(tot*H.v)+' de '+H.y+' (salario mínimo de $'+cuFmtM(H.v)+'), ya con su % de participación</small></div>':'')};
 const cuGuardarD=()=>{const R=cuLS('-rup',{x:[]});R.fc=$('cu-fc').value;R.nom=$('cu-nom').value.trim();CU_F.forEach(k=>R[k]=cuMon($('cu-'+k).value));cuSV('-rup',R);cuPintarD()};
 const cuCodes=s=>String(s||'').split(/[^\d]+/).filter(c=>c.length>=2);
 const cuComparar=()=>{const R=cuLS('-rup',{x:[]}),Q={};CU_R.forEach(k=>Q[k]=$('cu-'+k).value.trim());cuSV('-cpl',Q);
@@ -3231,6 +3235,12 @@ const cuMatch=()=>{const el=$('cu-xm');if(!CUS.length){el.innerHTML='';return}co
   el.innerHTML=sc.length?'<b>¿Es alguno de estos contratos del SECOP?</b>'+sc.map(x=>cuSItem(CUS[x.i],x.i,'Es este')).join(''):'<p class="note" style="margin:0">No vemos en sus contratos del SECOP uno con esos datos. Puede escribirlo a mano.</p>'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cuse]');if(b){const r=CUS[+b.dataset.cuse];if(r)cuUsar(r)}});
 $('cu-sgo').addEventListener('click',cuSBuscar);['cu-xs','cu-xe'].forEach(id=>$(id).addEventListener('input',cuMatch));
+const cuEdEnd=()=>{CUED=null;$('cu-xadd').textContent='Guardar contrato';$('cu-xcan').hidden=true;$('cu-xf').querySelector('summary').textContent='➕ Agregar un contrato'};
+const cuEdit=id=>{const x=(cuLS('-rup',{x:[]}).x||[]).find(c=>c.id===id);if(!x)return;CUED=id;const f=$('cu-xf');f.open=true;f.querySelector('summary').textContent='✏️ Editar contrato';
+  $('cu-xo').value=x.o||'';$('cu-xe').value=x.e||'';$('cu-xt').value=x.t||'';$('cu-xv').value=x.v?cuFmtM(x.v):'';$('cu-xp').value=x.p||100;$('cu-xs').value=+x.s>0?String(x.s).replace('.',','):'';$('cu-xu').value=x.u||'';$('cu-xr').value=x.r||'';
+  $('cu-xadd').textContent='Guardar cambios';$('cu-xcan').hidden=false;$('cu-xst').textContent='';$('cu-xm').innerHTML='';f.scrollIntoView({behavior:'smooth',block:'start'})};
+$('cu-xcan').addEventListener('click',()=>{cuEdEnd();['cu-xo','cu-xe','cu-xt','cu-xv','cu-xs','cu-xu','cu-xr'].forEach(id=>$(id).value='');$('cu-xp').value=100;$('cu-xst').textContent=''});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cue]');if(b)cuEdit(b.dataset.cue)});
 const cuRun=()=>{const R=cuLS('-rup',{x:[]}),Q=cuLS('-cpl',{}),C=cuLS('-cck',{});
   $('cu-fc').value=R.fc||'';$('cu-nom').value=R.nom||'';$('cu-sd').value=R.doc||'';$('cu-sn').value=R.cn||'';CU_F.forEach(k=>$('cu-'+k).value=cuFmtM(R[k]));
   CU_R.forEach(k=>$('cu-'+k).value=Q[k]||'');if(!Q.py)$('cu-py').value=new Date().getFullYear();if(C._m)$('cu-lm').value=C._m;cuPintarD();cuTab(CUT)};
@@ -3241,11 +3251,12 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest
 $('cu-lm').addEventListener('change',()=>{const C=cuLS('-cck',{});C._m=$('cu-lm').value;cuSV('-cck',C);cuPintarL()});
 $('cu-ck').addEventListener('change',e=>{const k=e.target.dataset.cuk;if(!k)return;const m=$('cu-lm').value,C=cuLS('-cck',{}),a=new Set(C[m]||[]);e.target.checked?a.add(k):a.delete(k);C[m]=[...a];cuSV('-cck',C)});
 $('cu-lr').addEventListener('click',()=>{const C=cuLS('-cck',{});C[$('cu-lm').value]=[];cuSV('-cck',C);cuPintarL()});
-const cuAddX=x=>{const R=cuLS('-rup',{x:[]});R.x=R.x||[];R.x.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)},x));cuSV('-rup',R)};
+let CUED=null;
+const cuAddX=x=>{if(CUED){const R=cuLS('-rup',{x:[]});R.x=(R.x||[]).map(c=>c.id===CUED?Object.assign({id:c.id},x):c);cuSV('-rup',R);cuEdEnd();return}const R=cuLS('-rup',{x:[]});R.x=R.x||[];R.x.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)},x));cuSV('-rup',R)};
 $('cu-xadd').addEventListener('click',()=>{const x={o:$('cu-xo').value.trim(),e:$('cu-xe').value.trim(),t:$('cu-xt').value,v:cuMon($('cu-xv').value),s:cuDec($('cu-xs').value)||0,p:Math.min(100,Math.max(1,+$('cu-xp').value||100)),u:cuCodes($('cu-xu').value).join(', '),r:$('cu-xr').value.trim()};
   if(!x.o||!x.t||(!x.v&&!x.s)){$('cu-xst').textContent='Escriba al menos el objeto, la fecha de terminación y el valor ejecutado o los SMMLV del RUP.';return}
   if(!x.s&&!SMMLV[+x.t.slice(0,4)]){$('cu-xst').textContent='La app tiene el salario mínimo desde el año 2000. Revise la fecha de terminación.';return}
-  cuAddX(x);['cu-xo','cu-xe','cu-xt','cu-xv','cu-xs','cu-xu','cu-xr'].forEach(id=>$(id).value='');$('cu-xm').innerHTML='';$('cu-xp').value=100;$('cu-xst').textContent='✓ Contrato guardado.';ph('cumplo_experiencia');cuPintarD()});
+  const ed=!!CUED;cuAddX(x);['cu-xo','cu-xe','cu-xt','cu-xv','cu-xs','cu-xu','cu-xr'].forEach(id=>$(id).value='');$('cu-xm').innerHTML='';$('cu-xp').value=100;$('cu-xst').textContent=ed?'✓ Cambios guardados.':'✓ Contrato guardado.';ph('cumplo_experiencia');cuPintarD()});
 document.addEventListener('click',e=>{const x=e.target.closest('[data-cux]');if(x){const R=cuLS('-rup',{x:[]});R.x=(R.x||[]).filter(c=>c.id!==x.dataset.cux);cuSV('-rup',R);cuPintarD();return}
   const a=e.target.closest('[data-scexp]');if(a){const r=SC.view[+a.dataset.scexp];if(!r)return;cuAddX({o:r.obj.slice(0,200),e:r.ent,t:r.fin,v:r.val,p:100,u:'',r:''});a.disabled=true;a.textContent='✓ Agregado a “¿Cumplo el pliego?”';ph('cumplo_desde_secop')}});
 const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info','manual','secop','cumplo'];
@@ -3271,7 +3282,7 @@ const route=async()=>{const h=location.hash.slice(1);
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP',cumplo:'¿Cumplo el pliego?'};
-const APPV='1.19.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.20.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};
