@@ -358,8 +358,8 @@ async function avEnviar(env, para, asunto, html) {
   if (!r.ok) console.error('brevo', r.status, (await r.text()).slice(0, 300));
   return r.ok;
 }
-function avMarco(cuerpo, baja) {
-  return '<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;color:#1f2937"><div style="background:#0F4761;color:#fff;padding:14px 18px;border-radius:12px 12px 0 0;font-size:18px;font-weight:bold">SIS*P*SEC · Procesos abiertos</div><div style="border:1px solid #e5e7eb;border-top:0;padding:18px;border-radius:0 0 12px 12px">' + cuerpo +
+function avMarco(cuerpo, baja, tit) {
+  return '<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;color:#1f2937"><div style="background:#0F4761;color:#fff;padding:14px 18px;border-radius:12px 12px 0 0;font-size:18px;font-weight:bold">SIS*P*SEC · ' + (tit || 'Procesos abiertos') + '</div><div style="border:1px solid #e5e7eb;border-top:0;padding:18px;border-radius:0 0 12px 12px">' + cuerpo +
     '<p style="font-size:12px;color:#6b7280;margin-top:22px">Datos abiertos de SECOP II (datos.gov.co); pueden llegar con días de atraso. Verifique siempre el proceso en el SECOP antes de ofertar.' + (baja ? ' <a href="' + baja + '">Dejar de recibir estos avisos</a>.' : '') + '</p></div></div>';
 }
 function avOrigen(env) { return (env.WORKER_URL || 'https://sispsec-asesor.consultoresyproyectosintegral.workers.dev').replace(/\/+$/, ''); }
@@ -444,6 +444,210 @@ async function avDiario(env) {
   console.log('avisos enviados', enviados);
 }
 
+/* ---------- seguimiento de procesos marcados (plan Pro) ----------
+   "sg:<id de licencia>" guarda los procesos que el oferente sigue: número, enlace, cronograma y documentos pendientes (nunca el RUP).
+   Cada hora (Cron "17 * * * *") se revisan unos pocos en datos.gov.co: estado, fecha de cierre, presupuesto y documentos nuevos
+   (adendas, respuestas, informes). Las adendas las resume Claude (cuenta en el tope mensual de lecturas de pliego).
+   A las 7 a. m. (Cron "0 12 * * *") se envía el correo del día y, los lunes, el resumen de la semana, al correo confirmado en los avisos.
+   GET /cal/<token>.ics publica el calendario que se actualiza solo. */
+const SG_PROC = AV_API, SG_MAX = 20, SG_LOTE = 8, SG_HORAS = 6;
+const SG_DS = { 2025: 'h4m3-b4e2', 2026: 'dmgg-8hin' };
+const sgTxt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').slice(0, n).trim();
+const sgFecha = v => /^\d{4}-\d\d-\d\d$/.test(v || '') ? v : '';
+const sgHora = v => /^\d\d:\d\d$/.test(v || '') ? v : '';
+function sgTipo(nom) {
+  const n = String(nom || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/ADENDA|MODIFICACION|PRORROGA|CRONOGRAMA/.test(n)) return 'ad';
+  if (/SUSPEN|REVOCA|CANCELA|DESIERT|TERMINACION ANTICIPADA/.test(n)) return 'su';
+  if (/ADJUDICA|ACEPTACION DE (LA )?OFERTA/.test(n)) return 'aj';
+  if (/INFORME.*EVALUA|EVALUACION|VERIFICACION/.test(n)) return 'ev';
+  if (/RESPUESTA|OBSERVACION|ACLARACION/.test(n)) return 'ob';
+  return '';
+}
+const SG_TN = { ad: '📝 Adenda o modificación', su: '⛔ Suspensión o cancelación', aj: '🏁 Adjudicación', ev: '📊 Informe de evaluación', ob: '💬 Respuesta a observaciones', ci: '📅 Cambio de la fecha de cierre', es: '🔄 Cambio de estado', pr: '💲 Cambio del presupuesto' };
+async function sgDatasets(env) {
+  const y = +hoy().slice(0, 4), ids = [];
+  for (const yy of [y, y - 1]) {
+    let id = env.ASESOR_KV ? await env.ASESOR_KV.get('sgds|' + yy) : null;
+    if (id === null) {
+      id = SG_DS[yy] || '';
+      if (!id) { try { const r = await fetch('https://www.datos.gov.co/api/catalog/v1?only=datasets&limit=10&q=' + encodeURIComponent('SECOP II Archivos Descarga ' + yy)); const j = await r.json(); const f = (j.results || []).find(x => /SECOP II - Archivos Descarga/i.test(x.resource.name) && x.resource.name.includes(String(yy))); id = f ? f.resource.id : ''; } catch (e) {} }
+      if (env.ASESOR_KV) await env.ASESOR_KV.put('sgds|' + yy, id, { expirationTtl: id ? 2592000 : 86400 });
+    }
+    if (id) ids.push(id);
+  }
+  return ids;
+}
+async function sgQ(url) { try { const r = await fetch(url, { headers: { Accept: 'application/json' } }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
+/* Ubica el proceso en SECOP II: por el enlace (noticeUID) o por el número del proceso */
+async function sgUbicar(p) {
+  const sel = 'id_del_portafolio,referencia_del_proceso,entidad,nombre_del_procedimiento,urlproceso';
+  const ntc = (/CO1\.NTC\.\d+/.exec(p.url || '') || [])[0], bd = (/CO1\.BDOS\.\d+/.exec(p.url || '') || [])[0];
+  if (bd) return { bd };
+  if (ntc) { const j = await sgQ(SG_PROC + '?' + new URLSearchParams({ '$select': sel, '$limit': '1', '$where': "urlproceso.url like '%" + ntc + "%'" })); if (j && j[0]) return { bd: j[0].id_del_portafolio, url: j[0].urlproceso && j[0].urlproceso.url }; }
+  if (p.num && p.num.length >= 4) {
+    const j = await sgQ(SG_PROC + '?' + new URLSearchParams({ '$select': sel, '$limit': '5', '$order': 'fecha_de_publicacion_del DESC', '$where': 'upper(referencia_del_proceso) like ' + avQ(p.num.toUpperCase().replace(/[%_]/g, '') + '%') }));
+    if (j && j.length) { const e = (p.ent || '').toUpperCase(), bds = new Set(j.map(x => x.id_del_portafolio)), hit = j.find(x => e && String(x.entidad || '').toUpperCase().includes(e.slice(0, 12))) || (bds.size === 1 ? j[0] : null); if (hit) return { bd: hit.id_del_portafolio, url: hit.urlproceso && hit.urlproceso.url }; }
+  }
+  return null;
+}
+/* Revisa un proceso: devuelve los cambios nuevos */
+async function sgRevisar(env, p) {
+  if (!p.bd) { const u = await sgUbicar(p); p.s = p.s || {}; p.s.r = avLocal(new Date()); if (!u) { p.s.nf = 1; return []; } p.bd = u.bd; if (u.url && !p.url) p.url = u.url; delete p.s.nf; }
+  const s = p.s = p.s || {}, ch = [], ahora = avLocal(new Date()), prim = !s.ok;
+  const j = await sgQ(SG_PROC + '?' + new URLSearchParams({ '$select': 'fecha_de_recepcion_de,estado_del_procedimiento,estado_de_apertura_del_proceso,precio_base,adjudicado,nombre_del_proveedor,fecha_de_publicacion_del', '$limit': '1', '$order': 'fecha_de_publicacion_del DESC', id_del_portafolio: p.bd }));
+  if (j && j[0]) {
+    const r = j[0], cie = String(r.fecha_de_recepcion_de || '').slice(0, 16), es = [r.estado_del_procedimiento, r.estado_de_apertura_del_proceso].filter(Boolean).join(' · '), pr = Math.round(+r.precio_base || 0);
+    if (!prim) {
+      if (cie && s.cie && cie !== s.cie) ch.push({ tp: 'ci', t: 'El cierre pasó del ' + sgDia(s.cie) + ' al ' + sgDia(cie) + '.', f: cie.slice(0, 10), h: cie.slice(11, 16) });
+      if (es && s.es && es !== s.es) ch.push({ tp: 'es', t: 'El estado pasó de “' + s.es + '” a “' + es + '”' + (r.adjudicado === 'Si' && r.nombre_del_proveedor ? '. Adjudicado a ' + r.nombre_del_proveedor : '') + '.' });
+      if (pr && s.pr && pr !== s.pr) ch.push({ tp: 'pr', t: 'El presupuesto pasó de $' + s.pr.toLocaleString('es-CO') + ' a $' + pr.toLocaleString('es-CO') + '.' });
+    }
+    if (cie) s.cie = cie; if (es) s.es = es; if (pr) s.pr = pr;
+  }
+  const dsl = await sgDatasets(env), docs = s.doc || [];
+  for (const ds of dsl) {
+    const d = await sgQ('https://www.datos.gov.co/resource/' + ds + '.json?' + new URLSearchParams({ '$select': 'id_documento,nombre_archivo,fecha_carga,url_descarga_documento', '$limit': '200', '$order': 'fecha_carga DESC', proceso: p.bd }));
+    (d || []).forEach(x => { const id = String(x.id_documento || ''); if (!id || docs.includes(id)) return; docs.push(id); const tp = sgTipo(x.nombre_archivo); if (!tp) return;
+      ch.push({ tp, t: sgTxt(x.nombre_archivo, 140), d: String(x.fecha_carga || '').slice(0, 10), doc: id, u: x.url_descarga_documento && x.url_descarga_documento.url || '', v: prim ? 1 : 0 }); });
+  }
+  s.doc = docs.slice(-400); s.ok = 1; s.r = ahora;
+  ch.forEach(c => { c.id = (c.doc || c.tp + '-' + ahora).slice(0, 40); c.n = ahora; });
+  p.ch = (p.ch || []).concat(ch).slice(-25);
+  return ch;
+}
+const sgDia = v => { const m = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d:\d\d))?/.exec(v || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] + (m[4] && m[4] !== '00:00' ? ' ' + m[4] : '') : v; };
+/* Resumen de una adenda con Claude: lee el PDF desde el enlace del SECOP */
+const ESQ_ADENDA = { type: 'object', additionalProperties: false, required: ['resumen', 'fechas', 'otros'], properties: {
+  resumen: { type: 'string' }, otros: { type: 'array', items: { type: 'string' } },
+  fechas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['hito', 'fecha', 'hora'], properties: { hito: { type: 'string' }, fecha: { type: 'string' }, hora: { type: 'string' } } } } } };
+const SIS_ADENDA = 'Usted lee adendas de procesos de contratación estatal en Colombia para un oferente. Responda en español, en frases cortas y claras. resumen: qué cambia la adenda, en máximo tres frases. fechas: cada fecha del cronograma que la adenda fija o modifica, con el nombre del hito (por ejemplo "Cierre", "Publicación del informe de evaluación"), la fecha en formato AAAA-MM-DD y la hora en HH:MM de 24 horas o "" si no la dice. otros: los demás cambios concretos (requisitos, presupuesto, plazo, formatos), uno por elemento, máximo seis. No invente nada que no esté en el documento; si no es una adenda o no se puede leer, dígalo en resumen y deje las listas vacías.';
+async function sgResumir(env, lic, c) {
+  if (!c.u || !/^https:\/\/(community|www)\.secop\.gov\.co\//.test(c.u)) return { ok: false, error: 'sinpdf' };
+  const tope = +(env.LIMITE_PLIEGOS || 30), clave = 'pliego|' + lic, usados = await leer(env, clave, true);
+  if (usados >= tope) return { ok: false, error: 'tope', tope };
+  const pide = src => llamarClaude(env, [{ type: 'document', source: src }, { type: 'text', text: 'Documento: ' + c.t + '. Resuma la adenda.' }], SIS_ADENDA, ESQ_ADENDA, 1500, env.MODELO_PLIEGO || 'claude-sonnet-5-6', 'low');
+  let r = await pide({ type: 'url', url: c.u });
+  if (!r.ok && r.error !== 'config') {   // si Claude no pudo traer el enlace, se descarga aquí (solo PDF pequeños)
+    try { const x = await fetch(c.u, { headers: { Accept: 'application/pdf,*/*' } }); const ab = x.ok && await x.arrayBuffer();
+      if (ab && ab.byteLength > 800 && ab.byteLength < 4e6 && new Uint8Array(ab, 0, 4).join() === '37,80,68,70') { let b = ''; const u8 = new Uint8Array(ab); for (let i = 0; i < u8.length; i += 32768) b += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); r = await pide({ type: 'base64', media_type: 'application/pdf', data: btoa(b) }); }
+      else r = { ok: false, error: 'sinpdf' }; } catch (e) { r = { ok: false, error: 'sinpdf' }; }
+  }
+  if (!r.ok) return r;
+  await sumar(env, clave, true);
+  const j = r.json; c.res = { r: sgTxt(j.resumen, 600), f: (j.fechas || []).slice(0, 12).map(f => ({ n: sgTxt(f.hito, 80), f: sgFecha(f.fecha), h: sgHora(f.hora) })).filter(f => f.f), o: (j.otros || []).slice(0, 6).map(o => sgTxt(o, 240)) };
+  return { ok: true };
+}
+function sgLimpiar(list, prev) {
+  const P = new Map((prev || []).map(p => [p.id, p]));
+  return (Array.isArray(list) ? list : []).slice(0, SG_MAX).map(x => {
+    const id = sgTxt(x.id, 24).replace(/[^\w-]/g, ''); if (!id) return null; const o = P.get(id) || {};
+    const url = /^https:\/\/(community|www)\.secop\.gov\.co\//.test(x.url || '') ? sgTxt(x.url, 300) : '';
+    const n = { id, nm: sgTxt(x.nm, 140), num: sgTxt(x.num, 60), ent: sgTxt(x.ent, 120), url, est: sgTxt(x.est, 8), dp: Math.max(0, Math.min(99, +x.dp || 0)),
+      hit: (Array.isArray(x.hit) ? x.hit : []).slice(0, 30).map(h => ({ n: sgTxt(h.n, 80), f: sgFecha(h.f), h: sgHora(h.h), ok: !!h.ok })).filter(h => h.n && h.f) };
+    if (o.url === n.url && o.num === n.num) { n.bd = o.bd; n.s = o.s; n.ch = o.ch; } else n.ch = [];
+    return n;
+  }).filter(Boolean);
+}
+async function sgLic(body, env) {
+  const lic = await licencia(body.code);
+  if (!lic) return [null, 'licencia']; if (lic.vencida) return [null, 'vencida']; if (await revocada(env, lic)) return [null, 'licencia'];
+  if (!(lic.p && lic.p.pl === 'p')) return [null, 'pro']; if (!env.ASESOR_KV) return [null, 'kv'];
+  return [lic, null];
+}
+function sgSalida(rec, env) {
+  return { ok: true, cal: avOrigen(env) + '/cal/' + rec.t + '.ics', procs: rec.procs.map(p => ({ id: p.id, ub: !!p.bd, nf: !!(p.s && p.s.nf), r: p.s && p.s.r || '', cie: p.s && p.s.cie || '', es: p.s && p.s.es || '', url: p.url || '', ch: (p.ch || []).slice(-25) })) };
+}
+async function sgSync(body, env) {
+  const [lic, err] = await sgLic(body, env); if (err) return { ok: false, error: err };
+  const k = 'sg:' + lic.id, prev = JSON.parse(await env.ASESOR_KV.get(k) || 'null');
+  if (body.quitar) { if (prev) { await env.ASESOR_KV.delete(k); await env.ASESOR_KV.delete('sgt:' + prev.t); } return { ok: true, activo: false }; }
+  const rec = prev || { t: avTok(), c: avLocal(new Date()) };
+  if (body.procs) rec.procs = sgLimpiar(body.procs, prev && prev.procs); rec.procs = rec.procs || []; if ('mail' in body) rec.m = !!body.mail; rec.x = lic.p.x || ''; rec.u = avLocal(new Date());
+  let n = 0; for (const p of rec.procs) if (!(p.s && p.s.ok) && !(p.s && p.s.nf && p.s.r > avLocal(new Date(Date.now() - 36e5))) && n < 3) { n++; await sgRevisar(env, p); }   // los nuevos se revisan de una vez
+  if (!prev) await env.ASESOR_KV.put('sgt:' + rec.t, lic.id);
+  await env.ASESOR_KV.put(k, JSON.stringify(rec));
+  return sgSalida(rec, env);
+}
+async function sgEstado(body, env) {
+  const [lic, err] = await sgLic(body, env); if (err) return { ok: false, error: err };
+  const rec = JSON.parse(await env.ASESOR_KV.get('sg:' + lic.id) || 'null'); if (!rec) return { ok: true, activo: false, procs: [] };
+  return sgSalida(rec, env);
+}
+async function sgAdenda(body, env) {
+  const [lic, err] = await sgLic(body, env); if (err) return { ok: false, error: err };
+  const k = 'sg:' + lic.id, rec = JSON.parse(await env.ASESOR_KV.get(k) || 'null'); if (!rec) return { ok: false, error: 'nada' };
+  const p = rec.procs.find(x => x.id === body.pid), c = p && (p.ch || []).find(x => x.id === body.cid); if (!c) return { ok: false, error: 'nada' };
+  if (!c.res) { const r = await sgResumir(env, lic.id, c); if (!r.ok) return r; await env.ASESOR_KV.put(k, JSON.stringify(rec)); }
+  return { ok: true, res: c.res };
+}
+/* Calendario suscrito: se actualiza solo cuando cambian las fechas */
+async function sgCal(t, env) {
+  t = String(t || '').replace(/[^\w-]/g, '').slice(0, 40); const id = t && env.ASESOR_KV && await env.ASESOR_KV.get('sgt:' + t);
+  const rec = id && JSON.parse(await env.ASESOR_KV.get('sg:' + id) || 'null');
+  if (!rec) return new Response('No encontrado', { status: 404 });
+  const E = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n'), D8 = f => f.replace(/-/g, ''), fold = l => { let o = ''; while (l.length > 72) { o += l.slice(0, 72) + '\r\n '; l = l.slice(72); } return o + l; };
+  const sig = f => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+  const st = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SISPSEC//Seguimiento//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:SIS*P*SEC · Mis procesos', 'X-PUBLISHED-TTL:PT6H', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H'];
+  rec.procs.filter(p => ['prep', 'pres', 'eval', ''].includes(p.est)).forEach(p => {
+    const nm = p.num || p.nm || 'Proceso', cieS = p.s && p.s.cie && (p.ch || []).some(c => c.tp === 'ci') && p.s.cie.slice(0, 10);
+    p.hit.forEach((h, i) => { if (h.ok) return;
+      let f = h.f, hh = h.h; if (cieS && /cierre|presentaci[oó]n de (las )?ofertas/i.test(h.n) && cieS !== f) { f = cieS; hh = p.s.cie.slice(11, 16); }
+      L.push('BEGIN:VEVENT', 'UID:sg-' + p.id + '-' + i + '@sispsec', 'DTSTAMP:' + st);
+      if (hh && hh !== '00:00') { const [H, M] = hh.split(':'); L.push('DTSTART;TZID=America/Bogota:' + D8(f) + 'T' + H + M + '00', 'DURATION:PT1H'); } else L.push('DTSTART;VALUE=DATE:' + D8(f), 'DTEND;VALUE=DATE:' + D8(sig(f)));
+      L.push('SUMMARY:' + E(h.n + ' · ' + nm), 'DESCRIPTION:' + E((p.nm || '') + (p.ent ? '\n' + p.ent : '') + (p.url ? '\n' + p.url : '')), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + E(h.n), 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
+    });
+  });
+  L.push('END:VCALENDAR');
+  return new Response(L.map(fold).join('\r\n') + '\r\n', { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-cache' } });
+}
+/* Cada hora: revisa por turnos los procesos que llevan más de SG_HORAS sin revisar */
+async function sgLote(env) {
+  if (!env.ASESOR_KV) return; const lim = avLocal(new Date(Date.now() - SG_HORAS * 36e5)); let hechos = 0, ia = 0, cursor;
+  do {
+    const l = await env.ASESOR_KV.list({ prefix: 'sg:', cursor }); cursor = l.list_complete ? null : l.cursor;
+    for (const it of l.keys) {
+      if (hechos >= SG_LOTE) return;
+      const rec = JSON.parse(await env.ASESOR_KV.get(it.name) || 'null'); if (!rec) continue;
+      if (rec.x && rec.x < hoy()) { await env.ASESOR_KV.delete(it.name); await env.ASESOR_KV.delete('sgt:' + rec.t); continue; }
+      let cambio = false;
+      for (const p of rec.procs) {
+        if (hechos >= SG_LOTE) break;
+        if (!['prep', 'pres', 'eval', ''].includes(p.est) || (p.s && p.s.r > lim)) continue;
+        hechos++; cambio = true; const ch = await sgRevisar(env, p);
+        for (const c of ch) if (c.tp === 'ad' && !c.v && !c.res && ia < 1) { ia++; await sgResumir(env, it.name.slice(3), c); }
+      }
+      if (cambio) await env.ASESOR_KV.put(it.name, JSON.stringify(rec));
+    }
+  } while (cursor);
+}
+/* 7 a. m.: correo del día (y resumen semanal los lunes) a quien tiene el correo confirmado */
+async function sgCorreos(env) {
+  if (!env.ASESOR_KV || !env.BREVO_API_KEY) return;
+  const H = hoy(), man = new Date(Date.parse(H + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10), lunes = new Date(H + 'T12:00:00Z').getUTCDay() === 1;
+  const fin = new Date(Date.parse(H + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10); let cursor, n = 0;
+  do {
+    const l = await env.ASESOR_KV.list({ prefix: 'sg:', cursor }); cursor = l.list_complete ? null : l.cursor;
+    for (const it of l.keys) {
+      const rec = JSON.parse(await env.ASESOR_KV.get(it.name) || 'null'); if (!rec || rec.e === H || rec.m === false) continue;
+      const av = JSON.parse(await env.ASESOR_KV.get('av:' + it.name.slice(3)) || 'null'); if (!av || !av.ok || !av.correo) continue;
+      const bl = []; let hay = false;
+      rec.procs.filter(p => ['prep', 'pres', 'eval', ''].includes(p.est)).forEach(p => {
+        const nm = avEsc(p.num || p.nm || 'Proceso'), lin = [];
+        (p.ch || []).filter(c => !c.e && !c.v).forEach(c => { c.e = 1; lin.push('<li><b>' + (SG_TN[c.tp] || 'Novedad') + ':</b> ' + avEsc(c.t) + (c.res ? '<br><span style="color:#374151">' + avEsc(c.res.r) + '</span>' : '') + (c.u ? ' <a href="' + avEsc(c.u) + '">Ver documento</a>' : '') + '</li>'); });
+        const ver = lunes ? p.hit.filter(h => !h.ok && h.f >= H && h.f <= fin) : p.hit.filter(h => !h.ok && (h.f === H || h.f === man));
+        ver.sort((a, b) => (a.f + a.h).localeCompare(b.f + b.h)).forEach(h => lin.push('<li>' + (h.f === H ? '<b style="color:#c2261d">Hoy</b>' : h.f === man ? '<b>Mañana</b>' : sgDia(h.f)) + (h.h ? ' ' + h.h : '') + ': ' + avEsc(h.n) + '</li>'));
+        const ci = p.hit.find(h => !h.ok && /cierre/i.test(h.n) && h.f >= H && h.f <= man); if (ci && p.dp) lin.push('<li>⚠️ Le faltan <b>' + p.dp + '</b> documento(s) de la oferta.</li>');
+        if (lin.length) { hay = true; bl.push('<h3 style="margin:18px 0 6px;color:#0F4761">' + nm + '</h3>' + (p.nm && p.num ? '<div style="font-size:13px;color:#4b5563">' + avEsc(p.nm) + '</div>' : '') + '<ul style="padding-left:18px;margin:6px 0">' + lin.join('') + '</ul>' + (p.url ? '<a href="' + avEsc(p.url) + '" style="font-size:13px;color:#0F4761;font-weight:bold">Abrir en el SECOP ›</a>' : '')); }
+      });
+      if (!hay) continue;
+      const ok = await avEnviar(env, av.correo, (lunes ? 'Su semana en los procesos' : 'Sus procesos hoy') + ' · SIS*P*SEC', avMarco('<p>' + (lunes ? 'Esto es lo que viene esta semana en los procesos que sigue:' : 'Esto es lo que debe atender hoy y mañana en los procesos que sigue:') + '</p>' + bl.join('') + '<p style="margin-top:18px"><a href="https://sispsec.pages.dev/oferentes/#procesos" style="background:#0F4761;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir Mis procesos</a></p>', avOrigen(env) + '/avisos/baja?t=' + av.t, 'Mis procesos'));
+      if (ok) { rec.e = H; n++; } await env.ASESOR_KV.put(it.name, JSON.stringify(rec));
+    }
+  } while (cursor);
+  console.log('seguimiento correos', n);
+}
+
 
 /* ---------- Leer pliego: extrae los requisitos habilitantes ---------- */
 const NUM = { type: ['number', 'null'] };
@@ -501,16 +705,18 @@ export default {
     const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '');
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, correo: !!(env.BREVO_API_KEY && env.CORREO_REMITENTE), pliego: true, v: 5 });
+    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, correo: !!(env.BREVO_API_KEY && env.CORREO_REMITENTE), pliego: true, seguimiento: true, v: 6 });
+    if (req.method === 'GET' && ruta === '/seg/pdf') { const id = String(new URL(req.url).searchParams.get('id') || '').replace(/\D/g, '').slice(0, 12); try { const x = await fetch('https://community.secop.gov.co/Public/Archive/RetrieveFile/Index?DocumentId=' + id + '&InCommunity=False&InPaymentGateway=False&DocUniqueIdentifier='); const b = new Uint8Array(await x.arrayBuffer()); return json({ s: x.status, n: b.length, pdf: b[0] === 37 && b[1] === 80 }); } catch (e) { return json({ error: String(e).slice(0, 100) }); } }
+    if (req.method === 'GET' && /^\/cal\/[\w-]+\.ics$/.test(ruta)) return sgCal(ruta.slice(5, -4), env);
     if (req.method === 'GET' && (ruta === '/avisos/confirmar' || ruta === '/avisos/baja')) return avEnlace(ruta, new URL(req.url).searchParams.get('t'), env);
-    const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave', '/avisos/correo', '/avisos/estado', '/pliego/leer'];
+    const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave', '/avisos/correo', '/avisos/estado', '/pliego/leer', '/seg/sync', '/seg/estado', '/seg/adenda'];
     if (!permitido && ruta !== '/manual-clave') return json({ ok: false, error: 'origen' }, 403);
     if (req.method !== 'POST' || !rutas.includes(ruta)) return json({ ok: false, error: 'ruta' }, 404);
     let body = {};
     try { body = await req.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400); }
     const ip = (req.headers.get('CF-Connecting-IP') || '').replace(/[^\w.:]/g, '').slice(0, 64);
-    try { return json(ruta === '/redactar' ? await redactar(body, env, ip) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : ruta === '/avisos/correo' ? await avGuardar(body, env) : ruta === '/avisos/estado' ? await avEstado(body, env) : ruta === '/pliego/leer' ? await leerPliego(body, env) : await asesorar(body, env, ip)); }
+    try { return json(ruta === '/redactar' ? await redactar(body, env, ip) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : ruta === '/avisos/correo' ? await avGuardar(body, env) : ruta === '/avisos/estado' ? await avEstado(body, env) : ruta === '/pliego/leer' ? await leerPliego(body, env) : ruta === '/seg/sync' ? await sgSync(body, env) : ruta === '/seg/estado' ? await sgEstado(body, env) : ruta === '/seg/adenda' ? await sgAdenda(body, env) : await asesorar(body, env, ip)); }
     catch (e) { console.error(e && e.stack || e); return json({ ok: false, error: 'interno' }, 500); }
   },
-  async scheduled(evento, env, ctx) { ctx.waitUntil(avDiario(env)); }
+  async scheduled(evento, env, ctx) { ctx.waitUntil(evento.cron === '0 12 * * *' ? avDiario(env).then(() => sgCorreos(env)) : sgLote(env)); }
 };

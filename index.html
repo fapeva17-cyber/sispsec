@@ -47,6 +47,15 @@ h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01
 .top .owl{width:42px}
 .inst{min-height:40px;padding:6px 14px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;font-size:14px}
 .inst[hidden]{display:none}
+.sgl{list-style:none;padding:0;margin:8px 0}.sgl>li{border:1px solid #E3E8EE;border-radius:14px;padding:10px 12px;margin:8px 0}.sgl>li.nu{border-color:#F2B45A;background:#FFF8EB}.sgl small{color:#5b6472;font-weight:400}.sgl .btns{margin-top:8px}
+.sgres{background:#F1F6FA;border-radius:12px;padding:10px 12px;margin-top:8px}.sgres p{margin:0 0 6px}.sgres ul{margin:0 0 6px;padding-left:18px}
+.sg-warn{background:#FFF4E5;border-radius:12px;padding:10px 12px;margin:8px 0}.sg-warn .btns{margin-top:8px}
+.sgb{display:inline-block;background:#FDE7C7;color:#7a4300;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.sgo summary{cursor:pointer;font-weight:600;padding:6px 0}.sg-mm{margin-top:8px}
+.sghoy{margin-bottom:16px}.sghoy .phd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.sghoy .phd h2{margin:0}.sghoy .sc-modo{margin:0}
+.hoyl{list-style:none;padding:0;margin:8px 0 0}.hoyl>li{padding:10px 0;border-top:1px solid #E3E8EE}.hoyl>li:first-child{border-top:0}.hoyl>li>a{font-weight:700;color:inherit;text-decoration:none}.hoyl ul{margin:4px 0 0;padding-left:18px}.hoyl ul li{margin:3px 0}
+.inst-b ol{margin:0;padding-left:20px}.inst-b li{margin:6px 0}
+
 .owl{flex:none;width:clamp(64px,10vw,92px);height:auto;aspect-ratio:100/112;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 .seal .owl{width:84px;float:right;margin:0 0 8px 12px}
 nav.side{display:none}
@@ -1189,7 +1198,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía</a>
     <a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información</a>
   </nav>
-  <div class="tools"><button class="pill2" type="button" id="letra" title="Tamaño de la letra" aria-label="Cambiar el tamaño de la letra">A+</button><button class="inst" type="button" id="inst" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Instalar</button></div>
+  <div class="tools"><button class="pill2" type="button" id="letra" title="Tamaño de la letra" aria-label="Cambiar el tamaño de la letra">A+</button><button class="inst" type="button" id="inst"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Instalar</button></div>
 </header>
 <nav class="tabs" aria-label="Menú principal">
   <a href="#inicio"><span class="pi em" aria-hidden="true">🏠</span>Inicio</a>
@@ -1199,6 +1208,7 @@ h2[tabindex="-1"]:focus{outline:none}
   <a href="#supervision"><span class="pi em" aria-hidden="true">📁</span>Contratos</a>
   <button type="button" id="t-mas" aria-haspopup="dialog"><span class="pi em" aria-hidden="true">🧰</span>Más</button>
 </nav>
+<dialog id="inst-dlg" class="askd" aria-labelledby="inst-t"><div class="in"><h2 id="inst-t" style="font-size:20px;margin:0 0 8px">Instalar la app</h2><div id="inst-b" class="inst-b"></div><div class="btns"><button class="btn" type="button" id="inst-x">Entendido</button><a class="btn ghost" href="#info" id="inst-mas">Ver todos los pasos</a></div></div></dialog>
 <dialog id="ask-dlg" class="askd" aria-labelledby="ask-m"><div class="in"><svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg><p id="ask-m"></p><div class="btns"><button type="button" class="btn ghost" id="ask-no">Cancelar</button><button type="button" class="btn" id="ask-ok">Aceptar</button></div></div></dialog>
 <dialog id="mas-dlg" aria-label="Más secciones"><div class="in">
   <h2>Más herramientas</h2>
@@ -1245,6 +1255,7 @@ h2[tabindex="-1"]:focus{outline:none}
   </div>
   <a class="i-av" id="i-av" href="#secop" hidden></a>
   <div class="kpis" id="i-kpi"></div>
+  <div class="panel only-ofe sghoy" id="i-hoy" hidden><div class="phd"><h2>Qué hacer en sus procesos</h2><div class="sc-modo" role="tablist" aria-label="Periodo"><button type="button" role="tab" data-sgh="d" aria-selected="true">Hoy y mañana</button><button type="button" role="tab" data-sgh="s" aria-selected="false">Esta semana</button></div></div><ul class="hoyl" id="i-hoyl"></ul></div>
   <div class="igrid">
     <div class="panel"><h2>Atención ahora</h2><ul class="alerts" id="i-alerts"></ul><div class="btns"><a class="btn ghost sm only-ofe" href="#procesos">Ver mis procesos</a><a class="btn ghost sm" href="#supervision">Ver mis contratos</a></div></div>
     <div class="panel qpanel"><h2>Accesos rápidos</h2>
@@ -1544,6 +1555,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <div class="btns"><button class="btn ghost sm" type="button" id="p-ics" data-pro>Enviar fechas al calendario</button></div>
       <p class="note" id="p-icsmsg"></p>
     </div>
+    <div class="panel" id="p-seg" hidden></div>
     <div id="p-list"></div>
   </div>
   <div id="p-fic" class="pwrap" hidden></div>
@@ -1956,6 +1968,12 @@ h2[tabindex="-1"]:focus{outline:none}
         <p class="note" style="margin-top:0" id="pf-app"></p>
         <div class="btns" style="margin:0 0 12px"><a class="btn ghost sm" href="/supervision/#inicio">🛡️ Abrir SIS*P*SEC Supervisión</a><a class="btn ghost sm" href="/oferentes/#inicio">💼 Abrir SIS*P*SEC Oferentes</a></div>
         <p class="note" style="margin-top:0">Abra la que necesita e instálela desde el menú del navegador (“Instalar app” o “Agregar a la pantalla de inicio”). Puede tener las dos en el mismo equipo: comparten sus datos y su licencia.</p>
+        <details class="norma inst-g" id="instalar"><summary>Cómo instalar la app en el celular o el computador</summary><div class="fine">
+          <p><b>Android (Chrome).</b> Abra <b>sispsec.pages.dev/oferentes/</b> (o <b>/supervision/</b>). Toque los tres puntos <b>⋮</b> arriba a la derecha y luego <b>Instalar app</b> o <b>Agregar a la pantalla principal</b> › <b>Instalar</b>. El ícono queda con sus otras apps.</p>
+          <p><b>iPhone o iPad.</b> Debe ser en <b>Safari</b> (en Chrome del iPhone no aparece la opción). Abra la dirección, toque <b>Compartir</b> (el cuadro con la flecha hacia arriba), baje y toque <b>Agregar a inicio</b> › <b>Agregar</b>.</p>
+          <p><b>Computador (Chrome o Edge).</b> Abra la dirección y haga clic en el ícono de instalar que aparece a la derecha de la barra de direcciones (una pantalla con una flecha), o en <b>⋮</b> › <b>Transmitir, guardar y compartir</b> › <b>Instalar página como app</b>. En Mac con Safari: <b>Archivo</b> › <b>Agregar al Dock</b>.</p>
+          <p>Si ya la instaló y no ve la opción, búsquela entre sus apps: se llama <b>SIS*P*SEC Oferentes</b> o <b>SIS*P*SEC Supervisión</b>.</p>
+        </div></details>
         <div class="seg" id="pf-seg" role="group" aria-label="Perfil de uso"><button type="button" data-v="ent" aria-pressed="true">Entidad o supervisor</button><button type="button" data-v="ofe" aria-pressed="false">Oferente o contratista</button></div>
       </div>
       <div class="panel" style="margin-top:16px">
@@ -2028,7 +2046,7 @@ h2[tabindex="-1"]:focus{outline:none}
           <p><b>3. Datos que se tratan en línea y para qué.</b> Solo cuando usted usa la Asesoría o pide redactar un escrito, se envían al servidor de SIS*P*SEC: el texto de su pregunta o de su caso, los datos del contrato o proceso que usted decida relacionar, los apartes de las fuentes consultadas, su código de licencia y un identificador aleatorio del equipo. Se usan para generar la respuesta y para controlar el número de consultas diarias. Al activar o liberar una licencia se envía el código de licencia. Los datos de pago los recibe directamente Wompi, no el titular.</p>
           <p><b>4. Encargados y transferencia internacional.</b> El servidor funciona en Cloudflare y las respuestas se generan con la inteligencia artificial de Anthropic (Claude). Ambos proveedores procesan la información en servidores fuera de Colombia, principalmente en Estados Unidos, bajo sus propias condiciones de seguridad y privacidad. Al usar la Asesoría usted autoriza esta transmisión. Las fuentes tipográficas de la app se cargan desde Google Fonts.</p>
           <p><b>4A. Medición de uso.</b> Para saber cómo se usa y mejorar la app se envían a PostHog (EE. UU.) datos estadísticos anónimos: pantallas que se abren, acciones como crear un contrato, generar un PDF o hacer una consulta, el tipo de equipo y navegador, el país y un identificador aleatorio. No se envían nombres, textos de contratos, procesos ni consultas, y no se graban sesiones.</p>
-          <p><b>5. Conservación.</b> El titular no guarda el contenido de las preguntas ni de las respuestas. Los contadores de consultas se borran automáticamente a los 2 días. Si activa los <b>avisos por correo</b> (plan Pro), se guardan su correo, sus búsquedas de procesos y, si elige recibir los procesos sugeridos, los códigos UNSPSC de su experiencia con su valor en SMMLV (no el resto de sus datos del RUP), solo para enviarle esos avisos, con el proveedor de envío Brevo; se borran cuando se da de baja (enlace en cada correo o botón en la app) o cuando vence su licencia. Al usar <b>Leer el pliego</b> (plan Pro), se envían al asesor solo las páginas del pliego con los requisitos; no se envían sus datos del RUP ni su experiencia, y el documento no se guarda. Los registros técnicos del servidor y los que conservan los proveedores se mantienen por los plazos limitados que fijan sus políticas.</p>
+          <p><b>5. Conservación.</b> El titular no guarda el contenido de las preguntas ni de las respuestas. Los contadores de consultas se borran automáticamente a los 2 días. Si activa los <b>avisos por correo</b> (plan Pro), se guardan su correo, sus búsquedas de procesos y, si elige recibir los procesos sugeridos, los códigos UNSPSC de su experiencia con su valor en SMMLV (no el resto de sus datos del RUP), solo para enviarle esos avisos, con el proveedor de envío Brevo; se borran cuando se da de baja (enlace en cada correo o botón en la app) o cuando vence su licencia. Al usar <b>Leer el pliego</b> (plan Pro), se envían al asesor solo las páginas del pliego con los requisitos; no se envían sus datos del RUP ni su experiencia, y el documento no se guarda. Si usa el <b>seguimiento de procesos</b> (plan Pro), se guardan el número, la entidad, el objeto, el enlace, el estado y el cronograma de sus procesos y cuántos documentos le faltan (nunca su RUP ni su experiencia), para revisarlos en el SECOP, resumir con IA las adendas que usted pida, enviarle el correo diario si lo activa y publicar su calendario privado; se borran cuando vence su licencia. Los registros técnicos del servidor y los que conservan los proveedores se mantienen por los plazos limitados que fijan sus políticas.</p>
           <p><b>6. Recomendación.</b> No incluya en sus consultas datos sensibles ni datos personales de terceros que no sean necesarios. Para la mayoría de las preguntas basta con describir la situación sin nombres ni números de identificación.</p>
           <p><b>7. Sus derechos.</b> Como titular de los datos puede conocerlos, actualizarlos, rectificarlos y suprimirlos; solicitar prueba de la autorización; ser informado sobre su uso; revocar la autorización; y presentar quejas ante la Superintendencia de Industria y Comercio.</p>
           <p><b>8. Cómo ejercerlos.</b> Escriba al correo <b>consultoresyproyectosintegral@gmail.com</b> o WhatsApp <b>311 593 4074</b>. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles, prorrogables en los términos de la Ley 1581 de 2012. Para borrar los datos guardados en su equipo, use la opción de borrar datos del sitio en su navegador o desinstale la app.</p>
@@ -2038,7 +2056,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.25.1</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.26.0</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -2538,7 +2556,7 @@ const dbSave=()=>{try{localStorage.setItem(KEY+'-db',JSON.stringify(DB))}catch(e
 /* procesos de selección del oferente */
 let PDB={list:[]};try{const d=JSON.parse(localStorage.getItem(KEY+'-proc')||'null');if(d&&Array.isArray(d.list))PDB=d}catch(e){}
 PDB.list.forEach(p=>{if(!Array.isArray(p.hit))p.hit=[];if(!Array.isArray(p.docs))p.docs=[]});
-const pSave=()=>{try{localStorage.setItem(KEY+'-proc',JSON.stringify(PDB))}catch(e){}};
+const pSave=()=>{try{localStorage.setItem(KEY+'-proc',JSON.stringify(PDB))}catch(e){}if(window.sgLater)window.sgLater()};
 let PF='';try{PF=localStorage.getItem(KEY+'-perfil')||''}catch(e){}
 const APPM=window.SPS_APP||'';if(APPM)PF=APPM==='ofe'?'ofe':'ent';
 const PMOD=[['lp','Licitación pública',5],['sa','Selección abreviada de menor cuantía',3],['si','Selección abreviada por subasta inversa',3],['cm','Concurso de méritos',3],['mc','Mínima cuantía',1],['ot','Régimen especial u otra modalidad',0]];
@@ -2900,7 +2918,7 @@ const pCtx=id=>{const p=PDB.list.find(x=>x.id===id);if(!p)return'';const md=PMOD
   L.push('Hoy: '+fmt(T));return L.join('. ')};
 const pNext=p=>{const T=today();let nx=null;p.hit.forEach(H=>{const d=fromISO(H.f);if(H.ok||d===null||d<T)return;if(!nx||d<nx.d||(d===nx.d&&(H.h||'')<(nx.h||'')))nx={d,n:H.n,h:H.h}});return nx};
 const pCard=p=>{const nx=pNext(p),N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,pc=N?Math.round(nd*100/N):0,T=today();
-  return'<a class="pcard" href="#procesos/'+encodeURIComponent(p.id)+'"><div class="pch"><b>'+esc(pNom(p))+'</b>'+stH(pEst(p))+'</div>'+
+  return'<a class="pcard" href="#procesos/'+encodeURIComponent(p.id)+'"><div class="pch"><b>'+esc(pNom(p))+'</b><span>'+sgBadge(p)+stH(pEst(p))+'</span></div>'+
     '<p>'+esc([p.ent,p.obj?String(p.obj).slice(0,140)+(String(p.obj).length>140?'…':''):''].filter(Boolean).join(' · ')||'Sin entidad ni objeto')+'</p>'+
     '<div class="pcf"><span class="nx">'+(nx?esc(nx.n)+' · '+(nx.d===T?'hoy':nx.d===T+1?'mañana':fmt(nx.d))+(nx.h?', '+hm(nx.h):''):pAct(p)?'Sin fechas pendientes':'Proceso cerrado')+'</span>'+(N?'<span>Documentos '+nd+' de '+N+'</span>':'')+'</div>'+
     (N&&p.est==='prep'?'<div class="pprog'+(nd===N?' ok':'')+'"><i style="width:'+pc+'%"></i></div>':'')+'</a>'};
@@ -2929,6 +2947,7 @@ const pFicha=p=>{const N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,ctr=p.ci
    '<div class="es-2"><div><label for="pf-est">Estado</label><select id="pf-est" data-pf="est">'+o(PEST,p.est)+'</select></div>'+
    '<div><label for="pf-url">Enlace en SECOP</label><input type="url" id="pf-url" data-pf="url" value="'+esc(p.url||'')+'" placeholder="Pegue aquí el enlace"></div></div>'+
    (url?'<div class="btns"><a class="btn ghost sm" href="'+esc(url)+'" target="_blank" rel="noopener">Abrir el proceso en SECOP</a></div>':'')+'</div>'+
+  '<div class="panel sgp" id="p-sg">'+sgFichaIn(p)+'</div>'+
   '<div class="panel"><h2>Cronograma</h2><p class="note" style="margin-top:0">Copie las fechas y horas del cronograma publicado en SECOP. La app le avisa en Inicio y puede enviarlas al calendario del celular. Marque cada etapa cuando se cumpla.</p>'+
    '<div class="phl">'+p.hit.map((H,i)=>pHitRow(p,H,i)).join('')+'</div><div class="btns"><button class="btn ghost sm" type="button" id="p-hadd">+ Otra fecha</button></div></div>'+
   '<div class="panel"><h2>Documentos de la oferta <span class="pcnt">'+nd+' de '+N+' listos</span></h2>'+(N?'<div class="pprog'+(nd===N?' ok':'')+'"><i style="width:'+(N?Math.round(nd*100/N):0)+'%"></i></div>':'')+
@@ -2940,12 +2959,12 @@ const pFicha=p=>{const N=p.docs.length,nd=p.docs.filter(d=>d.ok).length,ctr=p.ci
    (p.est==='adj'?(ctr?'<a class="btn ghost" href="#supervision/'+encodeURIComponent(ctr.id)+'">Ver el contrato</a>':'<button class="btn" type="button" id="p-ctr"><svg class="ico" aria-hidden="true"><use href="#i-filep"/></svg>Pasar a Mis contratos</button>'):'')+
    '</div><div class="btns" style="margin-top:24px"><button class="btn ghost sm" type="button" id="p-del">Eliminar proceso</button></div></div>'};
 const pRun=()=>{const p=pCur(),home=$('p-home'),fic=$('p-fic');
-  if(p){home.hidden=true;fic.hidden=false;fic.innerHTML=pFicha(p);return}
+  if(p){home.hidden=true;fic.hidden=false;fic.innerHTML=pFicha(p);setTimeout(()=>sgSeen(p),1500);return}
   PSEL=null;home.hidden=false;fic.hidden=true;fic.innerHTML='';
   $('p-lock').innerHTML=PRO?'':lockHTML('Procesos de selección','Lleve el control de los procesos en los que participa: cronograma con avisos, documentos de la oferta y paso a contrato si lo gana.');
   const A=alertsRun().filter(a=>PDB.list.some(p=>a[1].endsWith(' · '+pNom(p))));
   $('p-alerts').innerHTML=A.length?alertsHTML(A,2):'<li><span class="note" style="margin:0">'+(PDB.list.length?'No hay fechas en los próximos 45 días.':'Aún no hay procesos guardados.')+'</span></li>';
-  $('p-list').innerHTML=pList()};
+  $('p-list').innerHTML=pList();sgHome()};
 const pRender=()=>{const y=scrollY,a=document.activeElement,d=a&&a.dataset||{};
   const sel=a&&pf.contains(a)?(a.id?'#'+a.id:d.hf?'[data-h="'+d.h+'"][data-hf="'+d.hf+'"]':d.d!==undefined?'[data-d="'+d.d+'"]':''):'';
   pRun();scrollTo(0,y);if(sel){const n=pf.querySelector(sel);if(n)n.focus({preventScroll:true})}};
@@ -3001,6 +3020,84 @@ const iOfe=S=>{const T=today(),A=PDB.list.filter(pAct),ac=S.filter(a=>a[2]).leng
   const K=(cl,v,t,s,hr)=>'<a class="kpi '+cl+'" href="'+hr+'"><b'+(/\//.test(String(v))?' class="dt"':'')+'>'+v+'</b><span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+'</a>';
   $('i-kpi').innerHTML=K('bl',A.length,A.length===1?'Proceso activo':'Procesos activos',pl(PDB.list.length,'guardado','guardados'),'#procesos')+K(ac?'r':'v',ac,'Requieren acción',ac?'Documentos, cierres o pólizas':'Nada urgente','#procesos')+
     K('bl',nc?fmt(nc[0]):'—','Próximo cierre',nc?esc(nc[1])+(nc[2]?' · '+hm(nc[2]):''):'','#procesos')+K('bl',ej,ej===1?'Contrato en ejecución':'Contratos en ejecución',pl(DB.list.length,'guardado','guardados'),'#supervision')};
+/* ================= SEGUIMIENTO EN EL SECOP (Pro) =================
+   Se envían al servidor el número, la entidad, el objeto, el enlace, el estado y el cronograma de cada proceso (nunca el RUP).
+   El servidor los revisa en datos.gov.co, detecta adendas y cambios, manda el correo diario y publica el calendario. */
+const SGK=KEY+'-seg';
+let SG=(()=>{try{return JSON.parse(localStorage.getItem(SGK)||'null')||{}}catch(e){return{}}})();
+const sgSave=()=>{try{localStorage.setItem(SGK,JSON.stringify(SG))}catch(e){}};
+const SGN={ad:'📝 Adenda o modificación',su:'⛔ Suspensión o cancelación',aj:'🏁 Adjudicación',ev:'📊 Informe de evaluación',ob:'💬 Respuesta a observaciones',ci:'📅 Cambió el cierre',es:'🔄 Cambió el estado',pr:'💲 Cambió el presupuesto'};
+function sgP(p){return(SG.procs||{})[p.id]}
+function sgNew(p){const s=sgP(p),v=SG.vis||{};return((s&&s.ch)||[]).filter(c=>!c.v&&!v[c.id])}
+function sgPay(){return PDB.list.map(p=>({id:p.id,nm:String(p.obj||'').slice(0,140),num:p.num||'',ent:p.ent||'',url:p.url||'',est:p.est||'',dp:p.docs.filter(d=>!d.ok).length,hit:p.hit.filter(h=>h.f).map(h=>({n:h.n,f:h.f,h:h.h||'',ok:!!h.ok}))}))}
+let SGT=null,SGB=false;
+async function sgSync(force){if(!scPro()||!navigator.onLine||SGB||!PDB.list.length&&!SG.cal)return;const pay=JSON.stringify(sgPay());let hs=pay.length;for(let i=0;i<pay.length;i++)hs=(hs*31+pay.charCodeAt(i))|0;
+  if(!force&&hs===SG.h&&Date.now()-(SG.t||0)<20*6e4)return;SGB=true;
+  try{const body={procs:JSON.parse(pay)};if(SG.m!==undefined)body.mail=!!SG.m;const r=await avmPost('/seg/sync',body);
+    if(r&&r.ok){SG.cal=r.cal;SG.procs={};(r.procs||[]).forEach(x=>SG.procs[x.id]=x);SG.h=hs;SG.t=Date.now();sgSave();sgPaint()}}catch(e){}SGB=false}
+window.sgLater=()=>{clearTimeout(SGT);SGT=setTimeout(()=>sgSync(),4000)};
+const sgCuando=s=>{const d=new Date(s+'-05:00'),m=Math.round((Date.now()-d)/6e4);return isNaN(m)?'':m<2?'hace un momento':m<60?'hace '+m+' min':m<1440?'hace '+pl(Math.round(m/60),'hora','horas'):'el '+fmt(fromISO(s.slice(0,10)))};
+function sgItem(p,c){const nu=!c.v&&!(SG.vis||{})[c.id],R=(SG.res||{})[c.id]||c.res;
+  let o='<li class="'+(nu?'nu':'')+'"><b>'+(SGN[c.tp]||'Novedad')+'</b>'+(c.d?' <small>· publicado el '+fmt(fromISO(c.d))+'</small>':'')+'<div>'+esc(c.t)+'</div>';
+  if(c.u||(c.tp==='ad'&&!R))o+='<div class="btns">'+(c.u?'<a class="btn ghost sm" href="'+esc(c.u)+'" target="_blank" rel="noopener">Ver documento</a>':'')+(c.tp==='ad'&&!R&&c.u?'<button class="btn sm" type="button" data-sgres="'+esc(c.id)+'">🦉 Resumir con IA</button>':'')+'</div>';
+  if(R)o+='<div class="sgres"><p>'+esc(R.r)+'</p>'+(R.o&&R.o.length?'<ul>'+R.o.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+    (R.f&&R.f.length?'<p><b>Fechas:</b> '+R.f.map(f=>esc(f.n)+': '+fmt(fromISO(f.f))+(f.h?' '+hm(f.h):'')).join(' · ')+'</p><div class="btns"><button class="btn sm" type="button" data-sgfe="'+esc(c.id)+'">Pasar estas fechas a mi cronograma</button></div>':'')+
+    '<p class="note" style="margin:6px 0 0">Resumen hecho con IA. Confirme siempre en el documento.</p></div>';
+  return o+'</li>'}
+function sgFichaIn(p){const h2='<h2>Seguimiento en el SECOP</h2>';
+  if(!scPro())return h2+'<p class="note" style="margin:0">Con el plan Pro con Asesoría la app revisa este proceso en el SECOP todos los días, le avisa si publican una adenda o si cambian el cierre o el estado, y le resume las adendas con IA.</p><div class="btns"><button class="btn sm" type="button" data-buy>Ver planes</button></div>';
+  if(!pAct(p))return h2+'<p class="note" style="margin:0">El seguimiento se hace mientras el proceso está en preparación, presentado o en evaluación.</p>';
+  if(!p.num&&!p.url)return h2+'<p class="note" style="margin:0">Escriba el número del proceso o pegue el enlace del SECOP y la app empezará a revisarlo cada día.</p>';
+  const s=sgP(p);
+  if(!s)return h2+'<p class="note" style="margin:0">'+(navigator.onLine?'Activando el seguimiento…':'Sin internet. El seguimiento se activa cuando vuelva la conexión.')+'</p>';
+  if(!s.ub)return h2+'<p class="note" style="margin:0">Aún no encontramos este proceso en los datos abiertos del SECOP II. Pegue arriba el enlace del proceso (el que empieza por community.secop.gov.co). Si el proceso es muy reciente, puede tardar unos días en aparecer; seguiremos buscando.</p>';
+  const C=p.hit.find(h=>h.k==='cie'),sc=s.cie&&s.cie.slice(0,10),sh=s.cie&&s.cie.slice(11,16);
+  let o=h2+'<p class="note" style="margin-top:0">✓ Lo revisamos en el SECOP varias veces al día'+(s.r?' · última revisión '+sgCuando(s.r):'')+'.'+(s.es?' Estado en el SECOP: <b>'+esc(s.es)+'</b>.':'')+'</p>';
+  if(sc&&C&&!C.ok&&(C.f!==sc||(sh&&sh!=='00:00'&&C.h&&C.h!==sh)))o+='<div class="sg-warn">📅 Según el SECOP, el cierre es el <b>'+lng(fromISO(sc))+(sh&&sh!=='00:00'?', '+hm(sh):'')+'</b>'+(C.f?', y en su cronograma tiene el '+fmt(fromISO(C.f))+(C.h?' '+hm(C.h):''):'')+'<div class="btns"><button class="btn sm" type="button" data-sgcie="'+sc+'|'+(sh&&sh!=='00:00'?sh:'')+'">Usar la fecha del SECOP</button></div></div>';
+  const ch=(s.ch||[]),N=ch.filter(c=>!c.v).reverse(),O=ch.filter(c=>c.v).reverse();
+  o+=N.length?'<ul class="sgl">'+N.map(c=>sgItem(p,c)).join('')+'</ul>':'<p class="note">Sin novedades desde que empezó el seguimiento.</p>';
+  if(O.length)o+='<details class="sgo"><summary>Documentos que ya estaban publicados ('+O.length+')</summary><ul class="sgl">'+O.map(c=>sgItem(p,c)).join('')+'</ul></details>';
+  return o+'<p class="note">Los datos abiertos del SECOP pueden llegar con unos días de atraso. Antes del cierre, revise siempre el proceso en el SECOP.</p>'}
+function sgBadge(p){if(!scPro())return'';const n=sgNew(p).length;return n?'<span class="sgb">🔔 '+pl(n,'novedad','novedades')+'</span>':''}
+function sgSeen(p){const N=sgNew(p);if(!N.length)return;SG.vis=SG.vis||{};N.forEach(c=>SG.vis[c.id]=1);const k=Object.keys(SG.vis);if(k.length>600)k.slice(0,k.length-600).forEach(x=>delete SG.vis[x]);sgSave()}
+function sgHome(){const el=$('p-seg');if(!el)return;if(!PRO){el.hidden=true;return}el.hidden=false;
+  if(!scPro()){el.innerHTML='<h2>Avisos del SECOP y calendario</h2><p class="note" style="margin:0">Con el plan Pro con Asesoría la app revisa sus procesos en el SECOP cada día y le avisa de adendas y cambios de fecha. También le manda un correo cada mañana con lo que toca, un resumen los lunes y un calendario que se actualiza solo.</p>';return}
+  const m=AVM(),cal=SG.cal||'',on=SG.m!==false,wc=cal.replace(/^https:/,'webcal:');
+  el.innerHTML='<h2>Avisos del SECOP y calendario</h2><p class="note" style="margin-top:0">Revisamos sus procesos activos en el SECOP varias veces al día: adendas, cambios del cierre, del estado y del presupuesto.</p>'+
+   '<h3 class="sh3">Correo de cada mañana</h3><label class="cu-sug"><input type="checkbox" id="sg-m"'+(on?' checked':'')+'> <span>Enviarme a las 7 a. m. lo que debo hacer hoy y mañana y las novedades del SECOP, y los lunes el resumen de la semana <small id="sg-mst">'+(on&&m?(m.confirmado?'✓ Llega a '+esc(m.correo)+'.':'Confirme el correo que le enviamos a '+esc(m.correo)+'.'):'')+'</small></span></label>'+
+   (on&&!m?'<div class="sg-mm"><label for="sg-me">Su correo</label><input type="email" id="sg-me" autocomplete="email" placeholder="nombre@correo.com"><label class="cu-sug"><input type="checkbox" id="sg-mok"> <span>Autorizo que SIS*P*SEC guarde este correo y los datos de mis procesos (número, entidad, enlace y cronograma) solo para enviarme estos avisos (Ley 1581 de 2012). Puedo darme de baja en cada correo.</span></label><div class="btns"><button class="btn sm" type="button" id="sg-mg">Activar correo</button></div></div>':'')+
+   '<h3 class="sh3">Calendario que se actualiza solo</h3>'+(cal?'<p class="note" style="margin-top:0">Agréguelo una sola vez. Si una adenda cambia el cierre, la fecha se corrige sola en su calendario (Google puede tardar hasta un día en actualizarlo).</p><div class="btns"><a class="btn sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid='+encodeURIComponent(wc)+'">Google Calendar (Android y PC)</a><a class="btn ghost sm" href="'+esc(wc)+'">iPhone, Mac u Outlook</a><button class="btn ghost sm" type="button" id="sg-cc">Copiar enlace</button></div><p class="note">El enlace es privado: no lo comparta.</p>':'<p class="note" style="margin-top:0">'+(PDB.list.length?(navigator.onLine?'Preparando su calendario…':'Se crea cuando haya internet.'):'Agregue un proceso para crear su calendario.')+'</p>')}
+function sgPaint(){if(!$('v-procesos').hidden){const p=pCur();if(p){const e=$('p-sg');if(e)e.innerHTML=sgFichaIn(p)}else{$('p-list').innerHTML=pList();sgHome()}}if(!$('v-inicio').hidden)iHoy()}
+const sgNrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const sgK=n=>{n=sgNrm(n);return/traslado|subsan|observaciones al informe/.test(n)?'tra':/cierre|presentacion de (las )?ofertas?|recepcion de (las )?ofertas?|entrega de (la )?oferta/.test(n)?'cie':/observacion/.test(n)?'obs':/informe|evaluacion/.test(n)?'inf':/adjudic|aceptacion/.test(n)?'adj':/firma|suscripcion|garantia/.test(n)?'fir':''};
+let SGTT=null;const sgToast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(SGTT);SGTT=setTimeout(()=>{t.hidden=true},3500)};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sgres],[data-sgfe],[data-sgcie],#sg-mg,#sg-cc');if(!b)return;
+  if(b.id==='sg-cc'){copy(SG.cal||'',b);return}
+  if(b.id==='sg-mg'){const st=$('sg-mst'),correo=$('sg-me').value.trim();if(!/^\S+@\S+\.\S+$/.test(correo)){st.textContent=AVM_ERR.correo;return}if(!$('sg-mok').checked){st.textContent=AVM_ERR.acepto;return}
+    b.disabled=true;st.textContent='Activando…';try{const r=await avmPost('/avisos/correo',{correo,acepto:true,avisos:avGet().map(a=>({id:a.id,F:a.F})),sug:cuSugP()});if(r.ok){avmSet({correo:r.correo,confirmado:!!r.confirmado});SG.m=true;sgSave();sgSync(true);ph('aviso_correo',{desde:'procesos'});sgHome()}else{st.textContent=AVM_ERR[r.error]||'No se pudo activar. Intente de nuevo.';b.disabled=false}}catch(x){st.textContent='Sin conexión con el servicio. Intente de nuevo.';b.disabled=false}return}
+  const p=pCur();if(!p)return;
+  if(b.dataset.sgcie){const[f,h]=b.dataset.sgcie.split('|'),C=p.hit.find(x=>x.k==='cie');if(C){C.f=f;C.h=h||C.h;pTouch(p);pRender();sgToast('Cierre actualizado con la fecha del SECOP');ph('seg_usar_cierre')}return}
+  if(b.dataset.sgres){const say=sayer(b);b.disabled=true;b.textContent='Leyendo la adenda…';
+    try{const r=await avmPost('/seg/adenda',{pid:p.id,cid:b.dataset.sgres});if(r.ok){SG.res=SG.res||{};SG.res[b.dataset.sgres]=r.res;sgSave();const e=$('p-sg');if(e)e.innerHTML=sgFichaIn(p);ph('seg_resumen_adenda');return}
+      say(r.error==='tope'?'Ya usó las '+(r.tope||30)+' lecturas de este mes':r.error==='sinpdf'?'No pudimos abrir el documento. Use “Ver documento”':'No se pudo leer. Intente más tarde')}catch(x){say('Sin conexión')}b.disabled=false;return}
+  if(b.dataset.sgfe){const R=(SG.res||{})[b.dataset.sgfe]||(((sgP(p)||{}).ch||[]).find(c=>c.id===b.dataset.sgfe)||{}).res;if(!R||!R.f)return;let n=0;
+    R.f.filter(f=>/^\d{4}-\d\d-\d\d$/.test(f.f||'')).forEach(f=>{const k=sgK(f.n),H=k&&p.hit.find(x=>x.k===k);if(H){if(!H.ok&&(H.f!==f.f||(f.h&&H.h!==f.h))){H.f=f.f;if(f.h)H.h=f.h;n++}}else if(!p.hit.some(x=>sgNrm(x.n)===sgNrm(f.n)&&x.f===f.f)){p.hit.push({k:'x',n:f.n.slice(0,80),f:f.f,h:f.h||'',ok:false});n++}});
+    pTouch(p);pRender();sgToast(n?'Cronograma actualizado: '+pl(n,'fecha','fechas'):'Su cronograma ya tenía estas fechas');ph('seg_fechas_adenda',{n})}});
+document.addEventListener('change',e=>{if(e.target.id!=='sg-m')return;SG.m=e.target.checked;sgSave();sgSync(true);sgHome();ph('seg_correo',{on:SG.m})});
+/* Inicio: qué hacer hoy y esta semana en cada proceso */
+let HOYM='d';
+function iHoy(){const el=$('i-hoy');if(!el)return;const A=PDB.list.filter(pAct);if(PF!=='ofe'||!A.length){el.hidden=true;return}el.hidden=false;
+  const T=today(),fin=HOYM==='d'?T+1:T+6,L=[];
+  A.forEach(p=>{const it=[];
+    if(scPro())sgNew(p).forEach(c=>it.push([0,'<b>'+(SGN[c.tp]||'Novedad')+'</b>: '+esc(c.t)]));
+    p.hit.forEach(h=>{const d=fromISO(h.f);if(h.ok||d===null||d<T||d>fin)return;it.push([d+(h.h?+h.h.replace(':','')/1e4:0),'<b>'+(d===T?'Hoy':d===T+1?'Mañana':lng(d).replace(/ de \d{4}$/,''))+(h.h?', '+hm(h.h):'')+'</b>: '+esc(h.n)])});
+    const C=p.hit.find(h=>h.k==='cie'),dc=C&&!C.ok?fromISO(C.f):null,pend=p.docs.filter(d=>!d.ok).length;
+    if(dc!==null&&dc>=T&&dc-T<=(HOYM==='d'?2:6)&&pend&&p.est==='prep')it.push([dc-.5,'⚠️ Le faltan <b>'+pl(pend,'documento','documentos')+'</b> de la oferta antes del cierre']);
+    if(it.length)L.push('<li><a href="#procesos/'+encodeURIComponent(p.id)+'">'+esc(pNom(p))+' ›</a><ul>'+it.sort((a,b)=>a[0]-b[0]).map(x=>'<li>'+x[1]+'</li>').join('')+'</ul></li>')});
+  $('i-hoyl').innerHTML=L.length?L.join(''):'<li class="note" style="margin:0">'+(HOYM==='d'?'Nada para hoy ni mañana en sus procesos.':'Nada más esta semana en sus procesos.')+'</li>';
+  document.querySelectorAll('[data-sgh]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sgh===HOYM)))}
+document.querySelectorAll('[data-sgh]').forEach(b=>b.addEventListener('click',()=>{HOYM=b.dataset.sgh;iHoy()}));
+addEventListener('online',()=>sgSync(true));
 /* perfil de uso */
 const pfApply=()=>{document.body.classList.toggle('pf-ofe',PF==='ofe');setSeg('pf-seg',PF==='ofe'?'ofe':'ent');$('pf-seg').style.display=APPM?'none':'';if(PF&&window.spsMf)spsMf(PF==='ofe'?'ofe':'sup');
   $('pf-app').textContent=APPM==='ofe'?'Está en SIS*P*SEC Oferentes: procesos abiertos según su experiencia, ¿cumplo el pliego?, avisos y sus contratos como contratista.':APPM==='sup'?'Está en SIS*P*SEC Supervisión: plazos, hitos, supervisión de contratos, pólizas, pagos, bitácora e informes.':'SIS*P*SEC Supervisión es para entidades y supervisores; SIS*P*SEC Oferentes, para quienes se presentan a procesos. Elija abajo cómo la usa o abra directamente la que necesita.'};
@@ -3522,9 +3619,9 @@ const route=async()=>{const h=location.hash.slice(1);
     document.title=(VTIT[v]?VTIT[v]+' · ':'')+'SIS*P*SEC'+(PF==='ofe'?' Oferentes':' Supervisión');
     /* Para lectores de pantalla: al cambiar de pantalla el foco va al título de la sección. */
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
-  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='plazo'&&PF==='ofe')crRun();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
+  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='plazo'&&PF==='ofe')crRun();if(v==='inicio'){iRun();avCheck();iHoy();sgSync()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos'){pRun();sgSync()}if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP',cumplo:'¿Cumplo el pliego?'};
-const APPV='1.25.1';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.26.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};
@@ -3737,8 +3834,16 @@ if(!PF&&$('gate').hidden){try{pfd.showModal()}catch(e){pfd.setAttribute('open','
 /* ================= APP INSTALABLE ================= */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!document.querySelector('dialog[open]')&&!(typeof ED!=="undefined"&&ED&&ED.d)){rl=true;location.reload()}})})}
 let instEv=null;
+const instSt=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;$('inst').hidden=instSt();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
-$('inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('inst').hidden=true});
+const instAyuda=()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u),sam=/SamsungBrowser/.test(u),saf=ios&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(u),ed=/Edg\//.test(u),nom=PF==='ofe'?'SIS*P*SEC Oferentes':'SIS*P*SEC Supervisión',dir=location.host+location.pathname.replace(/index\.html$/,'');
+  const P=ios?(saf?['Toque <b>Compartir</b> (el cuadro con la flecha hacia arriba, abajo en la pantalla).','Baje y toque <b>Agregar a inicio</b>.','Toque <b>Agregar</b>. El ícono queda con sus apps.']:['En el iPhone solo se instala desde <b>Safari</b>.','Copie esta dirección y ábrala en Safari: <b>'+esc(dir)+'</b>','Toque <b>Compartir</b> › <b>Agregar a inicio</b> › <b>Agregar</b>.'])
+   :and?(sam?['Toque el menú <b>☰</b> abajo a la derecha.','Toque <b>Agregar página a</b> › <b>Pantalla de inicio</b>.','Toque <b>Agregar</b>.']:['Toque los tres puntos <b>⋮</b> arriba a la derecha.','Toque <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.','Toque <b>Instalar</b>. El ícono queda con sus otras apps.'])
+   :['Busque a la derecha de la barra de direcciones el ícono de instalar (una pantalla con una flecha) y haga clic.','Si no aparece, abra el menú <b>'+(ed?'…':'⋮')+'</b> › <b>'+(ed?'Aplicaciones › Instalar este sitio como aplicación':'Transmitir, guardar y compartir › Instalar página como app')+'</b>.','En Mac con Safari: <b>Archivo</b> › <b>Agregar al Dock</b>.'];
+  $('inst-b').innerHTML='<p style="margin:0 0 8px">Se instalará <b>'+nom+'</b>.</p><ol>'+P.map(x=>'<li>'+x+'</li>').join('')+'</ol>';const d=$('inst-dlg');try{d.showModal()}catch(e){d.setAttribute('open','')}ph('instalar_ayuda',{so:ios?'ios':and?'android':'pc'})};
+$('inst-x').addEventListener('click',()=>$('inst-dlg').close());$('inst-mas').addEventListener('click',()=>{$('inst-dlg').close();setTimeout(()=>{const g=$('instalar');if(g){g.open=true;g.scrollIntoView({block:'start',behavior:'smooth'})}},150)});
+$('inst').addEventListener('click',async()=>{if(!instEv)return instAyuda();instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('inst').hidden=true});
+
 window.addEventListener('appinstalled',()=>{$('inst').hidden=true;ph('app_instalada')});
 }
 
