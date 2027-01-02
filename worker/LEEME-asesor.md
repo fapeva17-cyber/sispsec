@@ -54,3 +54,13 @@ Después cambie `VERSION` en `sw.js` y suba los cambios.
 ## Escritos a la entidad
 
 El mismo Worker atiende `/redactar`: arma reclamaciones, observaciones al informe de evaluación, derechos de petición, solicitudes para subsanar y de reconsideración, con asunto, hechos, fundamentos y peticiones. Cada escrito cuenta como una pregunta del cupo diario. El nombre, la identificación y el correo de quien firma se ponen en el equipo del usuario y nunca llegan al Worker ni a Claude.
+
+## Avisos por correo (desde la versión 3 del worker)
+
+1. Cree una cuenta gratuita en brevo.com (300 correos al día) y verifique su correo como remitente en Senders.
+2. En Brevo › SMTP & API › API Keys, cree una llave.
+3. En Cloudflare › sispsec-asesor › Settings › Variables and Secrets agregue:
+   - `BREVO_API_KEY` (tipo Secret): la llave de Brevo.
+   - `CORREO_REMITENTE` (tipo Text): el correo verificado en Brevo.
+4. En Settings › Trigger Events agregue un Cron Trigger: `0 12 * * *` (7 a. m. de Colombia).
+5. Revise en el navegador la dirección del worker: debe decir `"correo": true`.

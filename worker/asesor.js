@@ -14,6 +14,9 @@
  *   ORIGEN             (recomendada)  https://fapeva17-cyber.github.io  (solo la app puede usar el Worker; https://sispsec.pages.dev también se acepta)
  *   MODELO             (opcional)  por defecto claude-opus-5-6
  *   ESFUERZO           (opcional)  low | medium | high. Por defecto medium
+ *   BREVO_API_KEY      (secreto, opcional) llave de Brevo para enviar los avisos por correo
+ *   CORREO_REMITENTE   (opcional)  correo verificado en Brevo como remitente de los avisos
+ *   Cron Trigger       (opcional)  "0 12 * * *" = 7 a. m. de Colombia, para enviar los avisos del día
  *   LIMITE_LICENCIA    (opcional)  preguntas al día por licencia Pro (código con "pl":"p"). Por defecto 5
  *   LIMITE_BASICO_MES  (opcional)  preguntas al mes por licencia Básico (código sin "pl" o con "pl":"b"). Por defecto 20
  *   LIMITE_PRUEBA      (opcional)  preguntas al día por equipo en prueba gratuita. Por defecto 3 (0 = sin asesoría en prueba)
@@ -295,23 +298,141 @@ async function asesorar(body, env, ip) {
   return { ok: true, encontrado: !!r.json.encontrado && fuentes.length > 0, respuesta: limpiaHtml(r.json.respuesta), fuentes, usadas, tope, periodo: a.periodo };
 }
 
+/* ---------- avisos por correo (plan Pro) ----------
+   Guarda en ASESOR_KV "av:<id de licencia>" con el correo y hasta 5 búsquedas de procesos abiertos.
+   Todos los días (Cron Trigger) revisa los procesos nuevos de datos.gov.co y envía un correo con Brevo.
+   Requiere: secreto BREVO_API_KEY, variable CORREO_REMITENTE (correo verificado en Brevo). */
+const AV_API = 'https://www.datos.gov.co/resource/p6dx-8zbt.json';
+const AV_PM = { lic: '%LICITACI%', con: '%CONCURSO%', sa: '%ABREVIADA%', min: '%NIMA CUANT%', esp: '%GIMEN ESPECIAL%' };
+const avQ = s => "'" + String(s).replace(/'/g, "''") + "'";
+const avEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function avLocal(d) { const c = new Date(d.getTime() - 5 * 3600e3); return c.toISOString().slice(0, 19); }
+function avDepAlt(d) { const b = d === 'Bogotá D.C.' ? ['Bogotá D.C.', 'Distrito Capital de Bogotá', 'Bogotá, D.C.', 'Bogotá'] : d === 'San Andrés y Providencia' ? ['San Andrés, Providencia y Santa Catalina', 'San Andres', 'San Andrés'] : [d]; const o = new Set(); b.forEach(x => { const n = x.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); [x, n, x.toUpperCase(), n.toUpperCase()].forEach(v => o.add(v)); }); return [...o]; }
+function avLimpia(F) {
+  F = F && typeof F === 'object' ? F : {}; const t = (v, n) => String(v || '').slice(0, n).trim(); const o = {};
+  const q = t(F.q, 80), dep = t(F.dep, 40), mun = t(F.mun, 40), pm = AV_PM[F.pm] ? F.pm : '', ptp = t(F.ptp, 40), un = String(F.un || '').replace(/\D/g, '').slice(0, 8), np = t(F.np, 40), pc = /^\d{4}-\d\d-\d\d$/.test(F.pc || '') ? F.pc : '';
+  const v1 = Math.max(0, Math.round(+F.v1 || 0)), v2 = Math.max(0, Math.round(+F.v2 || 0));
+  Object.entries({ q, dep, mun, pm, ptp, un, np, pc, v1, v2 }).forEach(([k, v]) => { if (v) o[k] = v; }); return o;
+}
+function avLbl(F) { const pmN = { lic: 'Licitación pública', con: 'Concurso de méritos', sa: 'Selección abreviada', min: 'Mínima cuantía', esp: 'Régimen especial' }; return [F.q && '“' + F.q + '”', F.dep, F.mun, F.pm && pmN[F.pm], F.ptp, F.un && 'UNSPSC ' + F.un, F.np && 'proceso ' + F.np].filter(Boolean).join(' · ') || 'Todos los procesos abiertos'; }
+function avURL(F, since) {
+  const w = ["estado_del_procedimiento='Publicado'", 'fecha_de_recepcion_de>=' + avQ(avLocal(new Date())), 'fecha_de_publicacion_del>' + avQ(since)];
+  if (F.dep) w.push('departamento_entidad in(' + avDepAlt(F.dep).map(avQ).join(',') + ')');
+  if (F.pm) w.push('upper(modalidad_de_contratacion) like ' + avQ(AV_PM[F.pm]));
+  if (F.ptp) w.push('tipo_de_contrato=' + avQ(F.ptp));
+  if (F.un) w.push('codigo_principal_de_categoria like ' + avQ('%' + F.un + '%'));
+  if (F.pc) w.push('fecha_de_recepcion_de<=' + avQ(F.pc + 'T23:59:59'));
+  if (F.v1) w.push('precio_base>=' + F.v1); if (F.v2) w.push('precio_base<=' + F.v2);
+  if (F.np) { const n = String(F.np).toUpperCase().replace(/'/g, ''); w.push("(upper(referencia_del_proceso) like '%" + n + "%' or upper(id_del_proceso) like '%" + n + "%')"); }
+  const u = new URLSearchParams({ '$where': w.join(' and '), '$select': 'id_del_proceso,entidad,ciudad_entidad,departamento_entidad,nombre_del_procedimiento,modalidad_de_contratacion,precio_base,fecha_de_publicacion_del,fecha_de_recepcion_de,urlproceso', '$order': 'fecha_de_publicacion_del DESC', '$limit': '60' });
+  if (F.q) u.set('$q', F.q);
+  return AV_API + '?' + u.toString();
+}
+const avCorreoOk = e => /^[^\s@<>"',;]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/.test(e || '');
+const avTok = () => { const b = new Uint8Array(18); crypto.getRandomValues(b); return btoa(String.fromCharCode(...b)).replace(/[+/=]/g, c => ({ '+': '-', '/': '_', '=': '' }[c])); };
+async function avEnviar(env, para, asunto, html) {
+  if (!env.BREVO_API_KEY || !env.CORREO_REMITENTE) return false;
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ sender: { name: 'SIS*P*SEC', email: env.CORREO_REMITENTE }, to: [{ email: para }], subject: asunto, htmlContent: html }) });
+  if (!r.ok) console.error('brevo', r.status, (await r.text()).slice(0, 300));
+  return r.ok;
+}
+function avMarco(cuerpo, baja) {
+  return '<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;color:#1f2937"><div style="background:#0F4761;color:#fff;padding:14px 18px;border-radius:12px 12px 0 0;font-size:18px;font-weight:bold">SIS*P*SEC · Procesos abiertos</div><div style="border:1px solid #e5e7eb;border-top:0;padding:18px;border-radius:0 0 12px 12px">' + cuerpo +
+    '<p style="font-size:12px;color:#6b7280;margin-top:22px">Datos abiertos de SECOP II (datos.gov.co); pueden llegar con días de atraso. Verifique siempre el proceso en el SECOP antes de ofertar.' + (baja ? ' <a href="' + baja + '">Dejar de recibir estos avisos</a>.' : '') + '</p></div></div>';
+}
+function avOrigen(env) { return (env.WORKER_URL || 'https://sispsec-asesor.consultoresyproyectosintegral.workers.dev').replace(/\/+$/, ''); }
+async function avGuardar(body, env) {
+  if (!env.ASESOR_KV) return { ok: false, error: 'kv' };
+  const lic = await licencia(body.code);
+  if (!lic || lic.vencida || lic.p.pl !== 'p') return { ok: false, error: 'pro' };
+  const k = 'av:' + lic.id, prev = JSON.parse(await env.ASESOR_KV.get(k) || 'null');
+  if (body.quitar) { if (prev) { await env.ASESOR_KV.delete(k); await env.ASESOR_KV.delete('avt:' + prev.t); } return { ok: true, activo: false }; }
+  const correo = String(body.correo || prev && prev.correo || '').trim().toLowerCase();
+  if (!avCorreoOk(correo)) return { ok: false, error: 'correo' };
+  if (!body.acepto && !prev) return { ok: false, error: 'acepto' };
+  const av = (Array.isArray(body.avisos) ? body.avisos : []).slice(0, 5).map(a => ({ id: String(a.id || '').slice(0, 20), F: avLimpia(a.F) })).filter(a => a.id);
+  const ahora = avLocal(new Date()), vistos = prev && prev.v || {};
+  av.forEach(a => { if (!vistos[a.id]) vistos[a.id] = ahora; });
+  Object.keys(vistos).forEach(id => { if (!av.some(a => a.id === id)) delete vistos[id]; });
+  const mismo = prev && prev.correo === correo;
+  const rec = { correo, av, v: vistos, t: mismo ? prev.t : avTok(), ok: mismo ? !!prev.ok : false, x: lic.p.x || '', c: prev && prev.c || ahora, e: prev && prev.e || 0 };
+  if (!mismo && prev) await env.ASESOR_KV.delete('avt:' + prev.t);
+  await env.ASESOR_KV.put(k, JSON.stringify(rec)); await env.ASESOR_KV.put('avt:' + rec.t, lic.id);
+  if (!rec.ok) {
+    const link = avOrigen(env) + '/avisos/confirmar?t=' + rec.t;
+    const env1 = await avEnviar(env, correo, 'Confirme sus avisos de procesos abiertos', avMarco('<p>Hola. Para recibir cada mañana los procesos abiertos nuevos de sus búsquedas guardadas en SIS*P*SEC, confirme este correo:</p><p style="margin:22px 0"><a href="' + link + '" style="background:#0F4761;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Confirmar mi correo</a></p><p style="font-size:13px;color:#6b7280">Si usted no pidió esto, ignore el mensaje y no le escribiremos más.</p>', ''));
+    if (!env1) return { ok: false, error: 'envio' };
+    return { ok: true, activo: true, confirmado: false, correo };
+  }
+  return { ok: true, activo: true, confirmado: true, correo };
+}
+async function avEstado(body, env) {
+  const lic = await licencia(body.code); if (!lic || lic.vencida || !env.ASESOR_KV) return { ok: true, activo: false };
+  const r = JSON.parse(await env.ASESOR_KV.get('av:' + lic.id) || 'null');
+  return r ? { ok: true, activo: true, confirmado: !!r.ok, correo: r.correo } : { ok: true, activo: false };
+}
+function avPagina(titulo, texto) {
+  return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + titulo + '</title><body style="font-family:Arial,sans-serif;max-width:520px;margin:12vh auto;padding:0 20px;color:#1f2937"><h1 style="color:#0F4761;font-size:24px">' + titulo + '</h1><p style="font-size:17px;line-height:1.5">' + texto + '</p><p><a href="https://sispsec.pages.dev/#secop" style="color:#0F4761;font-weight:bold">Volver a SIS*P*SEC</a></p></body>', { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+async function avEnlace(ruta, t, env) {
+  t = String(t || '').replace(/[^\w-]/g, '').slice(0, 40); const id = t && env.ASESOR_KV && await env.ASESOR_KV.get('avt:' + t);
+  if (!id) return avPagina('Enlace no válido', 'Este enlace ya no funciona. Puede volver a activar los avisos desde la app.');
+  const k = 'av:' + id, r = JSON.parse(await env.ASESOR_KV.get(k) || 'null');
+  if (!r) return avPagina('Enlace no válido', 'No encontramos esos avisos.');
+  if (ruta === '/avisos/baja') { await env.ASESOR_KV.delete(k); await env.ASESOR_KV.delete('avt:' + t); return avPagina('Listo, no le escribiremos más', 'Sus avisos por correo quedaron desactivados. En la app sigue viendo los avisos al abrir Inicio.'); }
+  r.ok = true; await env.ASESOR_KV.put(k, JSON.stringify(r));
+  return avPagina('Correo confirmado', 'Desde mañana le enviaremos, a primera hora, los procesos abiertos nuevos de sus búsquedas. Solo escribimos cuando hay procesos nuevos.');
+}
+async function avDiario(env) {
+  if (!env.ASESOR_KV || !env.BREVO_API_KEY) return;
+  const hoyS = hoy(); let cursor, enviados = 0;
+  do {
+    const l = await env.ASESOR_KV.list({ prefix: 'av:', cursor }); cursor = l.list_complete ? null : l.cursor;
+    for (const it of l.keys) {
+      const r = JSON.parse(await env.ASESOR_KV.get(it.name) || 'null'); if (!r || !r.ok || !r.av.length) continue;
+      if (r.x && r.x < hoyS) { await env.ASESOR_KV.delete(it.name); await env.ASESOR_KV.delete('avt:' + r.t); continue; } // licencia vencida
+      const ahora = avLocal(new Date()), bloques = []; let total = 0;
+      for (const a of r.av) {
+        let rows = []; try { const x = await fetch(avURL(a.F, r.v[a.id] || ahora), { headers: { Accept: 'application/json' } }); if (x.ok) rows = await x.json(); } catch (e) { continue; }
+        const vistos = new Set(); rows = rows.filter(p => !vistos.has(p.id_del_proceso) && vistos.add(p.id_del_proceso));
+        const maxP = rows.reduce((m, p) => p.fecha_de_publicacion_del > m ? p.fecha_de_publicacion_del : m, r.v[a.id] || '');
+        r.v[a.id] = maxP || r.v[a.id] || ahora;
+        if (!rows.length) continue; total += rows.length;
+        bloques.push('<h3 style="margin:18px 0 6px;color:#0F4761">🔔 ' + avEsc(avLbl(a.F)) + ' · ' + rows.length + (rows.length === 1 ? ' nuevo' : ' nuevos') + '</h3>' + rows.slice(0, 10).map(p => {
+          const u = p.urlproceso && p.urlproceso.url || ''; const v = +String(p.precio_base || '').replace(/[^\d.]/g, '') || 0; const c = String(p.fecha_de_recepcion_de || '');
+          return '<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin:8px 0"><b>' + avEsc(p.nombre_del_procedimiento || 'Proceso') + '</b><div style="font-size:13px;color:#4b5563;margin-top:4px">🏛️ ' + avEsc(p.entidad) + ' · 📍 ' + avEsc([p.ciudad_entidad, p.departamento_entidad].filter(Boolean).join(', ')) + '<br>' + avEsc(p.modalidad_de_contratacion || '') + (v ? ' · <b>$' + Math.round(v).toLocaleString('es-CO') + '</b>' : '') + (c ? ' · ⏰ cierra ' + c.slice(8, 10) + '/' + c.slice(5, 7) + '/' + c.slice(0, 4) + ' ' + c.slice(11, 16) : '') + '</div>' + (/^https:\/\/(community|www)\.secop\.gov\.co\//.test(u) ? '<a href="' + avEsc(u) + '" style="font-size:13px;color:#0F4761;font-weight:bold">Ver en el SECOP ›</a>' : '') + '</div>';
+        }).join('') + (rows.length > 10 ? '<p style="font-size:13px">…y ' + (rows.length - 10) + ' más en la app.</p>' : ''));
+      }
+      if (total && r.e !== hoyS) {
+        const ok = await avEnviar(env, r.correo, total + (total === 1 ? ' proceso abierto nuevo' : ' procesos abiertos nuevos') + ' de su sector', avMarco('<p>Estos procesos de SECOP II se publicaron desde el último aviso y siguen abiertos para ofertar:</p>' + bloques.join('') + '<p style="margin-top:18px"><a href="https://sispsec.pages.dev/#secop" style="color:#0F4761;font-weight:bold">Abrir SIS*P*SEC</a></p>', avOrigen(env) + '/avisos/baja?t=' + r.t));
+        if (ok) { r.e = hoyS; enviados++; }
+      }
+      await env.ASESOR_KV.put(it.name, JSON.stringify(r));
+    }
+  } while (cursor);
+  console.log('avisos enviados', enviados);
+}
+
 export default {
   async fetch(req, env) {
     const origen = req.headers.get('Origin') || '';
     const origenes = env.ORIGEN ? [env.ORIGEN, 'https://sispsec.pages.dev'] : [];
     const permitido = !origenes.length || origenes.includes(origen);
-    const cors = { 'Access-Control-Allow-Origin': origenes.length ? (permitido ? origen : origenes[0]) : '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
+    const cors = { 'Access-Control-Allow-Origin': origenes.length ? (permitido ? origen : origenes[0]) : '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
     const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '');
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, v: 2 });
-    const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave'];
+    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, correo: !!(env.BREVO_API_KEY && env.CORREO_REMITENTE), v: 3 });
+    if (req.method === 'GET' && (ruta === '/avisos/confirmar' || ruta === '/avisos/baja')) return avEnlace(ruta, new URL(req.url).searchParams.get('t'), env);
+    const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave', '/avisos/correo', '/avisos/estado'];
     if (!permitido && ruta !== '/manual-clave') return json({ ok: false, error: 'origen' }, 403);
     if (req.method !== 'POST' || !rutas.includes(ruta)) return json({ ok: false, error: 'ruta' }, 404);
     let body = {};
     try { body = await req.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400); }
     const ip = (req.headers.get('CF-Connecting-IP') || '').replace(/[^\w.:]/g, '').slice(0, 64);
-    try { return json(ruta === '/redactar' ? await redactar(body, env, ip) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : await asesorar(body, env, ip)); }
+    try { return json(ruta === '/redactar' ? await redactar(body, env, ip) : ruta === '/manual' ? await manual(body, env) : ruta === '/manual-clave' ? await manualClave(body, env) : ruta === '/avisos/correo' ? await avGuardar(body, env) : ruta === '/avisos/estado' ? await avEstado(body, env) : await asesorar(body, env, ip)); }
     catch (e) { console.error(e && e.stack || e); return json({ ok: false, error: 'interno' }, 500); }
-  }
+  },
+  async scheduled(evento, env, ctx) { ctx.waitUntil(avDiario(env)); }
 };
