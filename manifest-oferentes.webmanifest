@@ -1,14 +1,14 @@
 {
-  "id": "./?app=ofe",
+  "id": "./",
   "name": "SIS*P*SEC Oferentes",
   "short_name": "SPS Oferentes",
   "description": "Para oferentes y contratistas: procesos abiertos según su experiencia, ¿cumplo el pliego?, avisos por correo y asesoría.",
   "lang": "es-CO",
-  "start_url": "./?app=ofe",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "share_target": {
-    "action": "./?app=ofe&compartir=pliego",
+    "action": "./?compartir=pliego",
     "method": "POST",
     "enctype": "multipart/form-data",
     "params": {

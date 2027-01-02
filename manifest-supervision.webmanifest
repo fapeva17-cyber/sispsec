@@ -1,10 +1,10 @@
 {
-  "id": "./?app=sup",
+  "id": "./",
   "name": "SIS*P*SEC Supervisión",
   "short_name": "SPS Supervisión",
   "description": "Plazos, hitos y supervisión de contratos estatales: pólizas, pagos, bitácora, informes y asesoría.",
   "lang": "es-CO",
-  "start_url": "./?app=sup",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0E1C3D",

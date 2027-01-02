@@ -1,6 +1,6 @@
 /* SIS*P*SEC — funcionamiento sin internet.
    Al publicar una versión nueva, cambie VERSION para que los equipos la descarguen. */
-const VERSION = 'sps-1.25.0';
+const VERSION = 'sps-1.25.1';
 /* Páginas cifradas del Manual visual: caché aparte para no volver a descargarlas en cada versión. */
 const MANUAL = 'spsmv-1';
 const APP = ['./', './manifest.webmanifest', './manifest-supervision.webmanifest', './manifest-oferentes.webmanifest', './icons/icon-ofe-192.png', './icons/icon-ofe-512.png', './icons/icon-ofe-180.png', './lib/jspdf.umd.min.js',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
         const f = (await req.formData()).get('f');
         if (f) await (await caches.open('spsc-compartido')).put('./compartido-pliego', new Response(f, { headers: { 'content-type': f.type || 'application/pdf', 'x-nombre': encodeURIComponent(f.name || 'pliego.pdf') } }));
       } catch (err) {}
-      return Response.redirect(new URL('./?app=ofe#cumplo', location.href).href, 303);
+      return Response.redirect(new URL(/\/oferentes\/$/.test(self.registration.scope) ? './#cumplo' : './?app=ofe#cumplo', location.href).href, 303);
     })());
     return;
   }
