@@ -307,6 +307,23 @@ async function asesorar(body, env, ip) {
    Todos los días (Cron Trigger) revisa los procesos nuevos de datos.gov.co y envía un correo con Brevo.
    Requiere: secreto BREVO_API_KEY, variable CORREO_REMITENTE (correo verificado en Brevo). */
 const AV_API = 'https://www.datos.gov.co/resource/p6dx-8zbt.json';
+/* Salario mínimo por año, para pasar el presupuesto de los procesos sugeridos a SMMLV */
+const AV_SM = { 2024: 1300000, 2025: 1423500, 2026: 1750905, 2027: 1927746 };
+const avSmY = y => AV_SM[y] || AV_SM[Math.max(...Object.keys(AV_SM).map(Number))];
+/* Procesos nuevos con los códigos UNSPSC de la experiencia del oferente, donde su experiencia alcanza o puede alcanzar */
+function avSugURL(S, since) {
+  const w = ["estado_del_procedimiento='Publicado'", 'fecha_de_recepcion_de>=' + avQ(avLocal(new Date())), 'fecha_de_publicacion_del>' + avQ(since), '(' + S.map(x => 'codigo_principal_de_categoria like ' + avQ('%' + x.c + '%')).join(' or ') + ')'];
+  const u = new URLSearchParams({ '$where': w.join(' and '), '$select': 'id_del_proceso,entidad,ciudad_entidad,departamento_entidad,nombre_del_procedimiento,modalidad_de_contratacion,precio_base,fecha_de_publicacion_del,fecha_de_recepcion_de,urlproceso,codigo_principal_de_categoria', '$order': 'fecha_de_publicacion_del DESC', '$limit': '200' });
+  return AV_API + '?' + u.toString();
+}
+function avSugClase(p, S) {
+  if (/SOLICITUD DE INFORMACI/i.test(p.modalidad_de_contratacion || '')) return '';
+  const cod = String(p.codigo_principal_de_categoria || '').split('.').pop().replace(/\D/g, '').slice(0, 6), x = S.find(s => s.c === cod); if (!x) return '';
+  if (/NIMA CUANT/i.test(p.modalidad_de_contratacion || '')) return 'mi';
+  const v = +String(p.precio_base || '').replace(/[^\d.]/g, '') || 0; if (!v) return '';
+  const ps = v / avSmY(+String(p.fecha_de_publicacion_del || '').slice(0, 4));
+  return x.sm >= ps ? 'ok' : x.sm >= ps * .5 ? 'pu' : '';
+}
 const AV_PM = { lic: '%LICITACI%', con: '%CONCURSO%', sa: '%ABREVIADA%', min: '%NIMA CUANT%', esp: '%GIMEN ESPECIAL%' };
 const avQ = s => "'" + String(s).replace(/'/g, "''") + "'";
 const avEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -359,8 +376,9 @@ async function avGuardar(body, env) {
   const ahora = avLocal(new Date()), vistos = prev && prev.v || {};
   av.forEach(a => { if (!vistos[a.id]) vistos[a.id] = ahora; });
   Object.keys(vistos).forEach(id => { if (!av.some(a => a.id === id)) delete vistos[id]; });
+  const sug = (Array.isArray(body.sug) ? body.sug : []).slice(0, 10).map(x => ({ c: String(x.c || '').replace(/\D/g, '').slice(0, 6), sm: Math.max(0, Math.round(+x.sm || 0)) })).filter(x => x.c.length === 6 && x.sm > 0);
   const mismo = prev && prev.correo === correo;
-  const rec = { correo, av, v: vistos, t: mismo ? prev.t : avTok(), ok: mismo ? !!prev.ok : false, x: lic.p.x || '', c: prev && prev.c || ahora, e: prev && prev.e || 0 };
+  const rec = { correo, av, v: vistos, s: sug, vs: prev && prev.vs && sug.length ? prev.vs : ahora, t: mismo ? prev.t : avTok(), ok: mismo ? !!prev.ok : false, x: lic.p.x || '', c: prev && prev.c || ahora, e: prev && prev.e || 0 };
   if (!mismo && prev) await env.ASESOR_KV.delete('avt:' + prev.t);
   await env.ASESOR_KV.put(k, JSON.stringify(rec)); await env.ASESOR_KV.put('avt:' + rec.t, lic.id);
   if (!rec.ok) {
@@ -374,7 +392,7 @@ async function avGuardar(body, env) {
 async function avEstado(body, env) {
   const lic = await licencia(body.code); if (!lic || lic.vencida || !env.ASESOR_KV) return { ok: true, activo: false };
   const r = JSON.parse(await env.ASESOR_KV.get('av:' + lic.id) || 'null');
-  return r ? { ok: true, activo: true, confirmado: !!r.ok, correo: r.correo } : { ok: true, activo: false };
+  return r ? { ok: true, activo: true, confirmado: !!r.ok, correo: r.correo, sug: !!(r.s && r.s.length) } : { ok: true, activo: false };
 }
 function avPagina(titulo, texto) {
   return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + titulo + '</title><body style="font-family:Arial,sans-serif;max-width:520px;margin:12vh auto;padding:0 20px;color:#1f2937"><h1 style="color:#0F4761;font-size:24px">' + titulo + '</h1><p style="font-size:17px;line-height:1.5">' + texto + '</p><p><a href="https://sispsec.pages.dev/#secop" style="color:#0F4761;font-weight:bold">Volver a SIS*P*SEC</a></p></body>', { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -388,25 +406,33 @@ async function avEnlace(ruta, t, env) {
   r.ok = true; await env.ASESOR_KV.put(k, JSON.stringify(r));
   return avPagina('Correo confirmado', 'Desde mañana le enviaremos, a primera hora, los procesos abiertos nuevos de sus búsquedas. Solo escribimos cuando hay procesos nuevos.');
 }
+function avTarjeta(p, etiqueta) {
+  const u = p.urlproceso && p.urlproceso.url || ''; const v = +String(p.precio_base || '').replace(/[^\d.]/g, '') || 0; const c = String(p.fecha_de_recepcion_de || '');
+  return '<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin:8px 0">' + (etiqueta ? '<div style="font-size:12px;font-weight:bold;margin-bottom:4px">' + etiqueta + '</div>' : '') + '<b>' + avEsc(p.nombre_del_procedimiento || 'Proceso') + '</b><div style="font-size:13px;color:#4b5563;margin-top:4px">🏛️ ' + avEsc(p.entidad) + ' · 📍 ' + avEsc([p.ciudad_entidad, p.departamento_entidad].filter(Boolean).join(', ')) + '<br>' + avEsc(p.modalidad_de_contratacion || '') + (v ? ' · <b>$' + Math.round(v).toLocaleString('es-CO') + '</b>' : '') + (c ? ' · ⏰ cierra ' + c.slice(8, 10) + '/' + c.slice(5, 7) + '/' + c.slice(0, 4) + ' ' + c.slice(11, 16) : '') + '</div>' + (/^https:\/\/(community|www)\.secop\.gov\.co\//.test(u) ? '<a href="' + avEsc(u) + '" style="font-size:13px;color:#0F4761;font-weight:bold">Ver en el SECOP ›</a>' : '') + '</div>';
+}
 async function avDiario(env) {
   if (!env.ASESOR_KV || !env.BREVO_API_KEY) return;
   const hoyS = hoy(); let cursor, enviados = 0;
   do {
     const l = await env.ASESOR_KV.list({ prefix: 'av:', cursor }); cursor = l.list_complete ? null : l.cursor;
     for (const it of l.keys) {
-      const r = JSON.parse(await env.ASESOR_KV.get(it.name) || 'null'); if (!r || !r.ok || !r.av.length) continue;
+      const r = JSON.parse(await env.ASESOR_KV.get(it.name) || 'null'); if (!r || !r.ok || (!r.av.length && !(r.s && r.s.length))) continue;
       if (r.x && r.x < hoyS) { await env.ASESOR_KV.delete(it.name); await env.ASESOR_KV.delete('avt:' + r.t); continue; } // licencia vencida
       const ahora = avLocal(new Date()), bloques = []; let total = 0;
+      if (r.s && r.s.length) {
+        let rows = []; try { const x = await fetch(avSugURL(r.s, r.vs || ahora), { headers: { Accept: 'application/json' } }); if (x.ok) rows = await x.json(); } catch (e) {}
+        const vistos = new Set(), et = { ok: '🟢 Su experiencia alcanza', pu: '🟡 Puede alcanzar', mi: '⚪ Mínima cuantía' };
+        rows = rows.filter(p => !vistos.has(p.id_del_proceso) && vistos.add(p.id_del_proceso)).map(p => Object.assign({ k: avSugClase(p, r.s) }, p)).filter(p => p.k).sort((a, b) => 'okpumi'.indexOf(a.k) - 'okpumi'.indexOf(b.k));
+        r.vs = rows.reduce((m, p) => p.fecha_de_publicacion_del > m ? p.fecha_de_publicacion_del : m, r.vs || '') || ahora;
+        if (rows.length) { total += rows.length; bloques.push('<h3 style="margin:18px 0 6px;color:#0F4761">✅ Procesos para usted, según su experiencia · ' + rows.length + (rows.length === 1 ? ' nuevo' : ' nuevos') + '</h3>' + rows.slice(0, 10).map(p => avTarjeta(p, et[p.k])).join('') + (rows.length > 10 ? '<p style="font-size:13px">…y ' + (rows.length - 10) + ' más en la app, en ¿Cumplo el pliego? › Procesos.</p>' : '')); }
+      }
       for (const a of r.av) {
         let rows = []; try { const x = await fetch(avURL(a.F, r.v[a.id] || ahora), { headers: { Accept: 'application/json' } }); if (x.ok) rows = await x.json(); } catch (e) { continue; }
         const vistos = new Set(); rows = rows.filter(p => !vistos.has(p.id_del_proceso) && vistos.add(p.id_del_proceso));
         const maxP = rows.reduce((m, p) => p.fecha_de_publicacion_del > m ? p.fecha_de_publicacion_del : m, r.v[a.id] || '');
         r.v[a.id] = maxP || r.v[a.id] || ahora;
         if (!rows.length) continue; total += rows.length;
-        bloques.push('<h3 style="margin:18px 0 6px;color:#0F4761">🔔 ' + avEsc(avLbl(a.F)) + ' · ' + rows.length + (rows.length === 1 ? ' nuevo' : ' nuevos') + '</h3>' + rows.slice(0, 10).map(p => {
-          const u = p.urlproceso && p.urlproceso.url || ''; const v = +String(p.precio_base || '').replace(/[^\d.]/g, '') || 0; const c = String(p.fecha_de_recepcion_de || '');
-          return '<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin:8px 0"><b>' + avEsc(p.nombre_del_procedimiento || 'Proceso') + '</b><div style="font-size:13px;color:#4b5563;margin-top:4px">🏛️ ' + avEsc(p.entidad) + ' · 📍 ' + avEsc([p.ciudad_entidad, p.departamento_entidad].filter(Boolean).join(', ')) + '<br>' + avEsc(p.modalidad_de_contratacion || '') + (v ? ' · <b>$' + Math.round(v).toLocaleString('es-CO') + '</b>' : '') + (c ? ' · ⏰ cierra ' + c.slice(8, 10) + '/' + c.slice(5, 7) + '/' + c.slice(0, 4) + ' ' + c.slice(11, 16) : '') + '</div>' + (/^https:\/\/(community|www)\.secop\.gov\.co\//.test(u) ? '<a href="' + avEsc(u) + '" style="font-size:13px;color:#0F4761;font-weight:bold">Ver en el SECOP ›</a>' : '') + '</div>';
-        }).join('') + (rows.length > 10 ? '<p style="font-size:13px">…y ' + (rows.length - 10) + ' más en la app.</p>' : ''));
+        bloques.push('<h3 style="margin:18px 0 6px;color:#0F4761">🔔 ' + avEsc(avLbl(a.F)) + ' · ' + rows.length + (rows.length === 1 ? ' nuevo' : ' nuevos') + '</h3>' + rows.slice(0, 10).map(p => avTarjeta(p)).join('') + (rows.length > 10 ? '<p style="font-size:13px">…y ' + (rows.length - 10) + ' más en la app.</p>' : ''));
       }
       if (total && r.e !== hoyS) {
         const ok = await avEnviar(env, r.correo, total + (total === 1 ? ' proceso abierto nuevo' : ' procesos abiertos nuevos') + ' de su sector', avMarco('<p>Estos procesos de SECOP II se publicaron desde el último aviso y siguen abiertos para ofertar:</p>' + bloques.join('') + '<p style="margin-top:18px"><a href="https://sispsec.pages.dev/#secop" style="color:#0F4761;font-weight:bold">Abrir SIS*P*SEC</a></p>', avOrigen(env) + '/avisos/baja?t=' + r.t));
@@ -475,7 +501,7 @@ export default {
     const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
     const ruta = new URL(req.url).pathname.replace(/\/+$/, '');
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, correo: !!(env.BREVO_API_KEY && env.CORREO_REMITENTE), pliego: true, v: 4 });
+    if (req.method === 'GET' && ruta === '') return json({ ok: true, asesor: 'en línea', llave: !!env.ANTHROPIC_API_KEY, contador: !!env.ASESOR_KV, correo: !!(env.BREVO_API_KEY && env.CORREO_REMITENTE), pliego: true, v: 5 });
     if (req.method === 'GET' && (ruta === '/avisos/confirmar' || ruta === '/avisos/baja')) return avEnlace(ruta, new URL(req.url).searchParams.get('t'), env);
     const rutas = ['/asesorar', '/redactar', '/manual', '/manual-clave', '/avisos/correo', '/avisos/estado', '/pliego/leer'];
     if (!permitido && ruta !== '/manual-clave') return json({ ok: false, error: 'origen' }, 403);
