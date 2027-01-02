@@ -1,0 +1,49 @@
+{
+  "id": "./?app=ofe",
+  "name": "SIS*P*SEC Oferentes",
+  "short_name": "SPS Oferentes",
+  "description": "Para oferentes y contratistas: procesos abiertos según su experiencia, ¿cumplo el pliego?, avisos por correo y asesoría.",
+  "lang": "es-CO",
+  "start_url": "./?app=ofe",
+  "scope": "./",
+  "display": "standalone",
+  "share_target": {
+    "action": "./?app=ofe&compartir=pliego",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "f",
+          "accept": [
+            "application/pdf",
+            ".pdf",
+            "image/*"
+          ]
+        }
+      ]
+    }
+  },
+  "background_color": "#0B4D3A",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icons/icon-ofe-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-ofe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-ofe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

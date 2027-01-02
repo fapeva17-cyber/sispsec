@@ -6,13 +6,17 @@
 <meta name="author" content="SIS*P*SEC">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="SIS*P*SEC: Sistema Integral de Seguimiento y Apoyo a la Gestión Jurídica Contractual. Plazos y supervisión de contratos en Colombia.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" id="mf" href="manifest.webmanifest">
+<link rel="apple-touch-icon" id="mf-ic" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SIS*P*SEC">
+<meta name="apple-mobile-web-app-title" id="mf-t" content="SIS*P*SEC">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>SIS*P*SEC · Plazos y supervisión</title>
+<script>/* Dos apps con el mismo código: ?app=sup (Supervisión) o ?app=ofe (Oferentes). Sin parámetro, sigue el perfil elegido. */
+(function(){var q=new URLSearchParams(location.search).get('app');window.SPS_APP=q==='sup'||q==='ofe'?q:'';
+window.spsMf=function(a){var o=a==='ofe';if(a!=='ofe'&&a!=='sup')return;document.getElementById('mf').href=o?'manifest-oferentes.webmanifest':'manifest-supervision.webmanifest';document.getElementById('mf-ic').href=o?'icons/icon-ofe-180.png':'icons/icon-180.png';document.getElementById('mf-t').content=o?'SPS Oferentes':'SPS Supervisión'};
+var a=window.SPS_APP;if(!a){try{var p=localStorage.getItem('sps1-perfil');a=p==='ofe'?'ofe':p==='ent'?'sup':''}catch(e){}}spsMf(a)})();</script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
@@ -977,6 +981,7 @@ body.mv-lock-scroll{overflow:hidden}
 #v-secop [hidden]{display:none!important}
 #v-secop .sc-intro{color:var(--mut);margin:4px 0 14px;max-width:70ch}
 .sc-ql{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+body:not(.pf-ofe) #sc-m2{display:none}body:not(.pf-ofe) #v-secop .sc-modo:has(#sc-m2){grid-template-columns:1fr;display:none}
 .sc-modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin:0 0 14px}
 .sc-modo button{border:0;background:none;border-radius:10px;padding:10px 8px;min-height:44px;font:inherit;font-weight:600;font-size:14.5px;color:var(--mut);cursor:pointer;line-height:1.2}
 .sc-modo button[aria-selected=true],.sc-modo button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
@@ -1154,7 +1159,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <svg class="owl" viewBox="0 0 100 112" aria-hidden="true"><use href="#owl"/></svg>
     <div>
       <h1><span class="tm">SIS*P*SEC</span> <span class="pill" id="pro-pill">GRATIS</span></h1>
-      <p>Plazos y supervisión de contratos</p>
+      <p><span class="only-ent">Supervisión de contratos</span><span class="only-ofe">Oferentes · procesos y pliegos</span></p>
     </div>
   </a>
   <nav class="side" aria-label="Secciones">
@@ -1167,7 +1172,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a>
     <a href="#asesoria"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Asesoría</a>
     <a href="#secop"><svg class="ico" aria-hidden="true"><use href="#i-secop"/></svg>Consulta SECOP</a>
-    <a href="#cumplo"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>¿Cumplo el pliego?</a>
+    <a href="#cumplo" class="only-ofe"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>¿Cumplo el pliego?</a>
     <a href="#manual"><svg class="ico" aria-hidden="true"><use href="#i-manual"/></svg>Manual</a>
     <a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía</a>
     <a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información</a>
@@ -1191,7 +1196,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <li><a href="#entre"><svg class="ico" aria-hidden="true"><use href="#i-range"/></svg>Días entre fechas</a></li>
     <li><a href="#calendario"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a></li>
     <li><a href="#secop"><svg class="ico" aria-hidden="true"><use href="#i-secop"/></svg>Consulta SECOP: contratos de todo el país</a></li>
-    <li><a href="#cumplo"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>¿Cumplo el pliego? Indicadores, experiencia y documentos</a></li>
+    <li class="only-ofe"><a href="#cumplo"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>¿Cumplo el pliego? Indicadores, experiencia y documentos</a></li>
     <li><a href="#manual"><svg class="ico" aria-hidden="true"><use href="#i-manual"/></svg>Manual visual de contratación</a></li>
     <li><a href="#guia"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Guía de uso</a></li>
     <li><a href="#info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Información, planes y licencia</a></li>
@@ -1918,8 +1923,10 @@ h2[tabindex="-1"]:focus{outline:none}
         </div>
       </div>
       <div class="panel" style="margin-top:16px">
-        <h2>Perfil de uso</h2>
-        <p class="note" style="margin-top:0">Cambia el menú y la pantalla de inicio. Sus datos no cambian.</p>
+        <h2>Las dos apps de SIS*P*SEC</h2>
+        <p class="note" style="margin-top:0" id="pf-app"></p>
+        <div class="btns" style="margin:0 0 12px"><a class="btn ghost sm" href="./?app=sup#inicio">🛡️ Abrir SIS*P*SEC Supervisión</a><a class="btn ghost sm" href="./?app=ofe#inicio">💼 Abrir SIS*P*SEC Oferentes</a></div>
+        <p class="note" style="margin-top:0">Abra la que necesita e instálela desde el menú del navegador (“Instalar app” o “Agregar a la pantalla de inicio”). Puede tener las dos en el mismo equipo: comparten sus datos y su licencia.</p>
         <div class="seg" id="pf-seg" role="group" aria-label="Perfil de uso"><button type="button" data-v="ent" aria-pressed="true">Entidad o supervisor</button><button type="button" data-v="ofe" aria-pressed="false">Oferente o contratista</button></div>
       </div>
       <div class="panel" style="margin-top:16px">
@@ -2002,7 +2009,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.23</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.24</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -2412,6 +2419,7 @@ let PDB={list:[]};try{const d=JSON.parse(localStorage.getItem(KEY+'-proc')||'nul
 PDB.list.forEach(p=>{if(!Array.isArray(p.hit))p.hit=[];if(!Array.isArray(p.docs))p.docs=[]});
 const pSave=()=>{try{localStorage.setItem(KEY+'-proc',JSON.stringify(PDB))}catch(e){}};
 let PF='';try{PF=localStorage.getItem(KEY+'-perfil')||''}catch(e){}
+const APPM=window.SPS_APP||'';if(APPM)PF=APPM==='ofe'?'ofe':'ent';
 const PMOD=[['lp','Licitación pública',5],['sa','Selección abreviada de menor cuantía',3],['si','Selección abreviada por subasta inversa',3],['cm','Concurso de méritos',3],['mc','Mínima cuantía',1],['ot','Régimen especial u otra modalidad',0]];
 const PEST=[['prep','En preparación','a'],['pres','Oferta presentada','v'],['eval','En evaluación','v'],['adj','Adjudicado','v'],['noadj','No adjudicado','g'],['des','Desierto o terminado','g']];
 const PHIT=[['obs','Observaciones al pliego o a la invitación'],['cie','Cierre: entrega de la oferta'],['inf','Publicación del informe de evaluación'],['tra','Fin del traslado: observaciones y subsanación'],['adj','Adjudicación o aceptación de la oferta'],['fir','Firma del contrato y garantías']];
@@ -2482,7 +2490,7 @@ const iRun=()=>{const T=today(),S=alertsRun(),h=new Date().getHours();
   $('i-sub').textContent='Hoy es '+lng(T)+'.';
   let act=0,req=0,nx=null;DB.list.forEach(c=>{const C=cEnd(c);if(C&&C.ini<=T&&C.end>=T)act++;req+=(c.bit||[]).filter(e=>e.t==='req'&&!e.r).length});
   S.forEach(a=>{if(!a[2]&&a[0]>=T&&(nx===null||a[0]<nx[0]))nx=a});const ac=S.filter(a=>a[2]).length;
-  $('i-t').textContent=!DB.list.length?'Le damos la bienvenida a SIS*P*SEC':ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus contratos están al día';
+  $('i-t').textContent=!DB.list.length?'Le damos la bienvenida a SIS*P*SEC'+(PF==='ofe'?' Oferentes':' Supervisión'):ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus contratos están al día';
   const K_=(cl,v,t,s)=>'<a class="kpi '+cl+'" href="#supervision"><b'+(/\//.test(String(v))?' class="dt"':'')+'>'+v+'</b><span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+'</a>';
   $('i-kpi').innerHTML=K_('bl',act,act===1?'Contrato en ejecución':'Contratos en ejecución',pl(DB.list.length,'guardado','guardados'))+K_(ac?'r':'v',ac,'Requieren acción',ac?'Pólizas, liquidación o requerimientos':'Nada urgente')+
     K_(req?'a':'v',req,'Requerimientos sin respuesta','')+K_('bl',nx?fmt(nx[0]):'—','Próximo vencimiento',nx?esc(nx[1]):'');
@@ -2868,13 +2876,14 @@ $('p-ics').addEventListener('click',e=>{if(!PRO)return proAsk('Enviar fechas al 
 const iOfe=S=>{const T=today(),A=PDB.list.filter(pAct),ac=S.filter(a=>a[2]).length;let nc=null,ej=0;
   A.forEach(p=>{const H=p.hit.find(h=>h.k==='cie'),d=H?fromISO(H.f):null;if(d!==null&&d>=T&&(!nc||d<nc[0]))nc=[d,pNom(p),H.h]});
   DB.list.forEach(c=>{const C=cEnd(c);if(C&&C.ini<=T&&C.end>=T)ej++});
-  $('i-t').textContent=!PDB.list.length&&!DB.list.length?'Le damos la bienvenida a SIS*P*SEC':ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus procesos y contratos están al día';
+  $('i-t').textContent=!PDB.list.length&&!DB.list.length?'Le damos la bienvenida a SIS*P*SEC'+(PF==='ofe'?' Oferentes':' Supervisión'):ac?(ac===1?'Tiene 1 asunto por atender':'Tiene '+ac+' asuntos por atender'):'Sus procesos y contratos están al día';
   const K=(cl,v,t,s,hr)=>'<a class="kpi '+cl+'" href="'+hr+'"><b'+(/\//.test(String(v))?' class="dt"':'')+'>'+v+'</b><span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+'</a>';
   $('i-kpi').innerHTML=K('bl',A.length,A.length===1?'Proceso activo':'Procesos activos',pl(PDB.list.length,'guardado','guardados'),'#procesos')+K(ac?'r':'v',ac,'Requieren acción',ac?'Documentos, cierres o pólizas':'Nada urgente','#procesos')+
     K('bl',nc?fmt(nc[0]):'—','Próximo cierre',nc?esc(nc[1])+(nc[2]?' · '+hm(nc[2]):''):'','#procesos')+K('bl',ej,ej===1?'Contrato en ejecución':'Contratos en ejecución',pl(DB.list.length,'guardado','guardados'),'#supervision')};
 /* perfil de uso */
-const pfApply=()=>{document.body.classList.toggle('pf-ofe',PF==='ofe');setSeg('pf-seg',PF==='ofe'?'ofe':'ent')};
-const pfSet=v=>{PF=v==='ofe'?'ofe':'ent';try{localStorage.setItem(KEY+'-perfil',PF)}catch(e){}pfApply();route()};
+const pfApply=()=>{document.body.classList.toggle('pf-ofe',PF==='ofe');setSeg('pf-seg',PF==='ofe'?'ofe':'ent');$('pf-seg').style.display=APPM?'none':'';if(PF&&window.spsMf)spsMf(PF==='ofe'?'ofe':'sup');
+  $('pf-app').textContent=APPM==='ofe'?'Está en SIS*P*SEC Oferentes: procesos abiertos según su experiencia, ¿cumplo el pliego?, avisos y sus contratos como contratista.':APPM==='sup'?'Está en SIS*P*SEC Supervisión: plazos, hitos, supervisión de contratos, pólizas, pagos, bitácora e informes.':'SIS*P*SEC Supervisión es para entidades y supervisores; SIS*P*SEC Oferentes, para quienes se presentan a procesos. Elija abajo cómo la usa o abra directamente la que necesita.'};
+const pfSet=v=>{if(APPM&&(v==='ofe')!==(APPM==='ofe')){location.href='./?app='+(v==='ofe'?'ofe':'sup')+'#inicio';return}PF=v==='ofe'?'ofe':'ent';try{localStorage.setItem(KEY+'-perfil',PF)}catch(e){}pfApply();route()};
 const pfd=$('pf-dlg');
 pfd.addEventListener('click',e=>{const b=e.target.closest('[data-pfv]');if(!b)return;pfSet(b.dataset.pfv);pfd.close()});
 pfd.addEventListener('cancel',()=>{if(!PF)pfSet('ent')});
@@ -3373,7 +3382,7 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-cux]');if(
 const V=['inicio','plazo','contrato','supervision','procesos','asesoria','entre','calendario','guia','info','manual','secop','cumplo'];
 let LASTH=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 const route=async()=>{const h=location.hash.slice(1);
-  if(h.startsWith('pagado')){const id=(/[?&]id=([\w-]+)/.exec(location.href)||[])[1]||'',plp=h.startsWith('pagado-pro')?' plan Pro con Asesoría':h.startsWith('pagado-basico')?' plan Básico':'';history.replaceState(null,'',location.pathname+'#inicio');
+  if(h.startsWith('pagado')){const id=(/[?&]id=([\w-]+)/.exec(location.href)||[])[1]||'',plp=h.startsWith('pagado-pro')?' plan Pro con Asesoría':h.startsWith('pagado-basico')?' plan Básico':'';history.replaceState(null,'',location.pathname+location.search+'#inicio');
     const a=document.querySelector('#pro-dlg .contact a');if(a)a.href=WA+encodeURIComponent('Hola, ya pagué SIS*P*SEC'+plp+' por Wompi'+(id?' (referencia '+id+')':'')+'. Mi nombre para la licencia es: ');
     proAsk('✓ ¡Gracias por su pago! Toque “Ya pagué: enviar comprobante” para recibir su código de activación por WhatsApp.');return route()}
   if(h.startsWith('lic=')){const code=decodeURIComponent(h.slice(4));history.replaceState(null,'','#info');licSet(code).then(r=>{proAsk('');$('pro-msg').innerHTML=LMSG[r]});return route()}
@@ -3382,18 +3391,19 @@ const route=async()=>{const h=location.hash.slice(1);
   let hv=h;if(h.startsWith('supervision/')){SEL=decodeURIComponent(h.slice(12));hv='supervision'}else if(h==='supervision')SEL=null;
   if(h.startsWith('procesos/')){PSEL=decodeURIComponent(h.slice(9));hv='procesos'}else if(h==='procesos')PSEL=null;
   if(h==='secop/resultados'){if(!SC.F&&!SP.F&&!SC.busy){history.replaceState(null,'','#secop');hv='secop'}else hv='secop'}
-  const v=V.includes(hv)?hv:'inicio';V.forEach(n=>$('v-'+n).hidden=n!==v);
+  let v=V.includes(hv)?hv:'inicio';if(PF!=='ofe'&&(v==='cumplo'||v==='procesos')){v='inicio';history.replaceState(null,'',location.pathname+location.search+'#inicio')}
+  if(v==='secop'&&PF!=='ofe'&&$('sc-m2').getAttribute('aria-selected')==='true')$('sc-m1').click();V.forEach(n=>$('v-'+n).hidden=n!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const tm=$('t-mas');if(['contrato','entre','calendario','guia','info','manual','secop','cumplo'].includes(v)||(PF==='ofe'&&v==='plazo'))tm.setAttribute('aria-current','page');else tm.removeAttribute('aria-current');
   if(mdlg.open)mdlg.close();
   if(v!=='manual'&&$('mv-view').classList.contains('mv-fs'))mvFull(false);
   if(h!==LASTH){const first=LASTH===undefined||LASTH===null;LASTH=h;scrollTo(0,0);ph('pantalla_vista',{pantalla:v});
-    document.title=(VTIT[v]?VTIT[v]+' · ':'')+'SIS*P*SEC';
+    document.title=(VTIT[v]?VTIT[v]+' · ':'')+'SIS*P*SEC'+(PF==='ofe'?' Oferentes':' Supervisión');
     /* Para lectores de pantalla: al cambiar de pantalla el foco va al título de la sección. */
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
   dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP',cumplo:'¿Cumplo el pliego?'};
-const APPV='1.23.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.24.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};

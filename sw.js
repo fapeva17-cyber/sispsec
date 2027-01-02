@@ -1,9 +1,9 @@
 /* SIS*P*SEC — funcionamiento sin internet.
    Al publicar una versión nueva, cambie VERSION para que los equipos la descarguen. */
-const VERSION = 'sps-1.23.0';
+const VERSION = 'sps-1.24.0';
 /* Páginas cifradas del Manual visual: caché aparte para no volver a descargarlas en cada versión. */
 const MANUAL = 'spsmv-1';
-const APP = ['./', './manifest.webmanifest', './lib/jspdf.umd.min.js',
+const APP = ['./', './manifest.webmanifest', './manifest-supervision.webmanifest', './manifest-oferentes.webmanifest', './icons/icon-ofe-192.png', './icons/icon-ofe-512.png', './icons/icon-ofe-180.png', './lib/jspdf.umd.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
   './guia/g01-licencia.jpg', './guia/g02-dialogo.jpg', './guia/g03-plazo-datos.jpg', './guia/g04-plazo-resultado.jpg', './guia/g05-hitos-contrato.jpg', './guia/g06-hitos-modif.jpg', './guia/g07-hitos-resultado.jpg', './guia/g08-sup-alertas.jpg', './guia/g09-sup-poliza.jpg', './guia/g10-sup-lista.jpg', './guia/g11-entre.jpg', './guia/g12-calendario.jpg', './guia/g13-respaldo.jpg', './guia/g14-sup-ficha.jpg', './guia/g15-bitacora.jpg', './guia/g16-requerimiento.jpg', './guia/g17-inicio.jpg', './guia/g18-valor.jpg'];
 
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
         const f = (await req.formData()).get('f');
         if (f) await (await caches.open('spsc-compartido')).put('./compartido-pliego', new Response(f, { headers: { 'content-type': f.type || 'application/pdf', 'x-nombre': encodeURIComponent(f.name || 'pliego.pdf') } }));
       } catch (err) {}
-      return Response.redirect(new URL('./#cumplo', location.href).href, 303);
+      return Response.redirect(new URL('./?app=ofe#cumplo', location.href).href, 303);
     })());
     return;
   }
