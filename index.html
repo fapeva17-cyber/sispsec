@@ -119,6 +119,16 @@ input:focus-visible,select:focus-visible,button:focus-visible,nav a:focus-visibl
 .figs div{border-left:3px solid var(--blue);padding:2px 0 2px 10px}
 .figs b{display:block;font-size:22px;font-family:Spectral,Georgia,serif;white-space:nowrap}
 .figs span{font-size:13px;color:var(--mut)}
+.cr{margin-top:16px}
+.cr-tp{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.cr-tp button{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}.cr-tp button:hover{border-color:var(--accent);background:var(--asoft)}
+.cr-r{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;border:1px solid var(--line2);border-radius:12px;padding:10px;margin-top:10px;background:var(--bg)}
+.cr-n{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:4px}
+.cr-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:6px 8px;align-items:end}.cr-f label{margin:0;font-size:13px}.cr-f input,.cr-f select{min-width:0}
+.cr-f .cr-nm{grid-column:1/-1}.cr-x{display:flex;gap:4px;justify-content:flex-end;grid-column:1/-1}.cr-x button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;padding:4px 8px;min-height:32px}
+.cr-t{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}.cr-t th,.cr-t td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line2);vertical-align:top}.cr-t th{color:var(--mut);font-weight:600;font-size:12.5px}.cr-t td small{display:block;color:var(--mut)}
+.cr-t .cr-n{width:22px;height:22px;font-size:12px;margin:0}.cr-ps{color:var(--mut)}.cr-hy{color:var(--red);font-weight:700}
+.cr-g{overflow-x:auto;margin-top:14px;border:1px solid var(--line2);border-radius:12px;background:#fff}.cr-g svg{display:block}
+.cal .hx{color:#fff!important;font-weight:700}.cal .hx::after{content:attr(data-k);position:absolute;top:-4px;right:-4px;min-width:14px;height:14px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:9.5px;line-height:14px;text-align:center;padding:0 2px}
 .cals{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin-top:18px}
 .cal h4{margin:0 0 6px;font-size:15px;text-transform:capitalize}
 .cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
@@ -1428,6 +1438,23 @@ h2[tabindex="-1"]:focus{outline:none}
       <div class="btns"><button class="btn" type="button" id="c-copy">Copiar resultado</button><button class="btn ghost pdfb" type="button" id="c-pdf" data-pro>Descargar PDF</button><button class="btn ghost" type="button" id="c-reset">Reiniciar</button></div>
     </div>
   </div>
+  <div class="panel only-ofe cr" id="cr">
+    <h2>📅 Cronograma del proceso <span class="pill" style="font-size:12px">Pro</span></h2>
+    <p class="note" style="margin-top:0">Arme las fechas de su proceso hito por hito: cada uno se cuenta desde la publicación o desde otro hito, en días hábiles o calendario. Verá el calendario marcado, la línea de tiempo y podrá descargar el PDF.</p>
+    <div id="cr-lk"></div>
+    <div id="cr-b">
+      <label>Empezar con una plantilla</label>
+      <div class="cr-tp" id="cr-tp"><button type="button" data-crt="lic">Licitación</button><button type="button" data-crt="sa">Selección abreviada</button><button type="button" data-crt="con">Concurso de méritos</button><button type="button" data-crt="min">Mínima cuantía</button><button type="button" data-crt="">En blanco</button></div>
+      <p class="note" style="margin-top:4px">Las plantillas traen plazos habituales para empezar. Ajústelas siempre al cronograma publicado en el SECOP: el del pliego es el que manda.</p>
+      <div class="es-2"><div><label for="cr-pn">Proceso (opcional)</label><input type="text" id="cr-pn" maxlength="120" placeholder="Número u objeto del proceso"></div>
+        <div><label for="cr-bd">Fecha de publicación (o fecha base) <button class="hoy" data-hoy="cr-bd" type="button">Hoy</button></label><input type="date" id="cr-bd"></div></div>
+      <div id="cr-rows"></div>
+      <div class="btns" style="margin-top:6px"><button class="btn ghost sm" type="button" id="cr-add">＋ Agregar hito</button></div>
+      <label class="chk"><input type="checkbox" id="cr-mv" checked><span>Si un hito en días calendario vence en día no hábil, correrlo al siguiente hábil<small>Los plazos en días hábiles ya excluyen sábados, domingos y festivos.</small></span></label>
+      <div id="cr-out" aria-live="polite"></div>
+      <div class="btns" id="cr-btns" hidden><button class="btn pdfb" type="button" id="cr-pdf">Descargar PDF</button><button class="btn ghost" type="button" id="cr-ics">Agregar a mi calendario (.ics)</button><button class="btn ghost" type="button" id="cr-copy">Copiar</button></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ HITOS DEL CONTRATO ============ -->
@@ -2009,7 +2036,7 @@ h2[tabindex="-1"]:focus{outline:none}
       </details>
       <p class="note"><b>Instalar:</b> en Android toque “Instalar app” arriba o el menú ⋮ › “Instalar aplicación”. En iPhone: Compartir › “Agregar a pantalla de inicio”. Funciona sin internet; las actualizaciones llegan solas cuando hay conexión.</p>
       <p class="note">Herramienta de apoyo. Verifique siempre las cláusulas del contrato y los actos que declaren días no hábiles.</p>
-      <p class="note" style="font-size:12px">Versión <span id="app-v">1.24</span> · cada código de licencia puede usarse en 2 equipos.</p>
+      <p class="note" style="font-size:12px">Versión <span id="app-v">1.25</span> · cada código de licencia puede usarse en 2 equipos.</p>
     </div>
   </div>
 </section>
@@ -2143,7 +2170,7 @@ const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   const brk=h=>{if(y+h>256){doc.addPage();y=20}};
   doc.setFillColor(15,71,97);doc.rect(0,0,W,30,'F');
   if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(cl(rep.t),M,15);
-  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl(PF==='ofe'?'SIS*P*SEC Oferentes · Procesos y pliegos · Colombia':'SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
   y=42;doc.setTextColor(20,17,15);
   if(rep.ref){doc.setFont('helvetica','bold');doc.setFontSize(12);const L=doc.splitTextToSize(cl(rep.ref),TW);doc.text(L,M,y);y+=L.length*5.5+4}
   doc.setFontSize(10.5);
@@ -2154,9 +2181,10 @@ const mkPDF=rep=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
     doc.setDrawColor(220,220,227);doc.setFont('helvetica','bold');doc.setTextColor(91,90,102);doc.text(cl(tb.h[0]),M,y);doc.text(cl(tb.h[1]),M+48,y);doc.text(cl(tb.h[2]),W-M,y,{align:'right'});y+=2;doc.line(M,y,W-M,y);y+=5;
     doc.setTextColor(20,17,15);tb.rows.forEach(r=>{const A=doc.splitTextToSize(cl(r[0]),45),B=doc.splitTextToSize(cl(r[1]),TW-48-26),h=Math.max(A.length,B.length)*5;brk(h+4);
       doc.setFont('helvetica','bold');doc.text(A,M,y);doc.setFont('helvetica','normal');doc.text(B,M+48,y);doc.text(cl(r[2]),W-M,y,{align:'right'});y+=h;doc.line(M,y-2,W-M,y-2);y+=3})});
+  if(rep.img2){const w2=Math.min(TW,rep.img2.w*.3),h=w2*rep.img2.h/rep.img2.w;y+=6;brk(h+14);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(15,71,97);doc.text('Calendario',M,y);y+=4;try{doc.addImage(rep.img2.data,'JPEG',M,y,w2,h);y+=h+2}catch(e){}doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(20,17,15)}
   rep.notes.forEach(n=>{const L=doc.splitTextToSize(cl('Nota: '+n),TW);brk(L.length*5+4);y+=2;doc.setTextColor(138,90,0);doc.text(L,M,y);y+=L.length*5});
   const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setDrawColor(15,71,97);doc.setLineWidth(.4);doc.line(M,264,W-M,264);
-    doc.setFontSize(9.5);doc.setTextColor(15,71,97);doc.setFont('helvetica','bold');doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos'),M,269.5);
+    doc.setFontSize(9.5);doc.setTextColor(15,71,97);doc.setFont('helvetica','bold');doc.text(cl(PF==='ofe'?'SIS*P*SEC Oferentes':'SIS*P*SEC · Plazos y supervisión de contratos'),M,269.5);
     doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(91,90,102);doc.text(cl('Generado el '+fmt(today())+' · consultoresyproyectosintegral@gmail.com · WhatsApp 311 593 4074'),M,274);doc.text('Pág. '+p+' de '+N,W-M,269.5,{align:'right'})}
   return doc.output('arraybuffer')};
 /* guarda un archivo: en iPhone con Compartir, en lo demás como descarga */
@@ -2169,7 +2197,8 @@ const sayer=btn=>{if(!btn.dataset.o)btn.dataset.o=btn.innerHTML;const o=btn.data
 const svgPNG=(svg,w,h,sc)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=w*sc;c.height=h*sc;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);ok(c)}catch(e){no(e)}};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
 const pdfSave=async(rep,btn)=>{if(!PRO)return proAsk('El informe en PDF es una función Pro.');const say=sayer(btn);
   if(!rep||!window.jspdf)return say('Sin datos para el PDF');
-  let blob;try{if(rep.tl){const T=tlSVG(rep.tl,760);const c=await svgPNG(T.svg,T.w,T.h,2);const j=document.createElement('canvas');j.width=c.width;j.height=c.height;const jg=j.getContext('2d');jg.fillStyle='#fff';jg.fillRect(0,0,j.width,j.height);jg.drawImage(c,0,0);rep.img={data:j.toDataURL('image/jpeg',.85),w:T.w,h:T.h}}}catch(e){rep.img=null}
+  let blob;try{if(rep.tl||rep.svg){const T=rep.svg?rep.svg(760):tlSVG(rep.tl,760);const c=await svgPNG(T.svg,T.w,T.h,2);const j=document.createElement('canvas');j.width=c.width;j.height=c.height;const jg=j.getContext('2d');jg.fillStyle='#fff';jg.fillRect(0,0,j.width,j.height);jg.drawImage(c,0,0);rep.img={data:j.toDataURL('image/jpeg',.85),w:T.w,h:T.h}}}catch(e){rep.img=null}
+  try{if(rep.svg2){const T=rep.svg2();const c=await svgPNG(T.svg,T.w,T.h,2);rep.img2={data:c.toDataURL('image/jpeg',.88),w:T.w,h:T.h}}}catch(e){rep.img2=null}
   try{blob=new Blob([mkPDF(rep)],{type:'application/pdf'})}catch(e){return say('No se pudo generar el PDF')}ph('pdf_generado',{tipo:rep.t})
   return saveBlob(blob,rep.f+'.pdf',say)};
 /* ================= CALCULAR PLAZO ================= */
@@ -2197,6 +2226,96 @@ const cRun=()=>{const v=cRead(),out=$('c-out'),h=v.q.t==='h';
 seg('c-t',cRun);seg('c-dir',cRun);
 $('c-copy').addEventListener('click',e=>{if(cTxt)copy(cTxt,e.currentTarget)});
 $('c-pdf').addEventListener('click',e=>pdfSave(cRep,e.currentTarget));
+/* ================= CRONOGRAMA DEL PROCESO (Oferentes, Pro) ================= */
+const CR_COL=['#0F4761','#2E7D32','#B45309','#7C3AED','#0E7490','#BE185D','#4D7C0F','#9A3412','#1D4ED8','#6B21A8','#0F766E','#A16207'];
+/* Plantillas: [nombre, cantidad, tipo h|c, desde (índice del hito; -1 = fecha base)] */
+const CR_TP={lic:[['Observaciones al proyecto de pliego',10,'h',-1],['Apertura y pliego definitivo',1,'h',0],['Audiencia de riesgos y aclaraciones',3,'h',1],['Cierre: presentación de ofertas',10,'h',1],['Publicación del informe de evaluación',5,'h',3],['Traslado del informe (observaciones)',5,'h',4],['Audiencia de adjudicación',2,'h',5]],
+  sa:[['Observaciones al proyecto de pliego',5,'h',-1],['Apertura y pliego definitivo',1,'h',0],['Manifestación de interés',3,'h',1],['Cierre: presentación de ofertas',5,'h',2],['Publicación del informe de evaluación',3,'h',3],['Traslado del informe (observaciones)',3,'h',4],['Adjudicación',2,'h',5]],
+  con:[['Observaciones al proyecto de pliego',5,'h',-1],['Apertura y pliego definitivo',1,'h',0],['Cierre: presentación de ofertas',10,'h',1],['Publicación del informe de evaluación',5,'h',2],['Traslado del informe (observaciones)',3,'h',3],['Adjudicación',2,'h',4]],
+  min:[['Observaciones a la invitación',1,'h',-1],['Cierre: presentación de ofertas',1,'h',0],['Publicación del informe de evaluación',1,'h',1],['Traslado del informe (observaciones)',1,'h',2],['Comunicación de aceptación de la oferta',1,'h',3]]};
+let CR={pn:'',b:'',mv:true,h:[]};try{const o=JSON.parse(localStorage.getItem(KEY+'-cron')||'null');if(o&&Array.isArray(o.h))CR=Object.assign(CR,o)}catch(e){}
+const crSave=()=>{try{localStorage.setItem(KEY+'-cron',JSON.stringify(CR))}catch(e){}};
+const crOpt=(i,d)=>'<option value="-1"'+(d===-1?' selected':'')+'>la fecha base</option>'+CR.h.slice(0,i).map((x,j)=>'<option value="'+j+'"'+(d===j?' selected':'')+'>hito '+(j+1)+(x.n?': '+esc(x.n.slice(0,28)):'')+'</option>').join('');
+const crRows=()=>{$('cr-rows').innerHTML=CR.h.map((x,i)=>'<div class="cr-r" data-i="'+i+'"><span class="cr-n" style="background:'+CR_COL[i%CR_COL.length]+'">'+(i+1)+'</span><div class="cr-f">'+
+  '<div class="cr-nm"><label for="cr-n'+i+'">Hito</label><input type="text" id="cr-n'+i+'" data-k="n" maxlength="80" value="'+esc(x.n||'')+'" placeholder="Por ejemplo: Cierre"></div>'+
+  '<div><label for="cr-t'+i+'">Se cuenta en</label><select id="cr-t'+i+'" data-k="t"><option value="h"'+(x.t==='h'?' selected':'')+'>días hábiles</option><option value="c"'+(x.t==='c'?' selected':'')+'>días calendario</option><option value="f"'+(x.t==='f'?' selected':'')+'>fecha exacta</option></select></div>'+
+  (x.t==='f'?'<div><label for="cr-f'+i+'">Fecha</label><input type="date" id="cr-f'+i+'" data-k="f" value="'+esc(x.f||'')+'"></div>':
+  '<div><label for="cr-q'+i+'">Cantidad</label><input type="number" id="cr-q'+i+'" data-k="q" min="0" step="1" inputmode="numeric" value="'+(+x.q||0)+'"></div><div><label for="cr-d'+i+'">Desde</label><select id="cr-d'+i+'" data-k="d">'+crOpt(i,+x.d)+'</select></div>')+
+  '<div class="cr-x">'+(i?'<button type="button" data-cra="up" aria-label="Subir el hito '+(i+1)+'">↑ Subir</button>':'')+'<button type="button" data-cra="del" aria-label="Quitar el hito '+(i+1)+'">✕ Quitar</button></div></div></div>').join('')};
+/* fechas de cada hito: n (día) o null, con su explicación */
+const crCalc=()=>{const b=fromISO(CR.b);const R=[];CR.h.forEach((x,i)=>{let n=null,w='',mv=null;
+  if(x.t==='f'){n=fromISO(x.f||'');w='Fecha exacta'}
+  else{const d=+x.d,q=Math.max(0,Math.floor(+x.q||0)),o=d===-1?b:(R[d]&&R[d].n);const on=d===-1?'de la fecha base':'del hito '+(d+1);
+    if(o!==null&&o!==undefined){if(!q)n=o;else{const r=calc(o,{a:0,m:0,d:q,t:x.t==='h'?'h':'c'},{r:false,c:x.t==='c'&&CR.mv,dir:1});if(!r.err){n=r.end;mv=r.moved}}}
+    w=(q?pl(q,x.t==='h'?'día hábil':'día calendario',x.t==='h'?'días hábiles':'días calendario')+' después ':'El mismo día ')+on+(mv!=null?' (corrido desde el '+fmt(mv)+')':'')}
+  R.push({i,l:x.n||'Hito '+(i+1),n,w,c:CR_COL[i%CR_COL.length],o:x.t==='f'?null:(+x.d===-1?b:(R[+x.d]&&R[+x.d].n))})});return{b,R}};
+const crGantt=(C,W0)=>{const W=Math.max(340,Math.round(W0||0)),L=14,Rr=14,ok=C.R.filter(r=>r.n!==null),all=[C.b,...ok.map(r=>r.n),...ok.map(r=>r.o).filter(v=>v!=null)].filter(v=>v!=null);
+  const lo=Math.min(...all),hi=Math.max(...all),sp=Math.max(1,hi-lo+1),X=n=>+(L+(n-lo)/sp*(W-L-Rr)).toFixed(1),T=today(),RH=40,TOP=40,H=TOP+ok.length*RH+36;
+  let g='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="Inter,Arial,sans-serif" role="img" aria-label="Línea de tiempo del cronograma"><rect width="'+W+'" height="'+H+'" fill="#fff"/><line x1="'+L+'" y1="30" x2="'+(W-Rr)+'" y2="30" stroke="#c9c9d4"/>';
+  const days=hi-lo+1,stepD=days<=45?7:0;
+  if(stepD){for(let n=lo;n<=hi;n++){if(P(n).w===1){const x=X(n);g+='<line x1="'+x+'" y1="26" x2="'+x+'" y2="'+(H-30)+'" stroke="#ececf2"/><text x="'+(x+3)+'" y="21" font-size="10.5" fill="#5b5a66">'+P(n).d+' '+MES[P(n).m-1].slice(0,3)+'</text>'}}}
+  else{const A=P(lo),B=P(hi),m0=A.y*12+A.m-1,nM=B.y*12+B.m-1-m0+1;for(let k=0;k<=nM;k++){const tt=m0+k,yy=Math.floor(tt/12),mm=tt%12+1,n=D(yy,mm,1);if(n<lo||n>hi)continue;const x=X(n);g+='<line x1="'+x+'" y1="26" x2="'+x+'" y2="'+(H-30)+'" stroke="#ececf2"/><text x="'+(x+3)+'" y="21" font-size="11" fill="#5b5a66">'+MES[mm-1].slice(0,3)+' '+String(yy).slice(2)+'</text>'}}
+  ok.forEach((r,k)=>{const y=TOP+k*RH,a=r.o!=null&&r.o<r.n?r.o+1:r.n,x1=X(a),x2=Math.max(X(r.n+1),x1+4),lab=(r.i+1)+'. '+r.l+' · '+fmt(r.n),est=lab.length*6,tx=Math.max(L,Math.min(x1,W-Rr-est));
+    g+='<text x="'+tx.toFixed(1)+'" y="'+(y+11)+'" font-size="11.5" fill="#14110f">'+esc(lab)+'</text><rect x="'+x1+'" y="'+(y+16)+'" width="'+(x2-x1).toFixed(1)+'" height="13" rx="3" fill="'+r.c+'" fill-opacity="'+(a<r.n?'.35':'1')+'"/><rect x="'+(x2-Math.min(8,x2-x1)).toFixed(1)+'" y="'+(y+16)+'" width="'+Math.min(8,x2-x1).toFixed(1)+'" height="13" rx="3" fill="'+r.c+'"/>'});
+  if(T>=lo&&T<=hi){const xt=X(T)+(W-L-Rr)/sp/2;g+='<line x1="'+xt.toFixed(1)+'" y1="26" x2="'+xt.toFixed(1)+'" y2="'+(H-30)+'" stroke="#c2261d" stroke-width="2"/><text x="'+xt.toFixed(1)+'" y="'+(H-34)+'" font-size="11" font-weight="600" fill="#c2261d" text-anchor="'+(xt>W-60?'end':'start')+'" dx="'+(xt>W-60?-4:4)+'">Hoy</text>'}
+  g+='<text x="'+L+'" y="'+(H-10)+'" font-size="12" fill="#5b5a66">Publicación '+fmt(lo)+'</text><text x="'+(W-Rr)+'" y="'+(H-10)+'" font-size="12.5" font-weight="700" fill="#0F4761" text-anchor="end">Último hito '+fmt(hi)+'</text>';
+  return{svg:g+'</svg>',w:W,h:H}};
+const crMonth=(y,m,pts,lo,hi)=>{const f=D(y,m,1),last=P(D(y,m+1,1)-1).d,off=(P(f).w+6)%7,T=today();let h='<div class="cal"><h4>'+MES[m-1]+' '+y+'</h4><div class="g">'+['L','M','M','J','V','S','D'].map(x=>'<i>'+x+'</i>').join('')+'<span></span>'.repeat(off);
+  for(let d=1;d<=last;d++){const n=f+d-1,w=why(n),c=[],pt=pts.get(n);if(w)c.push('nh');if(fest(n)||XS.has(n))c.push('fe');if(n>lo&&n<hi&&!pt)c.push('in');if(n===T)c.push('t');if(pt)c.push('hx');
+    h+='<span class="'+c.join(' ')+'"'+(pt?' style="background:'+pt.c+'" data-k="'+pt.k+'"':'')+' title="'+esc(fmt(n)+(pt?' · '+pt.t:'')+(w?' · '+w:''))+'">'+d+'</span>'}
+  return h+'</div></div>'};
+/* Calendario del cronograma como imagen, para el PDF */
+const crCalSVG=(L,pts,lo,hi)=>{const cs=24,mw=cs*7,gap=26,cols=Math.min(3,L.length),rowsN=Math.ceil(L.length/cols),mh=30+18+cs*6,W=cols*mw+(cols-1)*gap+20,H=rowsN*(mh+14)+10;
+  let g='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="Inter,Arial,sans-serif"><rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  L.forEach(([y,m],k)=>{const ox=10+(k%cols)*(mw+gap),oy=10+Math.floor(k/cols)*(mh+14),f=D(y,m,1),last=P(D(y,m+1,1)-1).d,off=(P(f).w+6)%7;
+    g+='<text x="'+ox+'" y="'+(oy+16)+'" font-size="14" font-weight="700" fill="#14110f">'+MES[m-1][0].toUpperCase()+MES[m-1].slice(1)+' '+y+'</text>';
+    ['L','M','M','J','V','S','D'].forEach((d,i)=>g+='<text x="'+(ox+i*cs+cs/2)+'" y="'+(oy+38)+'" font-size="10" fill="#5b5a66" text-anchor="middle">'+d+'</text>');
+    for(let d=1;d<=last;d++){const n=f+d-1,c=(off+d-1),cx=ox+(c%7)*cs,cy=oy+44+Math.floor(c/7)*cs,pt=pts.get(n),nh=!!why(n),fe=!!(fest(n)||XS.has(n));
+      const bg=pt?pt.c:fe?'#fde8e6':(n>lo&&n<hi)?'#e3eef4':'';if(bg)g+='<rect x="'+(cx+1)+'" y="'+(cy+1)+'" width="'+(cs-2)+'" height="'+(cs-2)+'" rx="5" fill="'+bg+'"/>';
+      g+='<text x="'+(cx+cs/2)+'" y="'+(cy+cs/2+4)+'" font-size="11" text-anchor="middle" font-weight="'+(pt?700:400)+'" fill="'+(pt?'#fff':nh?'#c2261d':'#14110f')+'">'+d+'</text>';
+      if(pt)g+='<circle cx="'+(cx+cs-3)+'" cy="'+(cy+3)+'" r="6" fill="#14110f"/><text x="'+(cx+cs-3)+'" y="'+(cy+6)+'" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">'+esc(String(pt.k).split(',')[0])+'</text>'}});
+  return{svg:g+'</svg>',w:W,h:H}};
+let crRep=null,crTxt='',crIcs=null;
+const crRun=()=>{const lk=!scPro();$('cr-lk').innerHTML=lk?lockHTML('Cronograma del proceso','Calcule todas las fechas del proceso, véalas marcadas en el calendario y en la línea de tiempo, descárguelas en PDF y agréguelas a su calendario.'):'';$('cr-b').hidden=lk;if(lk)return;
+  $('cr-pn').value=CR.pn||'';$('cr-bd').value=CR.b||'';$('cr-mv').checked=CR.mv!==false;if(!$('cr-rows').children.length&&CR.h.length)crRows();crOut()};
+const crOut=()=>{const out=$('cr-out'),C=crCalc(),ok=C.R.filter(r=>r.n!==null);$('cr-btns').hidden=!ok.length;crRep=null;crTxt='';crIcs=null;
+  if(C.b===null&&CR.h.some(x=>x.t!=='f')){out.innerHTML='<p class="note">Escriba la fecha de publicación para calcular los hitos.</p>';$('cr-btns').hidden=true;return}
+  if(!CR.h.length){out.innerHTML='<p class="note">Elija una plantilla o agregue el primer hito.</p>';return}
+  const T=today(),st=n=>n<T?'<span class="cr-ps">Ya pasó</span>':n===T?'<span class="cr-hy">Hoy</span>':'En '+pl(n-T,'día','días'),nx=ok.filter(r=>r.n>=T).sort((a,b)=>a.n-b.n)[0];
+  let h=nx?'<div class="res" style="margin-top:14px"><p class="lbl">Próximo hito</p><div class="big">'+fmt(nx.n)+'</div><p class="long">'+esc(nx.l)+' · '+lng(nx.n)+'</p></div>':'';
+  h+='<table class="cr-t"><thead><tr><th></th><th>Hito</th><th>Fecha</th><th>Falta</th></tr></thead><tbody>'+C.R.map(r=>'<tr><td><span class="cr-n" style="background:'+r.c+'">'+(r.i+1)+'</span></td><td><b>'+esc(r.l)+'</b><small>'+esc(r.w)+'</small>'+(r.n!==null&&why(r.n)?'<small style="color:var(--red)">⚠ '+esc(why(r.n))+'</small>':'')+'</td><td>'+(r.n===null?'—':fmt(r.n)+'<small>'+esc(lng(r.n).split(' ')[0])+'</small>')+'</td><td>'+(r.n===null?'':st(r.n))+'</td></tr>').join('')+'</tbody></table>';
+  if(ok.length){const G=crGantt(C,Math.max(340,($('cr-out').clientWidth||700)-4));h+='<h3 style="margin:18px 0 0;font-size:16px">Línea de tiempo</h3><div class="cr-g">'+G.svg+'</div>';
+    const pts=new Map();ok.forEach(r=>{const e=pts.get(r.n);pts.set(r.n,e?{c:e.c,k:e.k+','+(r.i+1),t:e.t+' · '+r.l}:{c:r.c,k:String(r.i+1),t:r.l})});
+    const all=[C.b,...ok.map(r=>r.n)].filter(v=>v!=null),lo=Math.min(...all),hi=Math.max(...all),A=P(lo),B=P(hi),L=[];const mset=new Set(all.map(n=>{const p=P(n);return p.y*12+p.m-1}));
+    const nM=(B.y*12+B.m-1)-(A.y*12+A.m-1);for(let k=0;k<=nM;k++){const t=A.y*12+A.m-1+k;if(nM<=3||mset.has(t))L.push([Math.floor(t/12),t%12+1])}
+    if(C.b!=null&&!pts.has(C.b))pts.set(C.b,{c:'#5b5a66',k:'P',t:'Publicación (fecha base)'});
+    h+='<h3 style="margin:18px 0 0;font-size:16px">Calendario</h3><div class="cals">'+L.slice(0,8).map(([y,m])=>crMonth(y,m,pts,lo,hi)).join('')+'</div><div class="leg"><span><i style="background:#5b5a66"></i>P: publicación</span><span><i style="background:var(--bsoft)"></i>Días del proceso</span><span><i style="background:var(--rsoft)"></i>Festivo</span><span>El número indica el hito</span></div>';
+    const nm=(CR.pn||'Proceso').trim();
+    crRep={t:'Cronograma del proceso',f:'Cronograma_'+nm.replace(/[^\wáéíóúñÁÉÍÓÚÑ-]+/g,'_').slice(0,40),ref:CR.pn||'',items:[['Publicación (fecha base)',C.b!=null?lng(C.b):'-'],['Hitos',String(C.R.length)],['Último hito',lng(Math.max(...ok.map(r=>r.n)))]],
+      tables:[{t:'Fechas del cronograma',h:['Hito','Cómo se calcula','Fecha'],rows:C.R.map(r=>[(r.i+1)+'. '+r.l,r.w+(r.n!==null&&why(r.n)?' - '+why(r.n):''),r.n===null?'-':fmt(r.n)])}],
+      svg2:()=>crCalSVG(L.slice(0,6),pts,lo,hi),notes:['Fechas calculadas con el calendario de días hábiles de Colombia (sin sábados, domingos ni festivos). Verifíquelas con el cronograma publicado en el SECOP, que es el que rige el proceso.'],svg:W=>crGantt(C,W)};
+    crTxt='Cronograma'+(CR.pn?' · '+CR.pn:'')+'\n'+(C.b!=null?'Publicación: '+lng(C.b)+'\n':'')+C.R.map(r=>(r.i+1)+'. '+r.l+': '+(r.n===null?'sin fecha':lng(r.n))).join('\n')+'\n— SIS*P*SEC Oferentes';
+    crIcs=ok.map(r=>({n:r.n,t:r.l}))}
+  out.innerHTML=h};
+$('cr-tp').addEventListener('click',async e=>{const b=e.target.closest('[data-crt]');if(!b)return;if(CR.h.length&&!await ask('¿Reemplazar los hitos actuales por la plantilla?'))return;
+  CR.h=(CR_TP[b.dataset.crt]||[]).map(([n,q,t,d])=>({n,q,t,d}));if(!b.dataset.crt)CR.h=[{n:'',q:1,t:'h',d:-1}];if(!CR.b){CR.b=toISO(today());$('cr-bd').value=CR.b}crSave();crRows();crOut();ph('cronograma_plantilla',{t:b.dataset.crt||'blanco'})});
+$('cr-add').addEventListener('click',()=>{const i=CR.h.length;CR.h.push({n:'',q:1,t:'h',d:i-1});crSave();crRows();crOut();const n=$('cr-n'+i);if(n)n.focus()});
+$('cr-rows').addEventListener('input',e=>{const r=e.target.closest('.cr-r'),k=e.target.dataset.k;if(!r||!k)return;const x=CR.h[+r.dataset.i];x[k]=k==='d'?+e.target.value:k==='q'?e.target.value:e.target.value;crSave();
+  if(k==='t'){if(x.t==='f'&&!x.f)x.f=CR.b||toISO(today());crSave();crRows()}if(k==='n')document.querySelectorAll('#cr-rows select[data-k=d]').forEach((s,j)=>{const i=+s.closest('.cr-r').dataset.i;s.innerHTML=crOpt(i,+CR.h[i].d)});crOut()});
+$('cr-rows').addEventListener('click',e=>{const b=e.target.closest('[data-cra]');if(!b)return;const i=+b.closest('.cr-r').dataset.i;
+  const fix=(f)=>CR.h.forEach(x=>{if(x.t!=='f'&&+x.d>=0)x.d=f(+x.d)});
+  if(b.dataset.cra==='del'){CR.h.splice(i,1);fix(d=>d===i?-1:d>i?d-1:d)}
+  else if(i>0){const t=CR.h[i];CR.h[i]=CR.h[i-1];CR.h[i-1]=t;fix(d=>d===i?i-1:d===i-1?i:d);CR.h.forEach((x,j)=>{if(x.t!=='f'&&+x.d>=j)x.d=j-1})}
+  crSave();crRows();crOut()});
+$('cr-pn').addEventListener('input',e=>{CR.pn=e.target.value;crSave();crOut()});
+$('cr-bd').addEventListener('input',e=>{CR.b=e.target.value;crSave();crOut()});
+$('cr-mv').addEventListener('change',e=>{CR.mv=e.target.checked;crSave();crOut()});
+$('cr-pdf').addEventListener('click',e=>{if(!scPro())return proAsk('El cronograma del proceso es una función Pro.');pdfSave(crRep,e.currentTarget)});
+$('cr-copy').addEventListener('click',e=>{if(crTxt)copy(crTxt,e.currentTarget)});
+$('cr-ics').addEventListener('click',e=>{if(!scPro())return proAsk('El cronograma del proceso es una función Pro.');if(!crIcs||!crIcs.length)return;const say=sayer(e.currentTarget),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SISPSEC//Cronograma//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  crIcs.forEach((x,i)=>L.push('BEGIN:VEVENT','UID:cron-'+icsD(x.n)+'-'+i+'@sispsec','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+icsD(x.n),'DTEND;VALUE=DATE:'+icsD(x.n+1),'SUMMARY:'+icsE(x.t+(CR.pn?' · '+CR.pn:'')),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsE(x.t),'TRIGGER:-P1D','END:VALARM','END:VEVENT'));
+  L.push('END:VCALENDAR');saveBlob(new Blob([L.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar'}),'SISPSEC_cronograma.ics',say);ph('cronograma_ics')});
 const cDefault=()=>{$('c-ini').value=toISO(today());$('c-a').value=0;$('c-m').value=0;$('c-d').value=15;setSeg('c-t','c');setSeg('c-dir','1');$('c-r').checked=false;$('c-c').checked=false};
 $('c-reset').addEventListener('click',()=>{cDefault();cRun()});
 {let s=null;try{s=JSON.parse(localStorage.getItem(KEY+'-c3')||'null')}catch(e){}
@@ -3401,9 +3520,9 @@ const route=async()=>{const h=location.hash.slice(1);
     document.title=(VTIT[v]?VTIT[v]+' · ':'')+'SIS*P*SEC'+(PF==='ofe'?' Oferentes':' Supervisión');
     /* Para lectores de pantalla: al cambiar de pantalla el foco va al título de la sección. */
     if(!first)setTimeout(()=>{const t=$('v-'+v).querySelector('h2');if(t&&!document.querySelector('dialog[open]')){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}
-  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
+  dock(v);if(v==='supervision')sRun();if(v==='contrato')drawTL();if(v==='plazo'&&PF==='ofe')crRun();if(v==='inicio'){iRun();avCheck()}if(v==='asesoria')asOpen();if(v==='manual')mvOpen();if(v==='procesos')pRun();if(v==='cumplo')cuRun();if(v==='secop'){scMode(h==='secop/resultados'?'res':'form');if(h==='secop'&&!SC.busy)$('sc-st').textContent=''}};
 const VTIT={inicio:'Inicio',plazo:'Calcular plazo',contrato:'Hitos del contrato',supervision:'Supervisión',procesos:'Mis procesos',asesoria:'Asesoría',entre:'Días entre fechas',calendario:'Calendario',guia:'Guía',info:'Información y planes',manual:'Manual visual',secop:'Consulta SECOP',cumplo:'¿Cumplo el pliego?'};
-const APPV='1.24.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
+const APPV='1.25.0';try{$('app-v').textContent=APPV.replace(/\.0$/,'')}catch(e){}
 $('skip').addEventListener('click',e=>{e.preventDefault();const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden),t=sec&&sec.querySelector('h2');if(t){t.setAttribute('tabindex','-1');t.focus()}});
 const mdlg=$('mas-dlg');
 const ph=(e,o)=>{try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({perfil:typeof PF!=='undefined'?PF:'',licencia:(typeof LIC!=='undefined'&&LIC)||(()=>{try{return localStorage.getItem(KEY+'-lic')}catch(_){}})()?'pro':'prueba',version:APPV},o||{}))}catch(_){}};
@@ -3499,7 +3618,7 @@ const asMkPDF=D=>{const doc=new window.jspdf.jsPDF({unit:'mm',format:'letter'}),
   const tit=t=>{y+=4;brk(12);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(15,71,97);doc.text(cl(t),M,y);y+=2;doc.setDrawColor(220,220,227);doc.line(M,y,W-M,y);y+=6};
   doc.setFillColor(15,71,97);doc.rect(0,0,W,30,'F');if(OWL){try{doc.addImage(OWL,'JPEG',W-M-22,2.5,22,24.6)}catch(e){}}
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(cl('Consulta de asesoría contractual'),M,15);
-  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl('SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(cl(PF==='ofe'?'SIS*P*SEC Oferentes · Procesos y pliegos · Colombia':'SIS*P*SEC · Plazos y supervisión de contratos · Colombia'),M,23);
   y=42;par('Fecha de la consulta: '+D.fe+(D.c?'\nContrato relacionado: '+D.c:''),10.5,'normal',[91,90,102]);
   tit('Pregunta');par(D.q,11,'bold',[20,17,15]);
   tit('Respuesta');par(D.r,11,'normal',[20,17,15]);
